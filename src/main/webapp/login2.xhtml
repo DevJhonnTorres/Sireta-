@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"	>
+
+<h:head>
+	<title>SIRETA - Sistema de evaluación de alternativas de tratamientos de aguas</title>
+	<meta name="content-type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		
+	  <script>
+        addEventListener("load", function () {
+            setTimeout(hideURLbar, 0);
+        }, false);
+
+        function hideURLbar() {
+            window.scrollTo(0, 1);
+        }
+    </script>
+    
+    
+    <script src="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/js/template/js/core/bootstrap.min.js"></script>
+    
+    <link  href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/template/css/bootstrap.min.css"
+		rel="stylesheet"/>
+
+    
+	
+
+	<link
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/styleLogin.css"
+		rel="stylesheet" />
+	<link REL="SHORTCUT ICON"
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/icon.png" />
+	<link rel="stylesheet"
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/font-awesome.min.css" />
+	
+    <link rel="stylesheet" href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/fontawesome-5.7.2/css/all.css"/>
+	
+	<!-- Google fonts -->
+	<link href="//fonts.googleapis.com/css?family=Quattrocento+Sans:400,400i,700,700i" rel="stylesheet"/>
+	<link href="//fonts.googleapis.com/css?family=Mukta:200,300,400,500,600,700,800" rel="stylesheet"/>
+	<!-- Google fonts -->
+
+</h:head>
+
+<h:body>
+
+<section class="main">
+	<div class="layer">
+
+		<div class="content-w3ls">
+			<div class="text-center icon">
+				<img alt="" src="./images/logoagua3.png" width="200"  height="300" />
+			</div>
+			<div class="content-bottom">
+
+				<h:form styleClass="form-signin">
+                    <p:growl id="msgGrowl" showDetail="false"/>
+					<div class="field-group">
+						<span class="fa fa-user" aria-hidden="true"></span>
+						<div class="wthree-field">
+							<p:inputText name="j_username" id="usernameField" 
+								value="#{loginView.userId}" placeholder="Usuario"  
+								 required="false" requiredMessage="El nombre de usaurio es obligatorio" autocomplete="off"/>
+						</div>
+					</div>
+					<div class="field-group">
+						<span class="fa fa-lock" aria-hidden="true"></span>
+						<div class="wthree-field">
+							<p:password name="j_password" id="passwordField" type="Password"
+								placeholder="Contraseña" value="#{loginView.password}" feedback="false" 
+								 required="false" requiredMessage="El password es obligatorio"/>
+						</div>
+					</div>
+					<div class="wthree-field">
+						<p:commandButton styleClass="btn signup" value="Iniciar Sesión"  action="#{loginView.login}" update="msgGrowl"/>
+						
+					</div>
+				</h:form>
+			</div>
+		</div>
+		<div class="bottom-grid1">
+			<div class="copyright" >
+				<p>
+					© 2020 <a target="balnk">JHON CLEYBER VIVAS</a>  All rights reserved
+				</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+
+
+</h:body>
+</html>

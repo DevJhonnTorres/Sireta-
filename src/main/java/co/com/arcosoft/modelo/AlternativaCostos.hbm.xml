@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.AlternativaCostos" table="alternativa_costos" >
+        <id name="alternativaCostosId" type="java.lang.Long">
+            <column name="alternativa_costos_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="alternativaSta" class="co.com.arcosoft.modelo.AlternativaSta" fetch="select">
+            <column name="alternativa_sta_id" />
+        </many-to-one>
+        <property name="listaCostos" type="java.lang.Long">
+            <column name="lista_costos_id" />
+        </property>
+        <property name="valorTotalCostos" type="java.lang.Double">
+            <column name="valor_total_costos" precision="16" scale="4" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="usuarioCreacion" type="java.lang.Long">
+            <column name="usuario_creacion" />
+        </property>
+        <property name="usuarioModificacion" type="java.lang.Long">
+            <column name="usuario_modificacion" />
+        </property>
+        <property name="valorVpn" type="java.lang.Double">
+            <column name="valor_vpn" precision="16" scale="4" />
+        </property>
+        <property name="tasaProyeccionVpn" type="java.lang.Double">
+            <column name="tasa_proyeccion_vpn" precision="12" scale="4" />
+        </property>
+        <property name="valorAnio0" type="java.lang.Double">
+            <column name="valor_anio0" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio1" type="java.lang.Double">
+            <column name="valor_anio1" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio2" type="java.lang.Double">
+            <column name="valor_anio2" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio3" type="java.lang.Double">
+            <column name="valor_anio3" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio4" type="java.lang.Double">
+            <column name="valor_anio4" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio5" type="java.lang.Double">
+            <column name="valor_anio5" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio6" type="java.lang.Double">
+            <column name="valor_anio6" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio7" type="java.lang.Double">
+            <column name="valor_anio7" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio8" type="java.lang.Double">
+            <column name="valor_anio8" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio9" type="java.lang.Double">
+            <column name="valor_anio9" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio10" type="java.lang.Double">
+            <column name="valor_anio10" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio11" type="java.lang.Double">
+            <column name="valor_anio11" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio12" type="java.lang.Double">
+            <column name="valor_anio12" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio13" type="java.lang.Double">
+            <column name="valor_anio13" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio14" type="java.lang.Double">
+            <column name="valor_anio14" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio15" type="java.lang.Double">
+            <column name="valor_anio15" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio16" type="java.lang.Double">
+            <column name="valor_anio16" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio17" type="java.lang.Double">
+            <column name="valor_anio17" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio18" type="java.lang.Double">
+            <column name="valor_anio18" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio19" type="java.lang.Double">
+            <column name="valor_anio19" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio20" type="java.lang.Double">
+            <column name="valor_anio20" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio21" type="java.lang.Double">
+            <column name="valor_anio21" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio22" type="java.lang.Double">
+            <column name="valor_anio22" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio23" type="java.lang.Double">
+            <column name="valor_anio23" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio24" type="java.lang.Double">
+            <column name="valor_anio24" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio25" type="java.lang.Double">
+            <column name="valor_anio25" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio26" type="java.lang.Double">
+            <column name="valor_anio26" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio27" type="java.lang.Double">
+            <column name="valor_anio27" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio28" type="java.lang.Double">
+            <column name="valor_anio28" precision="16" scale="4" />
+        </property>
+        <property name="valorAnio29" type="java.lang.Double">
+            <column name="valor_anio29" precision="16" scale="4" />
+        </property>
+    </class>
+</hibernate-mapping>

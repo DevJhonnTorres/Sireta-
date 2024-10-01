@@ -1,0 +1,212 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+<ui:composition>
+	<!-- Sidebar -->
+	<div class="sidebar sidebar-style-2" >
+		<div class="sidebar-wrapper scrollbar scrollbar-inner">
+			<div class="sidebar-content">
+				<div class="user">
+					<div class="avatar-sm float-left mr-2">
+						<i style="color: gray; font-size: 30px; margin: 8px"
+							class="fas fa-user-circle "></i>
+					</div>
+					<div class="info">
+						<a data-toggle="collapse" href="#collapseExample" aria-expanded="false">
+							<span>
+								#{initialMenuView.usuario} 								
+								<sec:authorize ifAnyGranted="Administrador">
+									<span class="user-level">Administrador</span>
+								</sec:authorize> 
+								<sec:authorize ifAnyGranted="Digitador">
+									<span class="user-level">Digitador</span>
+								</sec:authorize> 
+								<sec:authorize ifAnyGranted="Consultas">
+									<span class="user-level">Consultas</span>
+								</sec:authorize> <span class="caret"></span>
+							</span>
+						</a>
+						<div class="clearfix"></div>
+					</div>
+				</div>
+				<ul class="nav nav-primary">
+
+					<li class="nav-section"><span class="sidebar-mini-icon">
+							<i class="fa fa-ellipsis-h"></i>
+					</span>
+						<h4 class="text-section">#{initialMenuView.tituloModulo}</h4></li>
+
+
+					<!-- AYUDA -->
+
+					<li class="nav-item"><a data-toggle="collapse" href="#base">
+							<i class="fas fa-book"></i>
+							<p><b>Glosario de Terminos</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="base">
+							<ul class="nav nav-collapse">
+							
+								<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/glosario.xhtml">
+										<span class="sub-item"><b>Glosario</b></span>
+								</a></li>
+								
+							</ul>
+						</div>
+					</li>
+
+					<!-- CATALOGOS-->
+
+					<li class="nav-item"><a data-toggle="collapse" href="#submenu">
+							<i class="fas fa-cogs"></i>
+							<p><b>Catalogos</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="submenu">
+							<ul class="nav nav-collapse">
+
+								<!-- CATALOGOS   -->
+
+								<!-- COSTOS  -->
+
+								<li><a data-toggle="collapse" href="#subnav1_1"> <span
+										class="sub-item"><b>Costos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav1_1">
+										<ul class="nav nav-collapse subnav">
+
+											<li><a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/persEmprListDataTable.xhtml">
+													<span class="sub-item"><b>Proveedores/Clientes</b></span>
+											</a> <a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/centCostListDataTable.xhtml">
+													<span class="sub-item"><b>Centro de Costos</b></span>
+											</a>
+											<a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/cuentaContableListDataTable.xhtml">
+													<span class="sub-item"><b>Cuenta contable</b></span>
+											</a>
+											
+											<a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/elementoCostoListDataTable.xhtml">
+													<span class="sub-item"><b>Elementos de Costos</b></span>
+											</a><a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/procesosListDataTable.xhtml">
+													<span class="sub-item"><b>Procesos</b></span>
+											</a><a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/tipoCuartonListDataTable.xhtml">
+													<span class="sub-item"><b>Tipo cuarton</b></span>
+											</a><a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/tipoTablaListDataTable.xhtml">
+													<span class="sub-item"><b>Tipo tabla</b></span>
+											</a><a
+												href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/udadMedListDataTable.xhtml">
+													<span class="sub-item"><b>Unidad de Medida</b></span>
+											</a></li>
+
+										</ul>
+									</div></li>
+									</ul>
+								</div>
+								</li>
+								
+					<!--TRANSACCIONES -->
+					<li class="nav-item"><a data-toggle="collapse"
+						href="#baseTransacciones"> <i class="fas fa-exchange-alt"></i>
+							<p><b>Transacciones</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="baseTransacciones">
+							<ul class="nav nav-collapse">
+							
+								<li>
+								<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/otrosCostosIngresosMadera.xhtml">
+										<span class="sub-item"><b>Gastos/Ingresos generales</b></span>
+								</a>
+								</li>
+								
+							</ul>
+						</div>
+					</li>
+					
+					<!-- REPORTES    -->
+
+					<li class="nav-item"><a data-toggle="collapse"
+						href="#submenuReportes"> <i class="far fa-chart-bar"></i>
+							<p><b>Reportes</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="submenuReportes">
+							<ul class="nav nav-collapse">
+
+								<li><a data-toggle="collapse" href="#subnavReportesID">
+										<span class="sub-item"><b>Costos e Ingresos </b></span>
+										<span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesID">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeCostosGastosDetallado.xhtml">
+													<span class="sub-item"><b>Costos/Gastos detallados por cuneta</b></span>
+											</a>
+										
+											</li>
+											
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+					
+					<!-- INTEGRACIONES   -->
+					<li class="nav-item"><a data-toggle="collapse"
+					
+						href="#submenuIntegraciones"> <i class="fas fa-project-diagram"></i>
+							<p><b>Integraciones</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="submenuIntegraciones">
+							<ul class="nav nav-collapse">
+
+								<li><a data-toggle="collapse" href="#subnavInterfacesID">
+										<span class="sub-item"><b>Costos e Ingresos </b></span>
+										<span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavInterfacesID">
+										<ul class="nav nav-collapse subnav">
+										
+														<li>
+														<!-- <a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Nomina/interfaceDistribuccionCostosNominaLotes.xhtml">
+																<span class="sub-item"><b>Distrib. Costos de Nómina Lotes</b></span>
+														</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Maquinaria/interfaceRecalculoCostoHoraMaqPropia.xhtml">
+																<span class="sub-item"><b>Recálculo del costo hora, máquinaria propia</b></span>
+														</a> 
+														<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Financiero/interfaceCierreCostosAgricolas.xhtml">
+																<span class="sub-item"><b>Cierre de costos agrícolas</b></span>
+														</a>
+														-->
+														<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Financiero/interfaceBorrarCostosIngresosMaderaImportadosNovasoft.xhtml">
+																<span class="sub-item"><b>Borrar costos/gastos/ingresos importados desde novasoft</b></span>
+														</a>
+														<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Financiero/interfaceImportarCostosIngresosMaderaNovasoft.xhtml">
+																<span class="sub-item"><b>Importación costos/gastos/ingresos desde novasoft</b></span>
+														</a> 
+														
+														
+														
+														</li>
+											
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+					
+
+				</ul>
+			</div>
+		</div>
+	</div>
+</ui:composition>
+</html>

@@ -1,0 +1,544 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+</h:head>
+
+<h:body>
+	<ui:composition template="/WEB-INF/facelets/template.xhtml">
+
+		<ui:define name="body">
+			<f:view>
+				<p:ajaxStatus onstart="PF('statusDialog').show()"
+					onsuccess="PF('statusDialog').hide()" />
+				<p:dialog modal="true" widgetVar="statusDialog" header="Loading"
+					draggable="false" closable="false">
+					<p:graphicImage
+						value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/ajaxloadingbar.gif" />
+				</p:dialog>
+
+				<!-- Expired session -->
+				<p:idleMonitor onactive="PF('sessionTimeOutDialog').show();"
+					timeout="#{session.maxInactiveInterval * 1000}" />
+				<p:dialog modal="true" widgetVar="sessionTimeOutDialog"
+					header="Expired session" draggable="false" closable="false">
+					<h:outputText value="The session is finished" />
+					<input id="confirmBackToLogin" type="button" value="Sign in"
+						onclick="window.location='#{facesContext.externalContext.requestContextPath}/index.jsp';" />
+				</p:dialog>
+
+
+				<p:dialog id="dialogTecnologiaTratamientoAguaLodosActivados"
+					appendTo="@(body)" draggable="true" closable="false"
+					visible="#{tecnologiaTratamientoAguaLodosActivadosView.showDialog}"
+					resizable="false" modal="true" width="500">
+					<h:form id="formDialog">
+						<p:messages id="msg" />
+						<p:panel id="panelTecnologiaTratamientoAguaLodosActivados"
+							header="TecnologiaTratamientoAguaLodosActivados">
+							<h:panelGrid columns="2" id="panelGrid">
+								<h:outputText id="msgTecnologiaTratamientoAguaId"
+									value="TecnologiaTratamientoAguaId" />
+								<p:inputText id="txtTecnologiaTratamientoAguaId"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtTecnologiaTratamientoAguaId}">
+									<p:ajax update=":dialogTecnologiaTratamientoAguaLodosActivados"
+										listener="#{tecnologiaTratamientoAguaLodosActivadosView.listener_txtId}" />
+								</p:inputText>
+
+								<h:outputText id="msgAlternativaStaId" value=" AlternativaStaId" />
+								<p:inputText id="txtAlternativaStaId" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtAlternativaStaId}" />
+								<h:outputText id="msgApdcColiformesFecalesPercapitaUfchabdia"
+									value=" ApdcColiformesFecalesPercapitaUfchabdia" />
+								<p:inputText id="txtApdcColiformesFecalesPercapitaUfchabdia"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcColiformesFecalesPercapitaUfchabdia}" />
+								<h:outputText id="msgApdcDbo5PercapitaKghabdia"
+									value=" ApdcDbo5PercapitaKghabdia" />
+								<p:inputText id="txtApdcDbo5PercapitaKghabdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcDbo5PercapitaKghabdia}" />
+								<h:outputText id="msgApdcDqoPercapitaKghabdia"
+									value=" ApdcDqoPercapitaKghabdia" />
+								<p:inputText id="txtApdcDqoPercapitaKghabdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcDqoPercapitaKghabdia}" />
+								<h:outputText id="msgApdcEcoliPercapitaUfchabdia"
+									value=" ApdcEcoliPercapitaUfchabdia" />
+								<p:inputText id="txtApdcEcoliPercapitaUfchabdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcEcoliPercapitaUfchabdia}" />
+								<h:outputText id="msgApdcHuevosHelmintosPercapitaHuevosl"
+									value=" ApdcHuevosHelmintosPercapitaHuevosl" />
+								<p:inputText id="txtApdcHuevosHelmintosPercapitaHuevosl"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcHuevosHelmintosPercapitaHuevosl}" />
+								<h:outputText id="msgApdcNitrogenoTotalPercapitaKghabdia"
+									value=" ApdcNitrogenoTotalPercapitaKghabdia" />
+								<p:inputText id="txtApdcNitrogenoTotalPercapitaKghabdia"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcNitrogenoTotalPercapitaKghabdia}" />
+								<h:outputText id="msgApdcSstPercapitaKghabdia"
+									value=" ApdcSstPercapitaKghabdia" />
+								<p:inputText id="txtApdcSstPercapitaKghabdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcSstPercapitaKghabdia}" />
+								<h:outputText id="msgApdcSulfatosPercapitaKghabdia"
+									value=" ApdcSulfatosPercapitaKghabdia" />
+								<p:inputText id="txtApdcSulfatosPercapitaKghabdia"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtApdcSulfatosPercapitaKghabdia}" />
+								<h:outputText id="msgCalculoAreaFinal" value=" CalculoAreaFinal" />
+								<p:inputText id="txtCalculoAreaFinal" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCalculoAreaFinal}" />
+								<h:outputText id="msgCaudalMaximoDiario"
+									value=" CaudalMaximoDiario" />
+								<p:inputText id="txtCaudalMaximoDiario" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCaudalMaximoDiario}" />
+								<h:outputText id="msgCaudalMaximoHorario"
+									value=" CaudalMaximoHorario" />
+								<p:inputText id="txtCaudalMaximoHorario" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCaudalMaximoHorario}" />
+								<h:outputText id="msgCaudalMaximoMensual"
+									value=" CaudalMaximoMensual" />
+								<p:inputText id="txtCaudalMaximoMensual" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCaudalMaximoMensual}" />
+								<h:outputText id="msgCcddDbo5AfluenteKgdia"
+									value=" CcddDbo5AfluenteKgdia" />
+								<p:inputText id="txtCcddDbo5AfluenteKgdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCcddDbo5AfluenteKgdia}" />
+								<h:outputText id="msgCcddDqoAfluenteKgdia"
+									value=" CcddDqoAfluenteKgdia" />
+								<p:inputText id="txtCcddDqoAfluenteKgdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCcddDqoAfluenteKgdia}" />
+								<h:outputText id="msgCcddSstAfluenteKgdia"
+									value=" CcddSstAfluenteKgdia" />
+								<p:inputText id="txtCcddSstAfluenteKgdia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCcddSstAfluenteKgdia}" />
+								<h:outputText id="msgCcddTaTemperaturaAmbienteoc"
+									value=" CcddTaTemperaturaAmbienteoc" />
+								<p:inputText id="txtCcddTaTemperaturaAmbienteoc" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCcddTaTemperaturaAmbienteoc}" />
+								<h:outputText id="msgCcddTitemperaturaAfluenteoc"
+									value=" CcddTitemperaturaAfluenteoc" />
+								<p:inputText id="txtCcddTitemperaturaAfluenteoc" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCcddTitemperaturaAfluenteoc}" />
+								<h:outputText id="msgCdaColiformesFecalesUfc100ml"
+									value=" CdaColiformesFecalesUfc100ml" />
+								<p:inputText id="txtCdaColiformesFecalesUfc100ml"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaColiformesFecalesUfc100ml}" />
+								<h:outputText id="msgCdaDbomgl" value=" CdaDbomgl" />
+								<p:inputText id="txtCdaDbomgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaDbomgl}" />
+								<h:outputText id="msgCdaDqomlg" value=" CdaDqomlg" />
+								<p:inputText id="txtCdaDqomlg" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaDqomlg}" />
+								<h:outputText id="msgCdaEcoliUfc100Ml" value=" CdaEcoliUfc100Ml" />
+								<p:inputText id="txtCdaEcoliUfc100Ml" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaEcoliUfc100Ml}" />
+								<h:outputText id="msgCdaHuevosDeHelmintosHuevoslitro"
+									value=" CdaHuevosDeHelmintosHuevoslitro" />
+								<p:inputText id="txtCdaHuevosDeHelmintosHuevoslitro"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaHuevosDeHelmintosHuevoslitro}" />
+								<h:outputText id="msgCdaNitrogenoTotalmgl"
+									value=" CdaNitrogenoTotalmgl" />
+								<p:inputText id="txtCdaNitrogenoTotalmgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaNitrogenoTotalmgl}" />
+								<h:outputText id="msgCdaPh" value=" CdaPh" />
+								<p:inputText id="txtCdaPh" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaPh}" />
+								<h:outputText id="msgCdaSstmgl" value=" CdaSstmgl" />
+								<p:inputText id="txtCdaSstmgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaSstmgl}" />
+								<h:outputText id="msgCdaSulfatosmgl" value=" CdaSulfatosmgl" />
+								<p:inputText id="txtCdaSulfatosmgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaSulfatosmgl}" />
+								<h:outputText id="msgCdaTemperatura" value=" CdaTemperatura" />
+								<p:inputText id="txtCdaTemperatura" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCdaTemperatura}" />
+								<h:outputText id="msgCompania" value=" Compania" />
+								<p:inputText id="txtCompania" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtCompania}" />
+								<h:outputText id="msgDdAniocenso" value=" DdAniocenso" />
+								<p:inputText id="txtDdAniocenso" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdAniocenso}" />
+								<h:outputText id="msgDdAreaComercial" value=" DdAreaComercial" />
+								<p:inputText id="txtDdAreaComercial" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdAreaComercial}" />
+								<h:outputText id="msgDdAreaIndustrial" value=" DdAreaIndustrial" />
+								<p:inputText id="txtDdAreaIndustrial" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdAreaIndustrial}" />
+								<h:outputText id="msgDdAreaInfiltracionHas"
+									value=" DdAreaInfiltracionHas" />
+								<p:inputText id="txtDdAreaInfiltracionHas" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdAreaInfiltracionHas}" />
+								<h:outputText id="msgDdAreaInstitucionales"
+									value=" DdAreaInstitucionales" />
+								<p:inputText id="txtDdAreaInstitucionales" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdAreaInstitucionales}" />
+								<h:outputText id="msgDdCaudalDeAguasResidualesComerciales"
+									value=" DdCaudalDeAguasResidualesComerciales" />
+								<p:inputText id="txtDdCaudalDeAguasResidualesComerciales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCaudalDeAguasResidualesComerciales}" />
+								<h:outputText id="msgDdCaudalDeAguasResidualesDomesticas"
+									value=" DdCaudalDeAguasResidualesDomesticas" />
+								<p:inputText id="txtDdCaudalDeAguasResidualesDomesticas"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCaudalDeAguasResidualesDomesticas}" />
+								<h:outputText id="msgDdCaudalDeAguasResidualesIndustriales"
+									value=" DdCaudalDeAguasResidualesIndustriales" />
+								<p:inputText id="txtDdCaudalDeAguasResidualesIndustriales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCaudalDeAguasResidualesIndustriales}" />
+								<h:outputText id="msgDdCaudalDeAguasResidualesInstitucionales"
+									value=" DdCaudalDeAguasResidualesInstitucionales" />
+								<p:inputText id="txtDdCaudalDeAguasResidualesInstitucionales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCaudalDeAguasResidualesInstitucionales}" />
+								<h:outputText id="msgDdCaudalDeInfiltracionLs"
+									value=" DdCaudalDeInfiltracionLs" />
+								<p:inputText id="txtDdCaudalDeInfiltracionLs" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCaudalDeInfiltracionLs}" />
+								<h:outputText id="msgDdCaudalTotalDeAguasResiduales"
+									value=" DdCaudalTotalDeAguasResiduales" />
+								<p:inputText id="txtDdCaudalTotalDeAguasResiduales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCaudalTotalDeAguasResiduales}" />
+								<h:outputText id="msgDdCenso2018" value=" DdCenso2018" />
+								<p:inputText id="txtDdCenso2018" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCenso2018}" />
+								<h:outputText id="msgDdCoberturaDeAlcantarillado"
+									value=" DdCoberturaDeAlcantarillado" />
+								<p:inputText id="txtDdCoberturaDeAlcantarillado" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdCoberturaDeAlcantarillado}" />
+								<h:outputText id="msgDdDotacionNeta" value=" DdDotacionNeta" />
+								<p:inputText id="txtDdDotacionNeta" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdDotacionNeta}" />
+								<h:outputText id="msgDdFactorDeRetorno"
+									value=" DdFactorDeRetorno" />
+								<p:inputText id="txtDdFactorDeRetorno" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdFactorDeRetorno}" />
+								<h:outputText
+									id="msgDdFactorProduccionDeAguasResidualesComerciales"
+									value=" DdFactorProduccionDeAguasResidualesComerciales" />
+								<p:inputText
+									id="txtDdFactorProduccionDeAguasResidualesComerciales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdFactorProduccionDeAguasResidualesComerciales}" />
+								<h:outputText
+									id="msgDdFactorProduccionDeAguasResidualesIndustriales"
+									value=" DdFactorProduccionDeAguasResidualesIndustriales" />
+								<p:inputText
+									id="txtDdFactorProduccionDeAguasResidualesIndustriales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdFactorProduccionDeAguasResidualesIndustriales}" />
+								<h:outputText
+									id="msgDdFactorProduccionDeAguasResidualesInstitucionales"
+									value=" DdFactorProduccionDeAguasResidualesInstitucionales" />
+								<p:inputText
+									id="txtDdFactorProduccionDeAguasResidualesInstitucionales"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdFactorProduccionDeAguasResidualesInstitucionales}" />
+								<h:outputText id="msgDdInfiltracionLshas"
+									value=" DdInfiltracionLshas" />
+								<p:inputText id="txtDdInfiltracionLshas" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdInfiltracionLshas}" />
+								<h:outputText id="msgDdMunicipio" value=" DdMunicipio" />
+								<p:inputText id="txtDdMunicipio" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdMunicipio}" />
+								<h:outputText id="msgDdNumeroDeHabitantesPorVivienda"
+									value=" DdNumeroDeHabitantesPorVivienda" />
+								<p:inputText id="txtDdNumeroDeHabitantesPorVivienda"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdNumeroDeHabitantesPorVivienda}" />
+								<h:outputText id="msgDdNumeroDeUsuarios"
+									value=" DdNumeroDeUsuarios" />
+								<p:inputText id="txtDdNumeroDeUsuarios" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdNumeroDeUsuarios}" />
+								<h:outputText id="msgDdPeriodoDeDisenio"
+									value=" DdPeriodoDeDisenio" />
+								<p:inputText id="txtDdPeriodoDeDisenio" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdPeriodoDeDisenio}" />
+								<h:outputText id="msgDdPlanta" value=" DdPlanta" />
+								<p:inputText id="txtDdPlanta" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdPlanta}" />
+								<h:outputText id="msgDdPoblacionActual"
+									value=" DdPoblacionActual" />
+								<p:inputText id="txtDdPoblacionActual" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdPoblacionActual}" />
+								<h:outputText id="msgDdPoblacionEsperada"
+									value=" DdPoblacionEsperada" />
+								<p:inputText id="txtDdPoblacionEsperada" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdPoblacionEsperada}" />
+								<h:outputText id="msgDdQmedioLs" value=" DdQmedioLs" />
+								<p:inputText id="txtDdQmedioLs" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdQmedioLs}" />
+								<h:outputText id="msgDdTasaGeometrica" value=" DdTasaGeometrica" />
+								<p:inputText id="txtDdTasaGeometrica" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdTasaGeometrica}" />
+								<h:outputText id="msgDdcCaudalDeCadaReactor"
+									value=" DdcCaudalDeCadaReactor" />
+								<p:inputText id="txtDdcCaudalDeCadaReactor" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcCaudalDeCadaReactor}" />
+								<h:outputText id="msgDdcCaudalDeDiseniols"
+									value=" DdcCaudalDeDiseniols" />
+								<p:inputText id="txtDdcCaudalDeDiseniols" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcCaudalDeDiseniols}" />
+								<h:outputText id="msgDdcCaudalMaximols"
+									value=" DdcCaudalMaximols" />
+								<p:inputText id="txtDdcCaudalMaximols" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcCaudalMaximols}" />
+								<h:outputText id="msgDdcCaudalMediols" value=" DdcCaudalMediols" />
+								<p:inputText id="txtDdcCaudalMediols" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcCaudalMediols}" />
+								<h:outputText id="msgDdcDboMgl" value=" DdcDboMgl" />
+								<p:inputText id="txtDdcDboMgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcDboMgl}" />
+								<h:outputText id="msgDdcDqoMgl" value=" DdcDqoMgl" />
+								<p:inputText id="txtDdcDqoMgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcDqoMgl}" />
+								<h:outputText id="msgDdcNumeroDeUnidades"
+									value=" DdcNumeroDeUnidades" />
+								<p:inputText id="txtDdcNumeroDeUnidades" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcNumeroDeUnidades}" />
+								<h:outputText id="msgDdcSstMgl" value=" DdcSstMgl" />
+								<p:inputText id="txtDdcSstMgl" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDdcSstMgl}" />
+								<h:outputText id="msgDistanciaLinderosParaarea"
+									value=" DistanciaLinderosParaarea" />
+								<p:inputText id="txtDistanciaLinderosParaarea" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtDistanciaLinderosParaarea}" />
+								<h:outputText id="msgEstado" value=" Estado" />
+								<p:inputText id="txtEstado" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtEstado}" />
+								<h:outputText id="msgFmd" value=" Fmd" />
+								<p:inputText id="txtFmd" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFmd}" />
+								<h:outputText id="msgFmdCalcu" value=" FmdCalcu" />
+								<p:inputText id="txtFmdCalcu" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFmdCalcu}" />
+								<h:outputText id="msgFmh" value=" Fmh" />
+								<p:inputText id="txtFmh" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFmh}" />
+								<h:outputText id="msgFmhCalcu" value=" FmhCalcu" />
+								<p:inputText id="txtFmhCalcu" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFmhCalcu}" />
+								<h:outputText id="msgFmm" value=" Fmm" />
+								<p:inputText id="txtFmm" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFmm}" />
+								<h:outputText id="msgFmmCalcu" value=" FmmCalcu" />
+								<p:inputText id="txtFmmCalcu" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFmmCalcu}" />
+								<h:outputText id="msgLactivadosAlturaDeExcavacionM"
+									value=" LactivadosAlturaDeExcavacionM" />
+								<p:inputText id="txtLactivadosAlturaDeExcavacionM"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosAlturaDeExcavacionM}" />
+								<h:outputText id="msgLactivadosAlturaTotalM"
+									value=" LactivadosAlturaTotalM" />
+								<p:inputText id="txtLactivadosAlturaTotalM" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosAlturaTotalM}" />
+								<h:outputText id="msgLactivadosAnchoM" value=" LactivadosAnchoM" />
+								<p:inputText id="txtLactivadosAnchoM" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosAnchoM}" />
+								<h:outputText id="msgLactivadosAnchoMUnidad"
+									value=" LactivadosAnchoMUnidad" />
+								<p:inputText id="txtLactivadosAnchoMUnidad" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosAnchoMUnidad}" />
+								<h:outputText id="msgLactivadosAreaM2" value=" LactivadosAreaM2" />
+								<p:inputText id="txtLactivadosAreaM2" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosAreaM2}" />
+								<h:outputText id="msgLactivadosCalculoDeArea"
+									value=" LactivadosCalculoDeArea" />
+								<p:inputText id="txtLactivadosCalculoDeArea" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosCalculoDeArea}" />
+								<h:outputText id="msgLactivadosColiformesFecalesUfc100Ml"
+									value=" LactivadosColiformesFecalesUfc100Ml" />
+								<p:inputText id="txtLactivadosColiformesFecalesUfc100Ml"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosColiformesFecalesUfc100Ml}" />
+								<h:outputText id="msgLactivadosDboMgL" value=" LactivadosDboMgL" />
+								<p:inputText id="txtLactivadosDboMgL" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosDboMgL}" />
+								<h:outputText id="msgLactivadosDistanciaALinderos"
+									value=" LactivadosDistanciaALinderos" />
+								<p:inputText id="txtLactivadosDistanciaALinderos"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosDistanciaALinderos}" />
+								<h:outputText id="msgLactivadosDqoMgL" value=" LactivadosDqoMgL" />
+								<p:inputText id="txtLactivadosDqoMgL" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosDqoMgL}" />
+								<h:outputText id="msgLactivadosEColiUfc100Ml"
+									value=" LactivadosEColiUfc100Ml" />
+								<p:inputText id="txtLactivadosEColiUfc100Ml" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosEColiUfc100Ml}" />
+								<h:outputText id="msgLactivadosEspesorDeMurosM"
+									value=" LactivadosEspesorDeMurosM" />
+								<p:inputText id="txtLactivadosEspesorDeMurosM" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosEspesorDeMurosM}" />
+								<h:outputText id="msgLactivadosEspesorLosaM"
+									value=" LactivadosEspesorLosaM" />
+								<p:inputText id="txtLactivadosEspesorLosaM" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosEspesorLosaM}" />
+								<h:outputText id="msgLactivadosHuevosDeHelmintosHuevosLitro"
+									value=" LactivadosHuevosDeHelmintosHuevosLitro" />
+								<p:inputText id="txtLactivadosHuevosDeHelmintosHuevosLitro"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosHuevosDeHelmintosHuevosLitro}" />
+								<h:outputText id="msgLactivadosLongitudM"
+									value=" LactivadosLongitudM" />
+								<p:inputText id="txtLactivadosLongitudM" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosLongitudM}" />
+								<h:outputText id="msgLactivadosLongitudMUnidad"
+									value=" LactivadosLongitudMUnidad" />
+								<p:inputText id="txtLactivadosLongitudMUnidad" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosLongitudMUnidad}" />
+								<h:outputText id="msgLactivadosNitogenoTotalMgL"
+									value=" LactivadosNitogenoTotalMgL" />
+								<p:inputText id="txtLactivadosNitogenoTotalMgL" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosNitogenoTotalMgL}" />
+								<h:outputText id="msgLactivadosNumeroDeUnidades"
+									value=" LactivadosNumeroDeUnidades" />
+								<p:inputText id="txtLactivadosNumeroDeUnidades" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosNumeroDeUnidades}" />
+								<h:outputText id="msgLactivadosProduccionDeLodosKgDia"
+									value=" LactivadosProduccionDeLodosKgDia" />
+								<p:inputText id="txtLactivadosProduccionDeLodosKgDia"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosProduccionDeLodosKgDia}" />
+								<h:outputText id="msgLactivadosProfundidadUtilMUnidad"
+									value=" LactivadosProfundidadUtilMUnidad" />
+								<p:inputText id="txtLactivadosProfundidadUtilMUnidad"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosProfundidadUtilMUnidad}" />
+								<h:outputText id="msgLactivadosQLS" value=" LactivadosQLS" />
+								<p:inputText id="txtLactivadosQLS" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosQLS}" />
+								<h:outputText id="msgLactivadosRelacAMReco0204"
+									value=" LactivadosRelacAMReco0204" />
+								<p:inputText id="txtLactivadosRelacAMReco0204" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosRelacAMReco0204}" />
+								<h:outputText id="msgLactivadosSstMgL" value=" LactivadosSstMgL" />
+								<p:inputText id="txtLactivadosSstMgL" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosSstMgL}" />
+								<h:outputText id="msgLactivadosSulfatosMgL"
+									value=" LactivadosSulfatosMgL" />
+								<p:inputText id="txtLactivadosSulfatosMgL" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosSulfatosMgL}" />
+								<h:outputText id="msgLactivadosTemperaturaC"
+									value=" LactivadosTemperaturaC" />
+								<p:inputText id="txtLactivadosTemperaturaC" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosTemperaturaC}" />
+								<h:outputText id="msgLactivadosTrh" value=" LactivadosTrh" />
+								<p:inputText id="txtLactivadosTrh" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosTrh}" />
+								<h:outputText id="msgLactivadosVolumenDelTanqueDeAeracion"
+									value=" LactivadosVolumenDelTanqueDeAeracion" />
+								<p:inputText id="txtLactivadosVolumenDelTanqueDeAeracion"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosVolumenDelTanqueDeAeracion}" />
+								<h:outputText id="msgLactivadosXvMgLSsvlmRecom15003000"
+									value=" LactivadosXvMgLSsvlmRecom15003000" />
+								<p:inputText id="txtLactivadosXvMgLSsvlmRecom15003000"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtLactivadosXvMgLSsvlmRecom15003000}" />
+								<h:outputText id="msgPorcenAdministracion"
+									value=" PorcenAdministracion" />
+								<p:inputText id="txtPorcenAdministracion" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtPorcenAdministracion}" />
+								<h:outputText id="msgPorcenImprevistos"
+									value=" PorcenImprevistos" />
+								<p:inputText id="txtPorcenImprevistos" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtPorcenImprevistos}" />
+								<h:outputText id="msgPorcenIvaSobreUtilidad"
+									value=" PorcenIvaSobreUtilidad" />
+								<p:inputText id="txtPorcenIvaSobreUtilidad" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtPorcenIvaSobreUtilidad}" />
+								<h:outputText id="msgPorcenUtilidad" value=" PorcenUtilidad" />
+								<p:inputText id="txtPorcenUtilidad" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtPorcenUtilidad}" />
+								<h:outputText id="msgSubtotalCostoOcv" value=" SubtotalCostoOcv" />
+								<p:inputText id="txtSubtotalCostoOcv" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalCostoOcv}" />
+								<h:outputText id="msgSubtotalCostoOcvAdministracion"
+									value=" SubtotalCostoOcvAdministracion" />
+								<p:inputText id="txtSubtotalCostoOcvAdministracion"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalCostoOcvAdministracion}" />
+								<h:outputText id="msgSubtotalCostoOcvImprevistos"
+									value=" SubtotalCostoOcvImprevistos" />
+								<p:inputText id="txtSubtotalCostoOcvImprevistos" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalCostoOcvImprevistos}" />
+								<h:outputText id="msgSubtotalCostoOcvIvaEquipos"
+									value=" SubtotalCostoOcvIvaEquipos" />
+								<p:inputText id="txtSubtotalCostoOcvIvaEquipos" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalCostoOcvIvaEquipos}" />
+								<h:outputText id="msgSubtotalCostoOcvIvaSobreUtilidad"
+									value=" SubtotalCostoOcvIvaSobreUtilidad" />
+								<p:inputText id="txtSubtotalCostoOcvIvaSobreUtilidad"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalCostoOcvIvaSobreUtilidad}" />
+								<h:outputText id="msgSubtotalCostoOcvUtilidad"
+									value=" SubtotalCostoOcvUtilidad" />
+								<p:inputText id="txtSubtotalCostoOcvUtilidad" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalCostoOcvUtilidad}" />
+								<h:outputText id="msgSubtotalRecursos" value=" SubtotalRecursos" />
+								<p:inputText id="txtSubtotalRecursos" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtSubtotalRecursos}" />
+								<h:outputText id="msgTipoTecnologia" value=" TipoTecnologia" />
+								<p:inputText id="txtTipoTecnologia" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtTipoTecnologia}" />
+								<h:outputText id="msgTotalCostoOcvPrimerAnio"
+									value=" TotalCostoOcvPrimerAnio" />
+								<p:inputText id="txtTotalCostoOcvPrimerAnio" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtTotalCostoOcvPrimerAnio}" />
+								<h:outputText id="msgTotalCostoOcvPrimerProyectado"
+									value=" TotalCostoOcvPrimerProyectado" />
+								<p:inputText id="txtTotalCostoOcvPrimerProyectado"
+									disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtTotalCostoOcvPrimerProyectado}" />
+								<h:outputText id="msgUsuarioDigitacion"
+									value=" UsuarioDigitacion" />
+								<p:inputText id="txtUsuarioDigitacion" disabled="true"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtUsuarioDigitacion}" />
+
+								<h:outputText id="msgFechaCreacion" value=" FechaCreacion" />
+								<p:calendar showOn="button" navigator="true" locale="en"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFechaCreacion}">
+									<p:ajax event="dateSelect"
+										listener="#{tecnologiaTratamientoAguaLodosActivadosView.listener_txtFechaCreacion}" />
+								</p:calendar>
+								<h:outputText id="msgFechaModificacion"
+									value=" FechaModificacion" />
+								<p:calendar showOn="button" navigator="true" locale="en"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.txtFechaModificacion}">
+									<p:ajax event="dateSelect"
+										listener="#{tecnologiaTratamientoAguaLodosActivadosView.listener_txtFechaModificacion}" />
+								</p:calendar>
+							</h:panelGrid>
+						</p:panel>
+						<p:panel id="panelBotones">
+							<div align="center">
+								<p:commandButton id="btnSave"
+									binding="#{tecnologiaTratamientoAguaLodosActivadosView.btnSave}"
+									value="Save"
+									action="#{tecnologiaTratamientoAguaLodosActivadosView.action_save()}"
+									update=":dialogTecnologiaTratamientoAguaLodosActivados :frm:panelDataTableTecnologiaTratamientoAguaLodosActivados" />
+								<p:commandButton id="btnClear" value="Clear"
+									action="#{tecnologiaTratamientoAguaLodosActivadosView.action_clear()}"
+									update=":dialogTecnologiaTratamientoAguaLodosActivados" />
+								<p:commandButton id="btnExit" value="Exit"
+									action="#{tecnologiaTratamientoAguaLodosActivadosView.action_closeDialog()}"
+									update=":dialogTecnologiaTratamientoAguaLodosActivados" />
+							</div>
+						</p:panel>
+					</h:form>
+				</p:dialog>
+			</f:view>
+		</ui:define>
+	</ui:composition>
+</h:body>
+</html>

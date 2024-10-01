@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+	<title>REGISTRO DE USUARIOS</title>
+	<meta name="content-type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+	<script>
+        addEventListener("load", function () {
+            setTimeout(hideURLbar, 0);
+        }, false);
+
+        function hideURLbar() {
+            window.scrollTo(0, 1);
+        }
+    </script>
+
+
+	<script
+		src="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/js/template/js/core/bootstrap.min.js"></script>
+
+	<link
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/template/css/bootstrap.min.css"
+		rel="stylesheet" />
+
+
+
+
+	<link
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/styles.css"
+		rel="stylesheet" />
+	<link REL="SHORTCUT ICON"
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/icon.png" />
+	<link rel="stylesheet"
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/font-awesome.min.css" />
+
+	<link rel="stylesheet"
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/fontawesome-5.7.2/css/all.css" />
+
+	<!-- Google fonts -->
+	<link
+		href="//fonts.googleapis.com/css?family=Quattrocento+Sans:400,400i,700,700i"
+		rel="stylesheet" />
+	<link
+		href="//fonts.googleapis.com/css?family=Mukta:200,300,400,500,600,700,800"
+		rel="stylesheet" />
+	<!-- Google fonts -->
+
+</h:head>
+<style type="text/css">
+.label {
+	width: 20%;
+	padding: 4px;
+}
+
+.value {
+	width: 80%;
+	padding: 4px;
+}
+
+.grid {
+	width: 100%;
+}
+
+.error {
+	color: red;
+}
+
+.outputLabel {
+	font-weight: bold;
+}
+
+.grid {
+	width: 33%;
+	padding: 4px;
+}
+</style>
+<h:body>
+
+	<section class="main">
+		<div class="layer">
+
+			<p:megaMenu style="margin-top:20px">
+				<p:menuitem value="Inicio" url="login.xhtml" icon="pi pi-home" />
+
+			</p:megaMenu>
+			
+			<h:form styleClass="form-signin" id="frm">
+				<div class="text-center icon">
+					<img alt="" src="./images/LogoDian.png" width="150" />
+				</div>
+
+				<p:growl id="growl" showDetail="true" sticky="true" />
+				<p:panel id="horizontal" header="REGISTRO DE USUARIOS*">
+
+					<h:panelGrid columns="2" id="panelGrid2">
+						<p:outputLabel for="txtNombre" value="Nombres: "
+							style="font-size: 0.9em;" />
+						<p:inputText id="txtNombre"
+							binding="#{usuariosRegistroView.txtNombre}"
+							style=" font-size: 0.9em;" size="50" required="true"
+							requiredMessage="El nombre es obligatorio" />
+        
+						<p:outputLabel for="txtLogin" value=" Login" />
+						<p:inputText id="txtLogin"
+							binding="#{usuariosRegistroView.txtLogin}" required="true"
+							requiredMessage="El campo Login es obligatorio">
+							<p:ajax listener="#{usuariosRegistroView.listener_txtLogin}" />
+						</p:inputText>
+
+						<p:outputLabel for="txtContrasena" value=" Contraseña" />
+						<p:password id="txtContrasena" redisplay="true"
+							binding="#{usuariosRegistroView.txtContrasena}"
+							value="#{usuariosRegistroView.contrasena}" required="true" />
+
+						<p:outputLabel for="txtTelefono" value="Teléfono: "
+							style="font-size: 0.9em;" />
+						<p:inputMask id="txtTelefono"
+							binding="#{usuariosRegistroView.txtTelefono}"
+							style="font-size: 0.9em;" mask="999-9999999" required="false">
+						</p:inputMask>
+
+						<p:outputLabel for="txtCorreoElectronico"
+							value="Correo electrónico: " style="font-size: 0.9em;" />
+						<p:inputText id="txtCorreoElectronico" style="font-size: 0.9em;"
+							binding="#{usuariosRegistroView.txtCorreoElectronico}"
+							required="true" size="50"
+							requiredMessage="El email es obligatorio"
+							validatorMessage="El Email no es valido">
+							<f:validateRegex
+								pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+						</p:inputText>
+
+
+						<p:outputLabel for="txtNivelEducacion" style="font-size: 0.9em;"
+							value="Nivel de educación: " />
+						<p:selectOneMenu id="txtNivelEducacion" disabled="false"
+							required="true" style="font-size: 0.9em;"
+							requiredMessage="El nivel de eduación es obligatorio"
+							binding="#{usuariosRegistroView.txtNivelEducacion}" filter="true"
+							filterMatchMode="contains">
+							<f:selectItem itemLabel="Seleccione.." itemValue=" " />
+							<f:selectItem itemLabel="Bachicher" itemValue="Bachicher" />
+							<f:selectItem itemLabel="Profesional" itemValue="Profesional" />
+							<f:selectItem itemLabel="Maestría" itemValue="Maestria" />
+							<f:selectItem itemLabel="Doctorado" itemValue="Doctorado" />
+							<f:selectItem itemLabel="Otro" itemValue="Otro" />
+						</p:selectOneMenu>
+
+						<p:outputLabel for="txtOficio" style="font-size: 0.9em;"
+							value="Cargo/puesto de trabajo: " />
+						<p:inputText id="txtOficio" disabled="false"
+							style="font-size: 0.9em;" size="50" required="true"
+							binding="#{usuariosRegistroView.txtOficio}"
+							requiredMessage="El campo es obligatorio" />
+					</h:panelGrid>
+
+					<h:panelGrid columns="1">
+						<br></br>
+						<br></br>
+						<p:outputLabel value="* Campos Obligatorios"
+							style="font-size: 1.1em; background-color:#80ced6" />
+						<p:outputLabel />
+					</h:panelGrid>
+
+				</p:panel>
+				<p:panel id="panelBotones">
+					<div align="left">
+						<p:commandButton id="btnSave"
+							binding="#{usuariosRegistroView.btnSave}"
+							style="font-size: 1.1em;" value="Grabar"
+							action="#{usuariosRegistroView.action_save()}" update=":frm " />
+
+					</div>
+				</p:panel>
+
+
+
+			</h:form>
+
+
+
+
+			<div class="bottom-grid1">
+				<div class="copyright">
+					<p>
+						© 2020 <a target="balnk"> JHON CLEYBER VIVAS</a> All rights
+						reserved
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+
+
+</h:body>
+</html>

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 10:40:37 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.RecursosTtagua" table="recursos_ttagua" >
+        <id name="recursosTtaguaId" type="java.lang.Long">
+            <column name="recursos_ttagua_id" />
+            <generator class="identity" />
+        </id>
+        <property name="codigo" type="java.lang.String">
+            <column name="codigo" length="20" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="1000" />
+        </property>
+        <property name="clasificacion" type="java.lang.String">
+            <column name="clasificacion" length="300" />
+        </property>
+        <property name="descUnidadMedida" type="java.lang.String">
+            <column name="desc_unidad_medida" length="60" />
+        </property>
+        <property name="valorUnitario" type="java.lang.Double">
+            <column name="valor_unitario" precision="20" scale="8" />
+        </property>
+        <property name="descFormula" type="java.lang.String">
+            <column name="desc_formula" length="3900" />
+        </property>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="usuarioDigitacion" type="java.lang.Long">
+            <column name="usuario_digitacion" />
+        </property>
+        
+        <property name="tipoTecnologia" type="java.lang.String">
+            <column name="tipo_tecnologia" length="100" />
+        </property>
+        
+        
+        <set name="tecnologiaTratamientoAguaDetalles" table="tecnologia_tratamiento_agua_detalle" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="recursos_ttagua_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaDetalle" />
+        </set>
+    </class>
+</hibernate-mapping>

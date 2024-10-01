@@ -1,0 +1,212 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+			<p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Catálogos" url="#" />
+			    <p:menuitem value="Criterios de selección" url="#" />
+			</p:breadCrumb>
+		<h:form id="frm" style="background: #AA5533">
+
+
+			<p:panel id="panelDataTablecriterios" header="Criterios de selección">
+				<!-- <p:growl id="men"/>	 -->
+				<p:inputTextarea  value="Los recuadros en blanco se utilizan para filtrar información de la tabla" rows="1" 	cols="100" maxlength="300" autoResize="true" />
+				<p:dataTable id="tbl" value="#{criterioSeleccionView.data}"
+					var="criterios" paginator="true" rows="5"
+					rowsPerPageTemplate="5,10,15" reflow="true">
+
+
+					<p:column filterBy="#{criterios.estado}" style=" font-size: 1em; background-color:#{criterios.color}; font-weight:bold"
+						sortBy="#{criterios.estado}">
+						<f:facet name="header">
+							<h:outputText value="Estado" />
+						</f:facet>
+						<h:outputText value="#{criterios.estado}" />
+					</p:column>
+
+
+					<p:column filterBy="#{criterios.nombre}" style=" font-size: 1em; background-color:#{criterios.color}; font-weight:bold"
+						sortBy="#{criterios.nombre}" >
+						<f:facet name="header">
+							<h:outputText value="Criterios" />
+						</f:facet>
+						<h:outputText value="#{criterios.nombre}" />
+						
+						
+						</p:column>
+				
+
+
+
+					<p:column headerText="Opciones" exportable="false">
+						<div align="center">
+							<p:commandButton id="btnEdit" icon="ui-icon-pencil"
+								update=":dialogCriterioSeleccion" title="Editar" value="Editar"
+								actionListener="#{criterioSeleccionView.action_edit}">
+								<f:attribute name="selectedCriterioSeleccion"
+									value="#{criterios}" />
+							</p:commandButton>
+						</div>
+					</p:column>
+
+				</p:dataTable>
+			</p:panel>
+			<p:panel id="panelBoton">
+				<div align="center">
+					<p:commandButton id="btnNew" value="Nuevo" icon="ui-icon-newwin"
+						action="#{criterioSeleccionView.action_new()}"
+						update=":dialogCriterioSeleccion" />
+				</div>
+			</p:panel>
+		</h:form>
+		<p:dialog id="dialogCriterioSeleccion" appendTo="@(body)"
+			draggable="true" closable="true"
+			visible="#{criterioSeleccionView.showDialog}" resizable="false"
+			modal="true" width="850" showEffect="fade" styleClass="dialogFix"
+			responsive="true">
+			<h:form id="formDialog">
+				<p:messages id="msg" closable="true" />
+				<p:panel id="panelcriterios" header="Criterios de selección">
+
+					<h:panelGrid columns="2" id="panelGrid">
+
+						<p:outputLabel for="txtEstado" value="Estado: " />
+						<p:selectOneRadio id="txtEstado" disabled="true"
+							binding="#{criterioSeleccionView.txtEstado}" required="true"
+							requiredMessage="Seleccione un estado">
+							<f:selectItem itemLabel="Activo" itemValue="A" />
+							<f:selectItem itemLabel="Inactivo" itemValue="I" />
+						</p:selectOneRadio>
+					</h:panelGrid>
+
+
+								<h:panelGrid columns="4">
+									<p:outputLabel for="txtNombre" value="Descripción:" />
+									<p:inputTextarea id="txtNombre"
+										binding="#{criterioSeleccionView.txtNombre}" rows="1"
+										cols="45" maxlength="300" autoResize="true" />
+										
+									<p:outputLabel value=" Peso: " style="visibility:hidden"  />
+									<p:inputText id="txtPeso" disabled="false"
+										style="visibility:hidden"
+										binding="#{criterioSeleccionView.txtPeso}" size="6">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									
+								</h:panelGrid>
+						
+
+						
+								<h:panelGrid columns="4">
+									
+									<p:outputLabel for="txtObservacion" value="Observación:" />
+									<p:inputTextarea id="txtObservacion"
+										binding="#{criterioSeleccionView.txtObservacion}" rows="1"
+										cols="45" maxlength="300" autoResize="true" />
+									
+									<!-- id auto incrementable -->
+									<p:inputText style="visibility:hidden"
+										id="txtCriterioSeleccionId" size="6"
+										binding="#{criterioSeleccionView.txtCriterioSeleccionId}">
+									</p:inputText>
+									
+									<p:inputText style="visibility:hidden" size="6"/>
+
+								</h:panelGrid>
+
+						
+					<h:outputLabel value="Subcriterios de selección"
+						style="font-size: 1.1em;" />
+
+					<h:panelGrid columns="8">
+
+						<p:outputLabel for="txtSubCriterio" value="Subcriterio selección:" />
+						<p:inputTextarea id="txtSubCriterio"
+							binding="#{criterioSeleccionView.txtSubCriterio}" rows="2"
+							cols="45" maxlength="300" autoResize="true" />
+							
+							
+						<p:outputLabel value="Peso SubCriterio: " 
+							style="visibility:hidden" />
+						<p:inputText id="txtPesoSubCriterio" disabled="false"
+							style="visibility:hidden"
+							binding="#{criterioSeleccionView.txtPesoSubCriterio}" size="1">
+							<f:converter converterId="javax.faces.Double" />
+						</p:inputText>
+						
+						<p:inputText style="visibility:hidden" size="1"/>
+						
+						<p:commandButton id="btnAgregarSubCriterio"
+								icon="ui-icon-plusthick"
+								binding="#{criterioSeleccionView.btnAgregarSubCriterio}"
+								value="Agregar"
+								action="#{criterioSeleccionView.action_agregarSubCriterio}"
+								update="tablaSubCriterioSeleccion :dialogCriterioSeleccion, txtSubCriterio, txtPesoSubCriterio" />
+						
+
+					</h:panelGrid>
+
+
+
+					<p:outputPanel>
+						<p:dataTable id="tablaSubCriterioSeleccion"
+							value="#{criterioSeleccionView.dataSubCriterioSeleccion}"
+							var="listaSubCriterioSeleccion" paginator="true" rows="3"
+							rowsPerPageTemplate="3,10,15" editable="true" reflow="true">
+
+							<p:column headerText="Subcriterio">
+								<p:cellEditor>
+									<f:facet name="output">
+										<h:outputText style="font-size: 0.9em;"
+											value="#{listaSubCriterioSeleccion.nombre}" />
+									</f:facet>
+									<f:facet name="input">
+										<p:inputText value="#{listaSubCriterioSeleccion.nombre}" />
+									</f:facet>
+								</p:cellEditor>
+							</p:column>
+
+
+
+
+							<p:column headerText="Opciones">
+								<div align="center">
+									<p:commandButton id="btnDelete" icon="ui-icon-trash"
+										actionListener="#{criterioSeleccionView.actionDeleteSubCriterioSeleccion}"
+										required="false" title="Borrar" value="Borrar"
+										style=" font-size: 1em; background-color:#E74C3C; font-weight:bold"	
+										onclick="if(!confirm('Realmente desea borrar este registro?')){return false;}"
+										update="tablaSubCriterioSeleccion :dialogCriterioSeleccion">
+										<f:attribute name="selectSubCriterioSeleccion"
+											value="#{listaSubCriterioSeleccion}" />
+									</p:commandButton>
+								</div>
+							</p:column>
+						</p:dataTable>
+					</p:outputPanel>
+
+
+
+				</p:panel>
+				<p:panel id="panelBotones">
+					<div align="center">
+						<p:commandButton id="btnSave" icon="ui-icon-disk"
+							binding="#{criterioSeleccionView.btnSave}" value="Guardar"
+							action="#{criterioSeleccionView.action_save()}"
+							update=":dialogCriterioSeleccion :frm:panelDataTablecriterios" />
+						<p:commandButton id="btnClear" icon="ui-icon-trash"
+							value="Limpiar" action="#{criterioSeleccionView.action_clear()}"
+							process="@this" update=":dialogCriterioSeleccion" />
+					</div>
+				</p:panel>
+			</h:form>
+		</p:dialog>
+
+	</ui:define>
+</ui:composition>

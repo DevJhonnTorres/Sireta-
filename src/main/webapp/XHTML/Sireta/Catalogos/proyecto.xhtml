@@ -1,0 +1,320 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Catálogos" url="#" />
+			    <p:menuitem value="Proyectos" url="#" />
+			</p:breadCrumb>
+		<h:form id="frm">
+
+
+					<p:panel id="panelDataTableproyectos" header="Proyectos">
+						<!-- <p:growl id="men"/>	 -->
+						<p:dataTable id="tbl" value="#{proyectoView.data}" var="proyectos"
+							paginator="true" rows="5" rowsPerPageTemplate="5,10,15"
+							reflow="true">
+							
+
+							<p:column filterBy="#{proyectos.estado}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+								sortBy="#{proyectos.estado}">
+								<f:facet name="header">
+									<h:outputText value="Estado" />
+								</f:facet>
+								<h:outputText value="#{proyectos.estado}" />
+							</p:column>
+
+
+							<p:column filterBy="#{proyectos.nombre}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+								sortBy="#{proyectos.nombre}">
+								<f:facet name="header">
+									<h:outputText value="Proyectos" />
+								</f:facet>
+								<h:outputText value="#{proyectos.nombre}" />
+							</p:column>
+							
+							 
+							
+							
+							<p:column filterBy="#{proyectos.descripcion}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+								sortBy="#{proyectos.descripcion}">
+								<f:facet name="header">
+									<h:outputText value="Descripción" />
+								</f:facet>
+								<h:outputText value="#{proyectos.descripcion}" />
+							</p:column>
+							
+							
+							
+							<p:column headerText="Opciones" exportable="false">
+								<div align="center">
+									<p:commandButton id="btnEdit"  
+										update=":dialogProyecto" title ="Editar" value="Editar"
+										actionListener="#{proyectoView.action_edit}">
+										<f:attribute name="selectedProyecto" value="#{proyectos}" />
+									</p:commandButton>
+									
+								 
+								</div>
+							</p:column>
+
+						</p:dataTable>
+					</p:panel>
+					<p:panel id="panelBoton">
+						<div align="center">
+							<p:commandButton id="btnNew" value="Nuevo" icon="ui-icon-newwin"
+								action="#{proyectoView.action_new()}" update=":dialogProyecto" />
+						</div>
+					</p:panel>
+				</h:form>
+				<p:dialog id="dialogProyecto" appendTo="@(body)" draggable="true"
+					closable="true" visible="#{proyectoView.showDialog}"
+					resizable="false" modal="true" width="900" showEffect="fade"
+					styleClass="dialogFix" responsive="true">
+					<h:form id="formDialog">
+						<p:messages id="msg" closable="true" />
+						<p:tabView>
+							<p:tab title="Caracteristicas">
+
+								<p:panel id="panelproyectos" header="Párametros">
+									<h:panelGrid columns="2" id="panelGrid">
+
+										<p:outputLabel for="txtEstado" value="Estado: " />
+										<p:selectOneRadio id="txtEstado" disabled="true"
+											binding="#{proyectoView.txtEstado}" required="true"
+											requiredMessage="Seleccione un estado">
+											<f:selectItem itemLabel="Activo" itemValue="A" />
+											<f:selectItem itemLabel="Inactivo" itemValue="I" />
+										</p:selectOneRadio>
+
+										<p:outputLabel for="txtNombre" value="Nombre:" />
+										<p:inputTextarea id="txtNombre"
+											binding="#{proyectoView.txtNombre}" rows="2" cols="50" required="true"
+											maxlength="300" autoResize="true" />
+
+										<p:outputLabel for="txtDescripcion" value="Descripción:" />
+										<p:inputTextarea id="txtDescripcion"
+											binding="#{proyectoView.txtDescripcion}" rows="2" cols="50" required="true"
+											maxlength="300" autoResize="true" />
+											
+										<p:outputLabel for="txtEstadoId_Estado" style="font-size: 0.9em;"
+											value="Departamento:" />
+										<p:selectOneMenu id="txtEstadoId_Estado" style="font-size: 0.9em;"
+											binding="#{proyectoView.txtEstadoId_Estado}"
+											required="true" filterMatchMode="contains" filter="true" filterPlaceholder="contains"
+											requiredMessage="Seleccione un estado/departamento">
+											<f:selectItem itemLabel="Seleccione un estado/departamento"
+												itemValue="" />
+											<f:selectItems value="#{proyectoView.selectEstado}" />
+											<p:ajax update="txtCiudadId_Ciudad" />
+										</p:selectOneMenu>
+
+										<p:outputLabel for="txtCiudadId_Ciudad" value="Ciudad: " />
+										<p:selectOneMenu id="txtCiudadId_Ciudad" rendered="true"
+											binding="#{proyectoView.txtCiudadId_Ciudad}" filter="true"
+											filterMatchMode="contains" disabled="true"> 
+											<f:selectItem itemLabel="Seleccione una ciudad" itemValue="" />
+											<f:selectItems value="#{proyectoView.selectCiudad}" />
+										</p:selectOneMenu>
+										
+											<p:outputLabel value="Población:"  style="font-size: 1.1em;"/>
+											
+											<p:inputText id="txtPoblacion" disabled="false"
+												binding="#{proyectoView.txtPoblacion}" size="12" style="background-color: #99ffcc;  font-size: 1em; ">
+												<f:converter converterId="javax.faces.Double" />
+											</p:inputText>
+											
+									</h:panelGrid>
+
+										
+									<h:panelGrid columns="1">
+										<!-- id auto incrementable -->
+										<p:inputText style="visibility:hidden" id="txtProyectoId"
+											binding="#{proyectoView.txtProyectoId}">
+										</p:inputText>
+									</h:panelGrid>
+							
+
+
+								</p:panel>
+							</p:tab>
+
+							<p:tab title="Criterios  de selección asociados">
+								<p:panel>
+									<h:panelGrid columns="2">
+										<p:outputLabel for="txtCriterioSeleccion"
+											value="Criterios de selección: " />
+										<p:selectOneMenu id="txtCriterioSeleccion"
+											binding="#{proyectoView.txtCriterioSeleccion}" filter="true"
+											filterMatchMode="contains" disabled="true">
+											<f:selectItem itemLabel="Seleccione un criterio" itemValue="" />
+											<f:selectItems
+												value="#{proyectoView.selectItemCriterioSeleccion}" />
+										</p:selectOneMenu>
+
+									</h:panelGrid>
+									<h:panelGrid columns="2" style="margin:10px;" cellpadding="5">
+										<f:facet name="header">
+											<p:commandButton id="agregarCriterios"
+												icon="ui-icon-plusthick"
+												binding="#{proyectoView.agregarCriterios}"
+												value="Agregar criterios"
+												action="#{proyectoView.action_agregarCriteriosSeleccion}"
+												update="tablaproyectosSeleccion :dialogProyecto, txtCriterioSeleccion" />
+
+
+										</f:facet>
+									</h:panelGrid>
+
+
+									<p:outputPanel>
+										<p:dataTable id="tablaproyectosSeleccion"
+											value="#{proyectoView.dataProyectoCriteriosSeleccion}"
+											var="listaproyectosSeleccion" paginator="true" rows="5"
+											rowsPerPageTemplate="5,10,15" editable="true" reflow="true">
+
+											<p:column headerText="Criterio selección">
+												<p:cellEditor>
+													<f:facet name="output">
+														<h:outputText style="font-size: 0.9em;"
+															value="#{listaproyectosSeleccion.nombreCriterio}" />
+													</f:facet>
+													<f:facet name="input">
+														<p:inputText value="#{listaproyectosSeleccion.nombreCriterio}" readonly="true" />
+													</f:facet>
+												</p:cellEditor>
+											</p:column>
+											
+											<p:column headerText="Secuencia">
+												<p:cellEditor>
+													<f:facet name="output">
+														<h:outputText style="font-size: 0.9em;"
+															value="#{listaproyectosSeleccion.secuencia}" />
+													</f:facet>
+													<f:facet name="input">
+														<p:inputText value="#{listaproyectosSeleccion.secuencia}" readonly="true" />
+													</f:facet>
+												</p:cellEditor>
+											</p:column>
+
+
+											<p:column headerText="Opciones">
+												<div align="center">
+													<p:commandButton id="btnDelete1" icon="ui-icon-trash"
+														actionListener="#{proyectoView.actionDeleteProyectoCriteriosSeleccion}"
+														required="false" title="Borrar"  value="Borrar"
+														style=" font-size: 1em; background-color:#E74C3C; font-weight:bold"	
+														onclick="if(!confirm('Realmente desea borrar este registro?')){return false;}"
+														update="tablaproyectosSeleccion :dialogProyecto">
+														<f:attribute name="selectProyectoCriteriosSeleccion"
+															value="#{listaproyectosSeleccion}" />
+													</p:commandButton>
+												</div>
+											</p:column>
+										</p:dataTable>
+									</p:outputPanel>
+
+								</p:panel>
+							</p:tab>
+
+							<p:tab title="Alternativas de tratamiento  asociados">
+								<p:panel>
+									<h:panelGrid columns="2">
+										<p:outputLabel for="txtAlternativaSta"
+											value="Lista de AlternativaSta: " />
+										<p:selectOneMenu id="txtAlternativaSta"
+											binding="#{proyectoView.txtAlternativaSta}" filter="true"
+											filterMatchMode="contains" disabled="true">
+											<f:selectItem itemLabel="Seleccione una alternativa"
+												itemValue="" />
+											<f:selectItems
+												value="#{proyectoView.selectItemAlternativaSta}" />
+										</p:selectOneMenu>
+									</h:panelGrid>
+
+									<h:panelGrid columns="2" style="margin:10px;" cellpadding="5">
+										<f:facet name="header">
+											<p:commandButton id="agregarAlternativaSta"
+												icon="ui-icon-plusthick"
+												binding="#{proyectoView.agregarAlternativaSta}"
+												value="Agregar AlternativaSta"
+												action="#{proyectoView.action_agregarAlternativaSta}"
+												update="tablaAlternativaSta :dialogProyecto, txtAlternativaSta" />
+
+
+										</f:facet>
+									</h:panelGrid>
+
+
+									<p:outputPanel>
+										<p:dataTable id="tablaAlternativaSta"
+											value="#{proyectoView.dataProyectoAlternativaSta}"
+											var="listaAlternativaSta" paginator="true" rows="5"
+											rowsPerPageTemplate="5,10,15" editable="true" reflow="true">
+
+											<p:column headerText="Lista AlternativaSta">
+												<p:cellEditor>
+													<f:facet name="output">
+														<h:outputText style="font-size: 0.9em;"
+															value="#{listaAlternativaSta.nombreAlternativaSta}" />
+													</f:facet>
+													<f:facet name="input">
+														<p:inputText value="#{listaAlternativaSta.nombreAlternativaSta}" readonly="true" />
+													</f:facet>
+												</p:cellEditor>
+											</p:column>
+
+											<p:column headerText="Secuencia">
+												<p:cellEditor>
+													<f:facet name="output">
+														<h:outputText style="font-size: 0.9em;"
+															value="#{listaAlternativaSta.secuencia}" />
+													</f:facet>
+													<f:facet name="input">
+														<p:inputText value="#{listaAlternativaSta.secuencia}" readonly="true" />
+													</f:facet>
+												</p:cellEditor>
+											</p:column>
+
+											<p:column headerText="Opciones">
+												<div align="center">
+													<p:commandButton id="btnDelete1" icon="ui-icon-trash"
+														actionListener="#{proyectoView.actionDeleteProyectoAlternativaSta}"
+														required="false" title="Borrar"  value="Borrar"
+														style=" font-size: 1em; background-color:#E74C3C; font-weight:bold"	
+														onclick="if(!confirm('Realmente desea borrar este registro?')){return false;}"
+														update="tablaAlternativaSta :dialogProyecto">
+														<f:attribute name="selectProyectoAlternativaSta"
+															value="#{listaAlternativaSta}" />
+													</p:commandButton>
+												</div>
+											</p:column>
+										</p:dataTable>
+									</p:outputPanel>
+								</p:panel>
+							</p:tab>
+
+
+						</p:tabView>
+
+						<p:panel id="panelBotones">
+							<div align="center">
+								<p:commandButton id="btnSave" icon="ui-icon-disk"
+									binding="#{proyectoView.btnSave}" value="Guardar"
+									action="#{proyectoView.action_save()}"
+									update=":dialogProyecto :frm:panelDataTableproyectos" />
+								<p:commandButton id="btnClear" icon="ui-icon-trash"
+									value="Limpiar" action="#{proyectoView.action_clear()}"
+									process="@this" update=":dialogProyecto" />
+							</div>
+						</p:panel>
+					</h:form>
+				</p:dialog>
+	
+		</ui:define>
+	</ui:composition>
+

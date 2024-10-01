@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.SubAlternativaCostos" table="sub_alternativa_costos" >
+        <id name="subAlternativaCostosId" type="java.lang.Long">
+            <column name="sub_alternativa_costos_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="subAlternativaSta" class="co.com.arcosoft.modelo.SubAlternativaSta" fetch="select">
+            <column name="sub_alternativa_sta_id" />
+        </many-to-one>
+        <many-to-one name="listaCostos" class="co.com.arcosoft.modelo.ListaCostos" fetch="select">
+            <column name="lista_costos_id" />
+        </many-to-one>
+        <property name="valorTotalCostos" type="java.lang.Double">
+            <column name="valor_total_costos" precision="16" scale="4" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="usuarioCreacion" type="java.lang.Long">
+            <column name="usuario_creacion" />
+        </property>
+        <property name="usuarioModificacion" type="java.lang.Long">
+            <column name="usuario_modificacion" />
+        </property>
+    </class>
+</hibernate-mapping>

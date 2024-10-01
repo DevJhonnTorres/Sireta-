@@ -1,0 +1,368 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<ui:composition>
+	<!-- Sidebar -->
+		<div class="sidebar sidebar-style-2">			
+			<div class="sidebar-wrapper scrollbar scrollbar-inner">
+				<div class="sidebar-content">
+					<div class="user">
+						<div class="avatar-sm float-left mr-2">
+						  	<i  style="color:gray; font-size:30px; margin:8px "  class="fas fa-user-circle " ></i>
+						</div>
+						<div class="info">
+							<a data-toggle="collapse" href="#collapseExample" aria-expanded="true">
+								<span>
+									Hizrian
+									<span class="user-level">Administrator</span>
+									<span class="caret"></span>
+								</span>
+							</a>
+							<div class="clearfix"></div>
+
+							<div class="collapse in" id="collapseExample">
+								<ul class="nav">
+								    <li>
+									  <a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/j_spring_security_logout"><span class="link-collapse">Salir</span></a>
+									
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+					<ul class="nav nav-primary">
+
+						<li class="nav-section">
+							<span class="sidebar-mini-icon">
+								<i class="fa fa-ellipsis-h"></i>
+							</span>
+							<h4 class="text-section">Administración</h4>
+						</li>
+						
+						<li class="nav-item">
+							<a data-toggle="collapse" href="#submenu">
+								<i class="fas fa-cogs"></i>
+								<p>Catalogos</p>
+								<span class="caret"></span>
+							</a>
+							<div class="collapse" id="submenu">
+								<ul class="nav nav-collapse">
+									<li>
+										<a data-toggle="collapse" href="#subnav1">
+											<span class="sub-item">Generales</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnav1">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/companiaListDataTable.xhtml">
+														<span class="sub-item">Compañia</span>
+													</a>
+												</li>
+												<li>
+												<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/paisListDataTable.xhtml">
+														<span class="sub-item">Pais</span>
+													</a>
+												</li>
+														
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/estadoListDataTable.xhtml">
+														<span class="sub-item">Estado</span>
+													</a>
+												</li>
+
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ciudadListDataTable.xhtml">
+														<span class="sub-item">Ciudad</span>
+													</a>
+												</li>
+												
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/barrioListDataTable.xhtml">
+														<span class="sub-item">Barrio</span>
+													</a>
+												</li>
+												
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/monedaListDataTable.xhtml">
+														<span class="sub-item">Moneda</span>
+													</a>
+												</li>
+												
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/etniaListDataTable.xhtml">
+														<span class="sub-item">Etnia</span>
+													</a>
+												</li>
+												
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/entBancListDataTable.xhtml">
+														<span class="sub-item">Entidad Bancaria</span>
+													</a>
+												</li>
+
+											</ul>
+										</div>
+									</li>
+									<li>
+										<a data-toggle="collapse" href="#subnav2">
+											<span class="sub-item">Inventario</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnav2">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/udadMedListDataTable.xhtml">
+														<span class="sub-item">Unidad de Medida</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/tipoProductoListDataTable.xhtml">
+														<span class="sub-item">Tipo Producto</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/categoriaProductoListDataTable.xhtml">
+														<span class="sub-item">Categoría de Producto</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/marcaListDataTable.xhtml">
+														<span class="sub-item">Marca</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/productoListDataTable.xhtml">
+														<span class="sub-item">Productos/Servicios</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									
+									<li>
+										<a data-toggle="collapse" href="#subnav3">
+											<span class="sub-item">Personal</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnav3">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/profesionListDataTable.xhtml">
+														<span class="sub-item">Profesión/Cargo</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/especialidadListDataTable.xhtml">
+														<span class="sub-item">Especialidad</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/trabajadorListDataTable.xhtml">
+														<span class="sub-item">Personal/Empleados</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									
+									<li>
+										<a data-toggle="collapse" href="#subnav4">
+											<span class="sub-item">Historia Clinica</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnav4">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/tipoDiagnosticoListDataTable.xhtml">
+														<span class="sub-item">Tipo de Diagnostico</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									
+									<li>
+										<a data-toggle="collapse" href="#subnav5">
+											<span class="sub-item">Facturación</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnav5">
+											<ul class="nav nav-collapse subnav">
+												<li>
+												    
+												    <a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/persEmprListDataTable.xhtml">
+														<span class="sub-item">Proveedores/Empresas</span>
+													</a>
+													
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/conceptoPagoListDataTable.xhtml">
+														<span class="sub-item">Concepto de Pago</span>
+													</a>
+												     
+													<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/contratoListDataTable.xhtml">
+														<span class="sub-item">Contratos</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									
+									<li>
+										<a href="#">
+											<span class="sub-item">Level 1</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</li>
+
+<!-- 						<li class="nav-section">
+							<span class="sidebar-mini-icon">
+								<i class="fa fa-ellipsis-h"></i>
+							</span>
+							<h4 class="text-section">Transacciones</h4>
+						</li> -->
+						
+						<li class="nav-item">
+							<a data-toggle="collapse" href="#base">
+								<i class="fas fa-user-md"></i>
+								<p>Consultorio</p>
+								<span class="caret"></span>
+							</a>
+							<div class="collapse" id="base">
+								<ul class="nav nav-collapse">
+									<li>
+										<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/pacienteListDataTable.xhtml">
+											<span class="sub-item">Pacientes</span>
+										</a>
+									</li>
+									<li>
+										<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/agendarCitasListDataTable.xhtml">
+											<span class="sub-item">Agendador de Citas</span>
+										</a>
+									</li>
+									<li>
+										<a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/datFacturacionPacienteListDataTable.xhtml">
+											<span class="sub-item">Facturación</span>
+										</a>
+									</li>
+									
+								</ul>
+							</div>
+						</li>
+
+						<li class="nav-item">
+							<a data-toggle="collapse" href="#submenuR">
+								<i class="far fa-chart-bar"></i>
+								<p>Reportes</p>
+								<span class="caret"></span>
+							</a>
+							<div class="collapse" id="submenuR">
+								<ul class="nav nav-collapse">
+									<li>
+										<a data-toggle="collapse" href="#subnavR">
+											<span class="sub-item">Facturación</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnavR">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#">
+														<span class="sub-item">Ingresos/Egresos</span>
+													</a>
+												</li>
+												<li>
+													<a href="#">
+														<span class="sub-item">Level 2</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li>
+										<a data-toggle="collapse" href="#subnavR">
+											<span class="sub-item">Level 1</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnavR">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#">
+														<span class="sub-item">Level 2</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li>
+										<a href="#">
+											<span class="sub-item">Level 1</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</li>
+						
+						
+						<li class="nav-section">
+							<span class="sidebar-mini-icon">
+								<i class="fa fa-ellipsis-h"></i>
+							</span>
+							<h4 class="text-section">SGU</h4>
+						</li>
+						
+						<li class="nav-item">
+							<a data-toggle="collapse" href="#submenuSG">
+								<i class="fas fa-user-cog"></i>
+								<p>Gestión de Usuarios</p>
+								<span class="caret"></span>
+							</a>
+							<div class="collapse" id="submenuSG">
+								<ul class="nav nav-collapse">
+									<li>
+										<a data-toggle="collapse" href="#subnavSG">
+											<span class="sub-item">Level 1</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnavSG">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#">
+														<span class="sub-item">Level 2</span>
+													</a>
+												</li>
+												<li>
+													<a href="#">
+														<span class="sub-item">Level 2</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li>
+										<a data-toggle="collapse" href="#subnavSG">
+											<span class="sub-item">Level 1</span>
+											<span class="caret"></span>
+										</a>
+										<div class="collapse" id="subnavSG">
+											<ul class="nav nav-collapse subnav">
+												<li>
+													<a href="#">
+														<span class="sub-item">Level 2</span>
+													</a>
+												</li>
+											</ul>
+										</div>
+									</li>
+									<li>
+										<a href="#">
+											<span class="sub-item">Level 1</span>
+										</a>
+									</li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- End Sidebar -->
+</ui:composition>
+</html>

@@ -1,0 +1,408 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 14/08/2023 05:50:19 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.Proyecto" table="proyecto" >
+        <id name="proyectoId" type="java.lang.Long">
+            <column name="proyecto_id" />
+            <generator class="identity" />
+        </id>
+        <property name="codigo" type="java.lang.String">
+            <column name="codigo" length="20" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="300" />
+        </property>
+        <property name="descripcion" type="java.lang.String">
+            <column name="descripcion" length="3900" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="usuarioCreacion" type="java.lang.Long">
+            <column name="usuario_creacion" />
+        </property>
+        <property name="usuarioModificacion" type="java.lang.Long">
+            <column name="usuario_modificacion" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <many-to-one name="ciudad" class="co.com.arcosoft.modelo.Ciudad" fetch="select">
+            <column name="ciudad_id" />
+        </many-to-one>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="poblacion" type="java.lang.Double">
+            <column name="poblacion" precision="16" scale="4" />
+        </property>
+        <property name="deFechaProyecto" type="java.util.Date">
+            <column name="de_fecha_proyecto" length="19" />
+        </property>
+        <property name="deAnioProyecto" type="java.lang.Long">
+            <column name="de_anio_proyecto" />
+        </property>
+         <property name="anioFiscal" type="java.lang.Long">
+            <column name="anio_fiscal_id" />
+        </property>
+        <property name="deTemperaturaMediaLocalidad" type="java.lang.Double">
+            <column name="de_temperatura_media_localidad" precision="12" scale="4" />
+        </property>
+        <property name="deTipoProyecto" type="java.lang.String">
+            <column name="de_tipo_proyecto" length="60" />
+        </property>
+        <property name="deNumeroOcupantesPermanentes" type="java.lang.Double">
+            <column name="de_numero_ocupantes_permanentes" precision="12" scale="4" />
+        </property>
+        <property name="deNumeroOcupantesTemporales" type="java.lang.Double">
+            <column name="de_numero_ocupantes_temporales" precision="12" scale="4" />
+        </property>
+        <property name="deContribuccionAguaResidualOcuPermanentes" type="java.lang.Double">
+            <column name="de_contribuccion_agua_residual_ocu_permanentes" precision="12" scale="4" />
+        </property>
+        <property name="deContribuccionAguaResidualOcuTemporales" type="java.lang.Double">
+            <column name="de_contribuccion_agua_residual_ocu_temporales" precision="12" scale="4" />
+        </property>
+        <property name="deTieneDatosCaudalesDiseno" type="java.lang.String">
+            <column name="de_tiene_datos_caudales_diseno" length="20" />
+        </property>
+        <property name="deCaudalMedioDiarioLts" type="java.lang.Double">
+            <column name="de_caudal_medio_diario_lts" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMedioDiarioM3s" type="java.lang.Double">
+            <column name="de_caudal_medio_diario_m3s" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMedioDiarioM3d" type="java.lang.Double">
+            <column name="de_caudal_medio_diario_m3d" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMaximoDiarioLts" type="java.lang.Double">
+            <column name="de_caudal_maximo_diario_lts" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMaximoDiarioM3s" type="java.lang.Double">
+            <column name="de_caudal_maximo_diario_m3s" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMaximoDiarioM3d" type="java.lang.Double">
+            <column name="de_caudal_maximo_diario_m3d" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMinimoDiarioLts" type="java.lang.Double">
+            <column name="de_caudal_minimo_diario_lts" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMinimoDiarioM3s" type="java.lang.Double">
+            <column name="de_caudal_minimo_diario_m3s" precision="12" scale="4" />
+        </property>
+        <property name="deCaudalMinimoDiarioM3d" type="java.lang.Double">
+            <column name="de_caudal_minimo_diario_m3d" precision="12" scale="4" />
+        </property>
+        <property name="dePoblacionCensoMasAntiguo" type="java.lang.Double">
+            <column name="de_poblacion_censo_mas_antiguo" precision="12" scale="4" />
+        </property>
+        <property name="deAnioCensoMasAntiguo" type="java.lang.Double">
+            <column name="de_anio_censo_mas_antiguo" precision="12" scale="4" />
+        </property>
+        <property name="dePoblacionCensoMasReciente" type="java.lang.Double">
+            <column name="de_poblacion_censo_mas_reciente" precision="12" scale="4" />
+        </property>
+        <property name="deAnioCensoMasReciente" type="java.lang.Double">
+            <column name="de_anio_censo_mas_reciente" precision="12" scale="4" />
+        </property>
+        <property name="dePeriodoDisenoAnios" type="java.lang.Double">
+            <column name="de_periodo_diseno_anios" precision="12" scale="4" />
+        </property>
+        <property name="deCoeficienteRetorno" type="java.lang.Double">
+            <column name="de_coeficiente_retorno" precision="12" scale="4" />
+        </property>
+        <property name="deDotacionNetaAguaPotable" type="java.lang.Double">
+            <column name="de_dotacion_neta_agua_potable" precision="12" scale="4" />
+        </property>
+        <property name="ppTipoMetodoCalculoPoblacionFutura" type="java.lang.String">
+            <column name="pp_tipo_metodo_calculo_poblacion_futura" length="100" />
+        </property>
+        <property name="ppPoblacionProyectadaFuturaMetodoAritmetico" type="java.lang.Double">
+            <column name="pp_poblacion_proyectada_futura_metodo_aritmetico" precision="12" scale="4" />
+        </property>
+        <property name="ppTasaCrecimientoPoblacionalR" type="java.lang.Double">
+            <column name="pp_tasa_crecimiento_poblacional_r" precision="12" scale="4" />
+        </property>
+        <property name="ppPoblacionProyectadaFuturaMetodoGeometrico" type="java.lang.Double">
+            <column name="pp_poblacion_proyectada_futura_metodo_geometrico" precision="12" scale="4" />
+        </property>
+        <property name="ppPoblacionProyectadaFuturaMetodoLogaritmico" type="java.lang.Double">
+            <column name="pp_poblacion_proyectada_futura_metodo_logaritmico" precision="12" scale="4" />
+        </property>
+        <property name="ppPoblacionCensoAdicional1" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional1" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional1" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional1" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarSegundoCenso" type="java.lang.String">
+            <column name="pp_registrar_segundo_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional2" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional2" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional2" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional2" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarTercerCenso" type="java.lang.String">
+            <column name="pp_registrar_tercer_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional3" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional3" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional3" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional3" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarCuartoCenso" type="java.lang.String">
+            <column name="pp_registrar_cuarto_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional4" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional4" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional4" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional4" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarQuintoCenso" type="java.lang.String">
+            <column name="pp_registrar_quinto_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional5" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional5" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional5" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional5" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarSextoCenso" type="java.lang.String">
+            <column name="pp_registrar_sexto_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional6" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional6" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional6" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional6" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarSeptimoCenso" type="java.lang.String">
+            <column name="pp_registrar_septimo_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional7" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional7" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional7" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional7" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarOctavoCenso" type="java.lang.String">
+            <column name="pp_registrar_octavo_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional8" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional8" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional8" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional8" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarNovenoCenso" type="java.lang.String">
+            <column name="pp_registrar_noveno_censo" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional9" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional9" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional9" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional9" precision="12" scale="4" />
+        </property>
+        <property name="ppRegistrarTdecimoCenso10" type="java.lang.String">
+            <column name="pp_registrar_tdecimo_censo10" length="100" />
+        </property>
+        <property name="ppPoblacionCensoAdicional10" type="java.lang.Double">
+            <column name="pp_poblacion_censo_adicional10" precision="12" scale="4" />
+        </property>
+        <property name="ppAnioCensoAdicional10" type="java.lang.Double">
+            <column name="pp_anio_censo_adicional10" precision="12" scale="4" />
+        </property>
+        <property name="ppTasaCrecimientoPoblacionalK1" type="java.lang.Double">
+            <column name="pp_tasa_crecimiento_poblacional_k1" precision="12" scale="4" />
+        </property>
+        <property name="ppTasaCrecimientoPoblacionalK2" type="java.lang.Double">
+            <column name="pp_tasa_crecimiento_poblacional_k2" precision="12" scale="4" />
+        </property>
+        <property name="ppTasaCrecimientoPoblacionalK3" type="java.lang.Double">
+            <column name="pp_tasa_crecimiento_poblacional_k3" precision="12" scale="4" />
+        </property>
+        <property name="ppTasaCrecimientoPoblacionalK" type="java.lang.Double">
+            <column name="pp_tasa_crecimiento_poblacional_k" precision="12" scale="4" />
+        </property>
+        <property name="ppPoblacionProyectadaFuturaPf" type="java.lang.Double">
+            <column name="pp_poblacion_proyectada_futura_pf" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguasResidualesGenOcuPermanentesLtdia" type="java.lang.Double">
+            <column name="cc_caudal_aguas_residuales_gen_ocu_permanentes_ltdia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguasResidualesGenOcuPermanentesM3dia" type="java.lang.Double">
+            <column name="cc_caudal_aguas_residuales_gen_ocu_permanentes_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguasResidualesGenOcuTemporalesLtdia" type="java.lang.Double">
+            <column name="cc_caudal_aguas_residuales_gen_ocu_temporales_ltdia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguasResidualesGenOcuTemporalesM3dia" type="java.lang.Double">
+            <column name="cc_caudal_aguas_residuales_gen_ocu_temporales_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaMedioDisenoLtdia" type="java.lang.Double">
+            <column name="cc_caudal_agua_medio_diseno_ltdia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaMedioDisenoM3dia" type="java.lang.Double">
+            <column name="cc_caudal_agua_medio_diseno_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguasResidualesDomesticasLts" type="java.lang.Double">
+            <column name="cc_caudal_aguas_residuales_domesticas_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguasResidualesDomesticasM3dia" type="java.lang.Double">
+            <column name="cc_caudal_aguas_residuales_domesticas_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaNoDomesticadasAporteIndustrial" type="java.lang.String">
+            <column name="cc_caudal_agua_no_domesticadas_aporte_industrial" length="100" />
+        </property>
+        <property name="ccTieneRegistrosMedicionCaudalesOrigenIndustrial" type="java.lang.String">
+            <column name="cc_tiene_registros_medicion_caudales_origen_industrial" length="100" />
+        </property>
+        <property name="ccAreaIndustrial" type="java.lang.Double">
+            <column name="cc_area_industrial" precision="12" scale="4" />
+        </property>
+        <property name="ccAporteIndustrial" type="java.lang.Double">
+            <column name="cc_aporte_industrial" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalIndustrialLts" type="java.lang.Double">
+            <column name="cc_caudal_industrial_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalIndustrialM3dia" type="java.lang.Double">
+            <column name="cc_caudal_industrial_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalMedioIndustrialLts" type="java.lang.Double">
+            <column name="cc_caudal_medio_industrial_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalMedioIndustrialM3dia" type="java.lang.Double">
+            <column name="cc_caudal_medio_industrial_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaNoDomesticadasAporteComercial" type="java.lang.String">
+            <column name="cc_caudal_agua_no_domesticadas_aporte_comercial" length="100" />
+        </property>
+        <property name="ccAreaComercial" type="java.lang.Double">
+            <column name="cc_area_comercial" precision="12" scale="4" />
+        </property>
+        <property name="ccAporteComercial" type="java.lang.Double">
+            <column name="cc_aporte_comercial" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalComercialLts" type="java.lang.Double">
+            <column name="cc_caudal_comercial_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalComercialM3dia" type="java.lang.Double">
+            <column name="cc_caudal_comercial_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaNoDomesticadasAporteInstitucional" type="java.lang.String">
+            <column name="cc_caudal_agua_no_domesticadas_aporte_institucional" length="100" />
+        </property>
+        <property name="ccAreaInstitucional" type="java.lang.Double">
+            <column name="cc_area_institucional" precision="12" scale="4" />
+        </property>
+        <property name="ccAporteInstitucional" type="java.lang.Double">
+            <column name="cc_aporte_institucional" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalInstitucionalLts" type="java.lang.Double">
+            <column name="cc_caudal_institucional_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalInstitucionalM3dia" type="java.lang.Double">
+            <column name="cc_caudal_institucional_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaNoDomesticadasCaudalInfiltracion" type="java.lang.String">
+            <column name="cc_caudal_agua_no_domesticadas_caudal_infiltracion" length="100" />
+        </property>
+        <property name="ccMetodoCalculoCaudalInfiltracion" type="java.lang.String">
+            <column name="cc_metodo_calculo_caudal_infiltracion" length="100" />
+        </property>
+        <property name="ccLongitudAlcantarillado" type="java.lang.Double">
+            <column name="cc_longitud_alcantarillado" precision="12" scale="4" />
+        </property>
+        <property name="ccTasaInfiltracion" type="java.lang.Double">
+            <column name="cc_tasa_infiltracion" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalInfiltracionPorExtensionRedLts" type="java.lang.Double">
+            <column name="cc_caudal_infiltracion_por_extension_red_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalInfiltracionPorExtensionRedM3dia" type="java.lang.Double">
+            <column name="cc_caudal_infiltracion_por_extension_red_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccAreaAlcantarilladoInfluenciaPorInfiltracion" type="java.lang.Double">
+            <column name="cc_area_alcantarillado_influencia_por_infiltracion" precision="12" scale="4" />
+        </property>
+        <property name="ccAportePorInfiltracion" type="java.lang.Double">
+            <column name="cc_aporte_por_infiltracion" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalInfiltracionPorAreaAlcantarilladoLts" type="java.lang.Double">
+            <column name="cc_caudal_infiltracion_por_area_alcantarillado_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalInfiltracionPorAreaAlcantarilladoM3dia" type="java.lang.Double">
+            <column name="cc_caudal_infiltracion_por_area_alcantarillado_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalAguaNoDomesticadasConexionesErradas" type="java.lang.String">
+            <column name="cc_caudal_agua_no_domesticadas_conexiones_erradas" length="100" />
+        </property>
+        <property name="ccAreaServidaCxErrada" type="java.lang.Double">
+            <column name="cc_area_servida_cx_errada" precision="12" scale="4" />
+        </property>
+        <property name="ccAporteMaximoCxErrada" type="java.lang.Double">
+            <column name="cc_aporte_maximo_cx_errada" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalPorConexionErradaLts" type="java.lang.Double">
+            <column name="cc_caudal_por_conexion_errada_lts" precision="12" scale="4" />
+        </property>
+        <property name="ccCaudalPorConexionErradaM3dia" type="java.lang.Double">
+            <column name="cc_caudal_por_conexion_errada_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMedioDiarioLts" type="java.lang.Double">
+            <column name="cmd_caudal_medio_diario_lts" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMedioDiarioM3s" type="java.lang.Double">
+            <column name="cmd_caudal_medio_diario_m3s" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMedioDiarioM3dia" type="java.lang.Double">
+            <column name="cmd_caudal_medio_diario_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="cmdCoeficienteMayoracionVrh" type="java.lang.Double">
+            <column name="cmd_coeficiente_mayoracion_vrh" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMaximoDiarioLts" type="java.lang.Double">
+            <column name="cmd_caudal_maximo_diario_lts" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMaximoDiarioM3s" type="java.lang.Double">
+            <column name="cmd_caudal_maximo_diario_m3s" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMaximoDiarioM3dia" type="java.lang.Double">
+            <column name="cmd_caudal_maximo_diario_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="cmdCoeficienteHorarioMenorConsumo" type="java.lang.Double">
+            <column name="cmd_coeficiente_horario_menor_consumo" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMinimoDiarioLts" type="java.lang.Double">
+            <column name="cmd_caudal_minimo_diario_lts" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMinimoDiarioM3s" type="java.lang.Double">
+            <column name="cmd_caudal_minimo_diario_m3s" precision="12" scale="4" />
+        </property>
+        <property name="cmdCaudalMinimoDiarioM3dia" type="java.lang.Double">
+            <column name="cmd_caudal_minimo_diario_m3dia" precision="12" scale="4" />
+        </property>
+        <property name="secuencia" type="java.lang.String">
+            <column name="secuencia_texto" length="300" />
+        </property>
+        <property name="censoAdicionales" type="java.lang.Double">
+            <column name="cuantos_censos" precision="12" scale="4" />
+        </property>
+    </class>
+</hibernate-mapping>

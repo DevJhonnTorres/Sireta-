@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.Compania" table="compania" >
+        <id name="companiaId" type="java.lang.Long">
+            <column name="compania_id" />
+            <generator class="identity" />
+        </id>
+        <property name="codigo" type="java.lang.String">
+            <column name="codigo" length="100" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="60" />
+        </property>
+        <property name="direccion" type="java.lang.String">
+            <column name="direccion" length="30" />
+        </property>
+        <property name="telefono" type="java.lang.String">
+            <column name="telefono" length="20" />
+        </property>
+        <property name="pbx" type="java.lang.String">
+            <column name="pbx" length="20" />
+        </property>
+        <property name="rut" type="java.lang.String">
+            <column name="rut" length="30" />
+        </property>
+        <property name="longitud" type="java.lang.Double">
+            <column name="longitud" precision="22" scale="0" />
+        </property>
+        <property name="latitud" type="java.lang.Double">
+            <column name="latitud" precision="22" scale="0" />
+        </property>
+        <property name="precision1" type="java.lang.Double">
+            <column name="precision1" precision="22" scale="0" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="urlKml" type="java.lang.String">
+            <column name="url_kml" length="400" />
+        </property>
+        <property name="estadoKml" type="java.lang.String">
+            <column name="estado_kml" length="1" />
+        </property>
+        <property name="umEstandarArea" type="java.lang.Long">
+            <column name="um_estandar_area" />
+        </property>
+        <property name="umEstandarPlanta" type="java.lang.Long">
+            <column name="um_estandar_planta" />
+        </property>
+        <property name="umEstandarUnidad" type="java.lang.Long">
+            <column name="um_estandar_unidad" />
+        </property>
+        <property name="ciudadId" type="java.lang.Long">
+            <column name="ciudad_id" />
+        </property>
+        <property name="email" type="java.lang.String">
+            <column name="email" length="100" />
+        </property>
+        <property name="horarioInicioAtencion" type="java.util.Date">
+            <column name="horario_inicio_atencion" length="19" />
+        </property>
+        <set name="usuarioses" table="usuarios" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="compania_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.Usuarios" />
+        </set>
+    </class>
+</hibernate-mapping>

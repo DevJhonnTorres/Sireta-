@@ -1,0 +1,133 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Catálogos" url="#" />
+			    <p:menuitem value="Beneficios" url="#" />
+			</p:breadCrumb>
+		<h:form id="frm">
+
+
+					<p:panel id="panelDataTablelistaBeneficios" header="Lista de beneficios">
+						<!-- <p:growl id="men"/>	 -->
+						<p:dataTable id="tbl" value="#{listaBeneficiosView.data}" var="listaBeneficios"
+							paginator="true" rows="5"  rowsPerPageTemplate="5,10,15" reflow="true">
+						
+
+							<p:column filterBy="#{listaBeneficios.estado}" sortBy="#{listaBeneficios.estado}" style=" font-size: 1em; background-color:#{listaBeneficios.color}; font-weight:bold" >
+								<f:facet name="header">
+									<h:outputText value="Estado" />
+								</f:facet>
+								<h:outputText value="#{listaBeneficios.estado}" />
+							</p:column>
+
+						
+							<p:column filterBy="#{listaBeneficios.nombre}" sortBy="#{listaBeneficios.nombre}" style=" font-size: 1em; background-color:#{listaBeneficios.color}; font-weight:bold">
+								<f:facet name="header">
+									<h:outputText value="Beneficios" />
+								</f:facet>
+								<h:outputText value="#{listaBeneficios.nombre}" />
+							</p:column>
+							<p:column headerText="Opciones" exportable="false">
+								<div align="center">
+									<p:commandButton id="btnEdit" icon="ui-icon-pencil"
+										update=":dialogListaBeneficios"  title ="Editar" value="Editar"
+										actionListener="#{listaBeneficiosView.action_edit}">
+										<f:attribute name="selectedListaBeneficios" value="#{listaBeneficios}" />
+									</p:commandButton>
+								</div>
+							</p:column>
+
+						</p:dataTable>
+					</p:panel>
+					<p:panel id="panelBoton">
+						<div align="center">
+							<p:commandButton id="btnNew" value="Nuevo" icon="ui-icon-newwin"
+								action="#{listaBeneficiosView.action_new()}" update=":dialogListaBeneficios" />
+						</div>
+					</p:panel>
+				</h:form>
+				<p:dialog id="dialogListaBeneficios" appendTo="@(body)" draggable="true"
+					closable="true" visible="#{listaBeneficiosView.showDialog}"
+					resizable="false" modal="true" width="600" showEffect="fade"
+					styleClass="dialogFix" responsive="true">
+					<h:form id="formDialog">
+						<p:messages id="msg" closable="true" />
+						<p:panel id="panellistaBeneficios" header="Lista de beneficios">
+							<h:panelGrid columns="2" id="panelGrid">
+
+								<p:outputLabel for="txtEstado" value="Estado: " />
+								<p:selectOneRadio id="txtEstado" disabled="true"
+									binding="#{listaBeneficiosView.txtEstado}" required="true"
+									requiredMessage="Seleccione un estado">
+									<f:selectItem itemLabel="Activo" itemValue="A" />
+									<f:selectItem itemLabel="Inactivo" itemValue="I" />
+								</p:selectOneRadio>
+								
+
+								<p:outputLabel for="txtNombre"
+									value="Descripción:" />
+								<p:inputTextarea id="txtNombre"
+									binding="#{listaBeneficiosView.txtNombre}" rows="2" cols="45"
+									 maxlength="300"
+									 autoResize="true" />
+									 
+									<h:outputText for="txtTipoTecnologia" value=" Tipo de tecnología:" />
+									<p:selectOneMenu id="txtTipoTecnologia" filter="true"
+										filterMatchMode="contains" binding="#{listaBeneficiosView.txtTipoTecnologia}"
+										required="true" requiredMessage="Seleccioné un tipo de tecnología">
+										<f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+										<f:selectItem itemLabel="Tecnología natural" itemValue="Tecnologia_natural" />
+										<f:selectItem itemLabel="Tecnología convencional" itemValue="Tecnologia_convencional" />
+										<f:selectItem itemLabel="Todas" itemValue="Todas" />
+									</p:selectOneMenu>
+									
+							
+								
+								
+
+								<p:outputLabel for="txtInfoAdicional"
+									value="Info. Adicional 1:" />
+								<p:inputTextarea id="txtInfoAdicional"
+									binding="#{listaBeneficiosView.txtInfoAdicional}" rows="1" cols="30"
+									maxlength="100"
+									 autoResize="true" />
+							
+
+								<p:outputLabel for="txtInfoAdicional2"
+									value="Info. Adicional 2:" />
+								<p:inputTextarea id="txtInfoAdicional2"
+									binding="#{listaBeneficiosView.txtInfoAdicional2}" rows="1" cols="30"
+									 maxlength="100"
+									 autoResize="true" />
+								
+
+								<!-- id auto incrementable -->
+								<p:inputText style="visibility:hidden" id="txtListaBeneficiosId"
+									binding="#{listaBeneficiosView.txtListaBeneficiosId}">
+								</p:inputText>
+
+							</h:panelGrid>
+						</p:panel>
+						<p:panel id="panelBotones">
+							<div align="center">
+								<p:commandButton id="btnSave" icon="ui-icon-disk"
+									binding="#{listaBeneficiosView.btnSave}" value="Guardar"
+									action="#{listaBeneficiosView.action_save()}"
+									update=":dialogListaBeneficios :frm:panelDataTablelistaBeneficios" />
+								<p:commandButton id="btnClear" icon="ui-icon-trash"
+									value="Limpiar" action="#{listaBeneficiosView.action_clear()}"
+									process="@this" update=":dialogListaBeneficios" />
+							</div>
+						</p:panel>
+					</h:form>
+				</p:dialog>
+
+		</ui:define>
+	</ui:composition>
+

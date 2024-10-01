@@ -1,0 +1,534 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 13/07/2023 04:34:51 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+	<class name="co.com.arcosoft.modelo.TecnologiaTratamientoAgua"
+		table="tecnologia_tratamiento_agua" >
+		<id name="tecnologiaTratamientoAguaId" type="java.lang.Long">
+			<column name="tecnologia_tratamiento_agua_id" />
+			<generator class="identity" />
+		</id>
+		<property name="tipoTecnologia" type="java.lang.String">
+			<column name="tipo_tecnologia" length="100" />
+		</property>
+		<property name="compania" type="java.lang.Long">
+			<column name="compania" />
+		</property>
+		<property name="fechaCreacion" type="java.util.Date">
+			<column name="fecha_creacion" length="19" />
+		</property>
+		<property name="fechaModificacion" type="java.util.Date">
+			<column name="fecha_modificacion" length="19" />
+		</property>
+		<property name="estado" type="java.lang.String">
+			<column name="estado" length="1" />
+		</property>
+		<property name="usuarioDigitacion" type="java.lang.Long">
+			<column name="usuario_digitacion" />
+		</property>
+		<property name="deVariable1" type="java.lang.Double">
+			<column name="de_variable1" precision="16" scale="4" />
+		</property>
+		<property name="deVariable2" type="java.lang.Double">
+			<column name="de_variable2" precision="16" scale="4" />
+		</property>
+		<property name="deVariable3" type="java.lang.Double">
+			<column name="de_variable3" precision="16" scale="4" />
+		</property>
+		<property name="deVariable4" type="java.lang.Double">
+			<column name="de_variable4" precision="16" scale="4" />
+		</property>
+		<property name="deVariable5" type="java.lang.Double">
+			<column name="de_variable5" precision="16" scale="4" />
+		</property>
+		<property name="deVariable6" type="java.lang.Double">
+			<column name="de_variable6" precision="16" scale="4" />
+		</property>
+		<property name="deVariable7" type="java.lang.Double">
+			<column name="de_variable7" precision="16" scale="4" />
+		</property>
+		<property name="deVariable8" type="java.lang.Double">
+			<column name="de_variable8" precision="16" scale="4" />
+		</property>
+		<property name="deVariable9" type="java.lang.Double">
+			<column name="de_variable9" precision="16" scale="4" />
+		</property>
+		<property name="deVariable10" type="java.lang.Double">
+			<column name="de_variable10" precision="16" scale="4" />
+		</property>
+		<property name="zsVariable1" type="java.lang.Double">
+			<column name="zs_variable1" precision="16" scale="4" />
+		</property>
+		<property name="zsVariable2" type="java.lang.Double">
+			<column name="zs_variable2" precision="16" scale="4" />
+		</property>
+		<property name="zdVariable1" type="java.lang.Double">
+			<column name="zd_variable1" precision="16" scale="4" />
+		</property>
+		<property name="zdVariable2" type="java.lang.Double">
+			<column name="zd_variable2" precision="16" scale="4" />
+		</property>
+		<property name="zaldVariable1" type="java.lang.Double">
+			<column name="zald_variable1" precision="16" scale="4" />
+		</property>
+		<property name="zaldVariable2" type="java.lang.Double">
+			<column name="zald_variable2" precision="16" scale="4" />
+		</property>
+		<property name="zaeVariable1" type="java.lang.Double">
+			<column name="zae_variable1" precision="16" scale="4" />
+		</property>
+		<property name="vlteVariable1" type="java.lang.Double">
+			<column name="vlte_variable1" precision="16" scale="4" />
+		</property>
+		<property name="vlteVariable2" type="java.lang.Double">
+			<column name="vlte_variable2" precision="16" scale="4" />
+		</property>
+		<property name="vlteVariable3" type="java.lang.Double">
+			<column name="vlte_variable3" precision="16" scale="4" />
+		</property>
+		<property name="arVariable1" type="java.lang.Double">
+			<column name="ar_variable1" precision="16" scale="4" />
+		</property>
+		<property name="arVariable2" type="java.lang.Double">
+			<column name="ar_variable2" precision="16" scale="4" />
+		</property>
+		<property name="arVariable3" type="java.lang.Double">
+			<column name="ar_variable3" precision="16" scale="4" />
+		</property>
+		<property name="arVariable4" type="java.lang.Double">
+			<column name="ar_variable4" precision="16" scale="4" />
+		</property>
+		<property name="arVariable5" type="java.lang.Double">
+			<column name="ar_variable5" precision="16" scale="4" />
+		</property>
+		<property name="arVariable6" type="java.lang.Double">
+			<column name="ar_variable6" precision="16" scale="4" />
+		</property>
+		<property name="arVariable7" type="java.lang.Double">
+			<column name="ar_variable7" precision="16" scale="4" />
+		</property>
+		<property name="arVariable8" type="java.lang.Double">
+			<column name="ar_variable8" precision="16" scale="4" />
+		</property>
+		<property name="arVariable9" type="java.lang.Double">
+			<column name="ar_variable9" precision="16" scale="4" />
+		</property>
+		<property name="arVariable10" type="java.lang.Double">
+			<column name="ar_variable10" precision="16" scale="4" />
+		</property>
+		<property name="tsrVariable1" type="java.lang.Double">
+			<column name="tsr_variable1" precision="16" scale="4" />
+		</property>
+		<property name="tsrVariable2" type="java.lang.Double">
+			<column name="tsr_variable2" precision="16" scale="4" />
+		</property>
+		<property name="tsrVariable3" type="java.lang.Double">
+			<column name="tsr_variable3" precision="16" scale="4" />
+		</property>
+		<property name="tsrVariable4" type="java.lang.Double">
+			<column name="tsr_variable4" precision="16" scale="4" />
+		</property>
+		
+		<property name="subtotalCostoOcv"
+			type="java.lang.Double">
+			<column name="subtotal_costo_ocv"
+				precision="16" scale="4" />
+		</property>
+		<property name="subtotalCostoOcvAdministracion"
+			type="java.lang.Double">
+			<column name="subtotal_costo_ocv_administracion"
+				precision="16" scale="4" />
+		</property>
+
+		<property name="subtotalCostoOcvImprevistos"
+			type="java.lang.Double">
+			<column name="subtotal_costo_ocv_imprevistos" precision="16"
+				scale="4" />
+		</property>
+
+		<property name="subtotalCostoOcvUtilidad"
+			type="java.lang.Double">
+			<column name="subtotal_costo_ocv_utilidad" precision="16"
+				scale="4" />
+		</property>
+
+		<property name="subtotalCostoOcvIvaSobreUtilidad"
+			type="java.lang.Double">
+			<column name="subtotal_costo_ocv_iva_sobre_utilidad"
+				precision="16" scale="4" />
+		</property>
+
+		<property name="subtotalCostoOcvIvaEquipos"
+			type="java.lang.Double">
+			<column name="subtotal_costo_ocv_iva_equipos" precision="16"
+				scale="4" />
+		</property>
+
+		<property name="totalCostoOcvPrimerAnio"
+			type="java.lang.Double">
+			<column name="total_costo_ocv_primer_anio" precision="16"
+				scale="4" />
+		</property>
+
+		<property name="totalCostoOcvPrimerProyectado"
+			type="java.lang.Double">
+			<column name="total_costo_ocv_primer_proyectado"
+				precision="16" scale="4" />
+		</property>
+		
+		<property name="subtotalRecursos"
+			type="java.lang.Double">
+			<column name="subtotal_recursos"
+				precision="16" scale="4" />
+		</property>
+		
+		
+		<property name="ddMunicipio" type="java.lang.String">
+            <column name="dd_municipio" length="100" />
+        </property>
+        <property name="ddPlanta" type="java.lang.String">
+            <column name="dd_planta" length="100" />
+        </property>
+        <property name="ddPoblacionActual" type="java.lang.Double">
+            <column name="dd_poblacion_actual" precision="12" scale="4" />
+        </property>
+        <property name="ddPoblacionEsperada" type="java.lang.Double">
+            <column name="dd_poblacion_esperada" precision="12" scale="4" />
+        </property>
+        <property name="ddNumeroDeHabitantesPorVivienda" type="java.lang.Double">
+            <column name="dd_numero_de_habitantes_por_vivienda" precision="12" scale="4" />
+        </property>
+        <property name="ddNumeroDeUsuarios" type="java.lang.Double">
+            <column name="dd_numero_de_usuarios" precision="12" scale="4" />
+        </property>
+        <property name="ddCenso2018" type="java.lang.Double">
+            <column name="dd_censo_2018" precision="12" scale="4" />
+        </property>
+        <property name="ddAniocenso" type="java.lang.Double">
+            <column name="dd_aniocenso" precision="12" scale="4" />
+        </property>
+        <property name="ddTasaGeometrica" type="java.lang.Double">
+            <column name="dd_tasa_geometrica" precision="12" scale="4" />
+        </property>
+        <property name="ddPeriodoDeDisenio" type="java.lang.Double">
+            <column name="dd_periodo_de_disenio" precision="12" scale="4" />
+        </property>
+        <property name="ddDotacionNeta" type="java.lang.Double">
+            <column name="dd_dotacion_neta" precision="12" scale="4" />
+        </property>
+        <property name="ddCoberturaDeAlcantarillado" type="java.lang.Double">
+            <column name="dd_cobertura_de_alcantarillado" precision="12" scale="4" />
+        </property>
+        <property name="ddFactorDeRetorno" type="java.lang.Double">
+            <column name="dd_factor_de_retorno" precision="12" scale="4" />
+        </property>
+        <property name="ddCaudalDeAguasResidualesDomesticas" type="java.lang.Double">
+            <column name="dd_caudal_de_aguas_residuales_domesticas" precision="12" scale="4" />
+        </property>
+        <property name="ddFactorProduccionDeAguasResidualesIndustriales" type="java.lang.Double">
+            <column name="dd_factor_produccion_de_aguas_residuales_industriales" precision="12" scale="4" />
+        </property>
+        <property name="ddAreaIndustrial" type="java.lang.Double">
+            <column name="dd_area_industrial" precision="12" scale="4" />
+        </property>
+        <property name="ddCaudalDeAguasResidualesIndustriales" type="java.lang.Double">
+            <column name="dd_caudal_de_aguas_residuales_industriales" precision="12" scale="4" />
+        </property>
+        <property name="ddFactorProduccionDeAguasResidualesComerciales" type="java.lang.Double">
+            <column name="dd_factor_produccion_de_aguas_residuales_comerciales" precision="12" scale="4" />
+        </property>
+        <property name="ddAreaComercial" type="java.lang.Double">
+            <column name="dd_area_comercial" precision="12" scale="4" />
+        </property>
+        <property name="ddCaudalDeAguasResidualesComerciales" type="java.lang.Double">
+            <column name="dd_caudal_de_aguas_residuales_comerciales" precision="12" scale="4" />
+        </property>
+        <property name="ddFactorProduccionDeAguasResidualesInstitucionales" type="java.lang.Double">
+            <column name="dd_factor_produccion_de_aguas_residuales_institucionales" precision="12" scale="4" />
+        </property>
+        <property name="ddAreaInstitucionales" type="java.lang.Double">
+            <column name="dd_area_institucionales" precision="12" scale="4" />
+        </property>
+        <property name="ddCaudalDeAguasResidualesInstitucionales" type="java.lang.Double">
+            <column name="dd_caudal_de_aguas_residuales_institucionales" precision="12" scale="4" />
+        </property>
+        <property name="ddCaudalTotalDeAguasResiduales" type="java.lang.Double">
+            <column name="dd_caudal_total_de_aguas_residuales" precision="12" scale="4" />
+        </property>
+        <property name="ddAreaInfiltracionHas" type="java.lang.Double">
+            <column name="dd_area_infiltracion_has" precision="12" scale="4" />
+        </property>
+        <property name="ddInfiltracionLshas" type="java.lang.Double">
+            <column name="dd_infiltracion_lshas" precision="12" scale="4" />
+        </property>
+        <property name="ddCaudalDeInfiltracionLs" type="java.lang.Double">
+            <column name="dd_caudal_de_infiltracion_ls" precision="12" scale="4" />
+        </property>
+        <property name="ddQmedioLs" type="java.lang.Double">
+            <column name="dd_qmedio_ls" precision="12" scale="4" />
+        </property>
+        <property name="cdaTemperatura" type="java.lang.Double">
+            <column name="cda_temperatura" precision="12" scale="4" />
+        </property>
+        <property name="cdaPh" type="java.lang.Double">
+            <column name="cda_ph" precision="12" scale="4" />
+        </property>
+        <property name="cdaDqomlg" type="java.lang.Double">
+            <column name="cda_dqomlg" precision="12" scale="4" />
+        </property>
+        <property name="cdaDbomgl" type="java.lang.Double">
+            <column name="cda_dbomgl" precision="12" scale="4" />
+        </property>
+        <property name="cdaSstmgl" type="java.lang.Double">
+            <column name="cda_sstmgl" precision="12" scale="4" />
+        </property>
+        <property name="cdaSulfatosmgl" type="java.lang.Double">
+            <column name="cda_sulfatosmgl" precision="12" scale="4" />
+        </property>
+        <property name="cdaNitrogenoTotalmgl" type="java.lang.Double">
+            <column name="cda_nitrogeno_totalmgl" precision="12" scale="4" />
+        </property>
+        <property name="cdaEcoliUfc100Ml" type="java.lang.Double">
+            <column name="cda_ecoli_ufc100_ml" precision="12" scale="4" />
+        </property>
+        <property name="cdaColiformesFecalesUfc100ml" type="java.lang.Double">
+            <column name="cda_coliformes_fecales_ufc100ml" precision="12" scale="4" />
+        </property>
+        <property name="cdaHuevosDeHelmintosHuevoslitro" type="java.lang.Double">
+            <column name="cda_huevos_de_helmintos_huevoslitro" precision="12" scale="4" />
+        </property>
+        <property name="apdcDqoPercapitaKghabdia" type="java.lang.Double">
+            <column name="apdc_dqo_percapita_kghabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcDbo5PercapitaKghabdia" type="java.lang.Double">
+            <column name="apdc_dbo5_percapita_kghabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcSstPercapitaKghabdia" type="java.lang.Double">
+            <column name="apdc_sst_percapita_kghabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcSulfatosPercapitaKghabdia" type="java.lang.Double">
+            <column name="apdc_sulfatos_percapita_kghabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcNitrogenoTotalPercapitaKghabdia" type="java.lang.Double">
+            <column name="apdc_nitrogeno_total_percapita_kghabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcEcoliPercapitaUfchabdia" type="java.lang.Double">
+            <column name="apdc_ecoli_percapita_ufchabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcColiformesFecalesPercapitaUfchabdia" type="java.lang.Double">
+            <column name="apdc_coliformes_fecales_percapita_ufchabdia" precision="12" scale="4" />
+        </property>
+        <property name="apdcHuevosHelmintosPercapitaHuevosl" type="java.lang.Double">
+            <column name="apdc_huevos_helmintos_percapita_huevosl" precision="12" scale="4" />
+        </property>
+        <property name="ccddDqoAfluenteKgdia" type="java.lang.Double">
+            <column name="ccdd_dqo_afluente_kgdia" precision="12" scale="4" />
+        </property>
+        <property name="ccddDbo5AfluenteKgdia" type="java.lang.Double">
+            <column name="ccdd_dbo5_afluente_kgdia" precision="12" scale="4" />
+        </property>
+        <property name="ccddSstAfluenteKgdia" type="java.lang.Double">
+            <column name="ccdd_sst_afluente_kgdia" precision="12" scale="4" />
+        </property>
+        <property name="ccddTitemperaturaAfluenteoc" type="java.lang.Double">
+            <column name="ccdd_titemperatura_afluenteoc" precision="12" scale="4" />
+        </property>
+        <property name="ccddTaTemperaturaAmbienteoc" type="java.lang.Double">
+            <column name="ccdd_ta_temperatura_ambienteoc" precision="12" scale="4" />
+        </property>
+        <property name="ddcCaudalMediols" type="java.lang.Double">
+            <column name="ddc_caudal_mediols" precision="12" scale="4" />
+        </property>
+        <property name="ddcCaudalDeDiseniols" type="java.lang.Double">
+            <column name="ddc_caudal_de_diseniols" precision="12" scale="4" />
+        </property>
+        <property name="ddcCaudalMaximols" type="java.lang.Double">
+            <column name="ddc_caudal_maximols" precision="12" scale="4" />
+        </property>
+        <property name="ddcDqoMgl" type="java.lang.Double">
+            <column name="ddc_dqo_mgl" precision="12" scale="4" />
+        </property>
+        <property name="ddcDboMgl" type="java.lang.Double">
+            <column name="ddc_dbo_mgl" precision="12" scale="4" />
+        </property>
+        <property name="ddcSstMgl" type="java.lang.Double">
+            <column name="ddc_sst_mgl" precision="12" scale="4" />
+        </property>
+        <property name="ddcNumeroDeUnidades" type="java.lang.Double">
+            <column name="ddc_numero_de_unidades" precision="12" scale="4" />
+        </property>
+        <property name="ddcCaudalDeCadaReactor" type="java.lang.Double">
+            <column name="ddc_caudal_de_cada_reactor" precision="12" scale="4" />
+        </property>
+        <property name="dzmTiempoDeRetencionTotalenLaathoras" type="java.lang.Double">
+            <column name="dzm_tiempo_de_retencion_totalen_laathoras" precision="12" scale="4" />
+        </property>
+        <property name="dzmCargaOrganicaKgDbom3" type="java.lang.Double">
+            <column name="dzm_carga_organica_kg_dbom3" precision="12" scale="4" />
+        </property>
+        <property name="dzmVelocidadmh" type="java.lang.Double">
+            <column name="dzm_velocidadmh" precision="12" scale="4" />
+        </property>
+        <property name="dzmRelacionlb" type="java.lang.Double">
+            <column name="dzm_relacionlb" precision="12" scale="4" />
+        </property>
+        <property name="dzmTiempoRetencionh" type="java.lang.Double">
+            <column name="dzm_tiempo_retencionh" precision="12" scale="4" />
+        </property>
+        <property name="dzmVolumenm3" type="java.lang.Double">
+            <column name="dzm_volumenm3" precision="12" scale="4" />
+        </property>
+        <property name="dzmAreaM2" type="java.lang.Double">
+            <column name="dzm_area_m2" precision="12" scale="4" />
+        </property>
+        <property name="dzmAnchom" type="java.lang.Double">
+            <column name="dzm_anchom" precision="12" scale="4" />
+        </property>
+        <property name="dzmLargom" type="java.lang.Double">
+            <column name="dzm_largom" precision="12" scale="4" />
+        </property>
+        <property name="dzmAlturam" type="java.lang.Double">
+            <column name="dzm_alturam" precision="12" scale="4" />
+        </property>
+        <property name="dzmDiametrobm" type="java.lang.Double">
+            <column name="dzm_diametrobm" precision="12" scale="4" />
+        </property>
+        <property name="dzsTiempoDeRetencionhoras" type="java.lang.Double">
+            <column name="dzs_tiempo_de_retencionhoras" precision="12" scale="4" />
+        </property>
+        <property name="dzsAnchoSuperiorm" type="java.lang.Double">
+            <column name="dzs_ancho_superiorm" precision="12" scale="4" />
+        </property>
+        <property name="dzsVolumenRequeridom3" type="java.lang.Double">
+            <column name="dzs_volumen_requeridom3" precision="12" scale="4" />
+        </property>
+        <property name="dzsVolumenTotalConAnchoCalculadom3" type="java.lang.Double">
+            <column name="dzs_volumen_total_con_ancho_calculadom3" precision="12" scale="4" />
+        </property>
+        <property name="dzsLargoTotalAsumidom" type="java.lang.Double">
+            <column name="dzs_largo_total_asumidom" precision="12" scale="4" />
+        </property>
+        <property name="dzsVolumenTotalCalculadom3" type="java.lang.Double">
+            <column name="dzs_Volumen_total_calculadom3" precision="12" scale="4" />
+        </property>
+        <property name="dzsLargoTotalConAnchoCalculadom3" type="java.lang.Double">
+            <column name="dzs_largo_total_con_ancho_calculadom3" precision="12" scale="4" />
+        </property>
+        <property name="dzsRelacionlbArriba" type="java.lang.Double">
+            <column name="dzs_relacionlb_arriba" precision="12" scale="4" />
+        </property>
+        <property name="dzsTalud" type="java.lang.Double">
+            <column name="dzs_talud" precision="12" scale="4" />
+        </property>
+        <property name="dzsProfundidadZonaDeSedimentacionm" type="java.lang.Double">
+            <column name="dzs_profundidad_zona_de_sedimentacionm" precision="12" scale="4" />
+        </property>
+        <property name="rmRemocionCqoporcen" type="java.lang.Double">
+            <column name="rm_remocion_cqoporcen" precision="12" scale="4" />
+        </property>
+        <property name="rmRemocionDboporcen" type="java.lang.Double">
+            <column name="rm_remocion_dboporcen" precision="12" scale="4" />
+        </property>
+        <property name="rmRemocionSst" type="java.lang.Double">
+            <column name="rm_remocion_sst" precision="12" scale="4" />
+        </property>
+        <property name="rmRemocionColiformesFecalesporcen" type="java.lang.Double">
+            <column name="rm_remocion_coliformes_fecalesporcen" precision="12" scale="4" />
+        </property>
+        <property name="rmRemocionHuevosh" type="java.lang.Double">
+            <column name="rm_remocion_huevosh" precision="12" scale="4" />
+        </property>
+        <property name="rmKt" type="java.lang.Double">
+            <column name="rm_kt" precision="12" scale="4" />
+        </property>
+        <property name="cdeDboEfluentemgl" type="java.lang.Double">
+            <column name="cde_dbo_efluentemgl" precision="12" scale="4" />
+        </property>
+        <property name="cdeDqoEfluenteMgl" type="java.lang.Double">
+            <column name="cde_dqo_efluente_mgl" precision="12" scale="4" />
+        </property>
+        <property name="cdeSstEfluenteMgl" type="java.lang.Double">
+            <column name="cde_sst_efluente_mgl" precision="12" scale="4" />
+        </property>
+        <property name="cdeColiformesFecalesEfluenteUfc100ml" type="java.lang.Double">
+            <column name="cde_coliformes_fecales_efluente_ufc100ml" precision="12" scale="4" />
+        </property>
+        <property name="cdeHuevosDeHelmintosl" type="java.lang.Double">
+            <column name="cde_huevos_de_helmintosl" precision="12" scale="4" />
+        </property>
+        <property name="ckgDboEfluenteKgd" type="java.lang.Double">
+            <column name="ckg_dbo_efluente_kgd" precision="12" scale="4" />
+        </property>
+        <property name="ckgDqoEfluenteKgd" type="java.lang.Double">
+            <column name="ckg_dqo_efluente_kgd" precision="12" scale="4" />
+        </property>
+        <property name="ckgSstEfluenteKgd" type="java.lang.Double">
+            <column name="ckg_sst_efluente_kgd" precision="12" scale="4" />
+        </property>
+        <property name="ckgColiformesFecalesEfluenteUfc100ml" type="java.lang.Double">
+            <column name="ckg_coliformes_fecales_efluente_ufc100ml" precision="12" scale="4" />
+        </property>
+        <property name="ckgHuevosDeHelmintosdia" type="java.lang.Double">
+            <column name="ckg_huevos_de_helmintosdia" precision="12" scale="4" />
+        </property>
+        <property name="usruAlturaUtilM" type="java.lang.Double">
+            <column name="usru_altura_util_m" precision="12" scale="4" />
+        </property>
+        <property name="usruAlturaTotalM" type="java.lang.Double">
+            <column name="usru_altura_total_m" precision="12" scale="4" />
+        </property>
+        <property name="usruProfundidadDeExcavacionM" type="java.lang.Double">
+            <column name="usru_profundidad_de_excavacion_m" precision="12" scale="4" />
+        </property>
+        <property name="usruEspesorDeMurosM" type="java.lang.Double">
+            <column name="usru_espesor_de_muros_m" precision="12" scale="4" />
+        </property>
+        <property name="usruEspesorDeLosaM" type="java.lang.Double">
+            <column name="usru_espesor_de_losa_m" precision="12" scale="4" />
+        </property>
+        <property name="usruL1M" type="java.lang.Double">
+            <column name="usru_l1_m" precision="12" scale="4" />
+        </property>
+        <property name="usruDistanciaALinderosM" type="java.lang.Double">
+            <column name="usru_distancia_a_linderos_m" precision="12" scale="4" />
+        </property>
+        <property name="fmh" type="java.lang.Double">
+            <column name="fmh" precision="12" scale="4" />
+        </property>
+        <property name="fmd" type="java.lang.Double">
+            <column name="fmd" precision="12" scale="4" />
+        </property>
+        <property name="fmm" type="java.lang.Double">
+            <column name="fmm" precision="12" scale="4" />
+        </property>
+        <property name="fmhCalcu" type="java.lang.Double">
+            <column name="fmh_calcu" precision="12" scale="4" />
+        </property>
+        <property name="fmdCalcu" type="java.lang.Double">
+            <column name="fmd_calcu" precision="12" scale="4" />
+        </property>
+        <property name="fmmCalcu" type="java.lang.Double">
+            <column name="fmm_calcu" precision="12" scale="4" />
+        </property>
+        <property name="caudalMaximoHorario" type="java.lang.Double">
+            <column name="caudal_maximo_horario" precision="12" scale="4" />
+        </property>
+        <property name="caudalMaximoDiario" type="java.lang.Double">
+            <column name="caudal_maximo_diario" precision="12" scale="4" />
+        </property>
+        <property name="caudalMaximoMensual" type="java.lang.Double">
+            <column name="caudal_maximo_mensual" precision="12" scale="4" />
+        </property>
+        
+        <property name="alternativastaid" type="java.lang.Long">
+            <column name="alternativa_sta_id" />
+        </property>
+
+
+		<property name="subtotalOM" type="java.lang.Double">
+            <column name="subtotal_om" precision="16" scale="4" />
+        </property>
+	
+	</class>
+</hibernate-mapping>

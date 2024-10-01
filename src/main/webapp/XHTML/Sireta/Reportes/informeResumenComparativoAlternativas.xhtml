@@ -1,0 +1,253 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			<p:menuitem value="Categories" url="#" />
+			<p:menuitem value="Reportes" url="#" />
+			<p:menuitem value="Comparativo de alternativas de selección" url="#" />
+		</p:breadCrumb>
+		<h:form id="frm">
+
+			<p:panel id="panelDataTable"
+				header="Informe: Resumen comparativo de alternativas por análisis jerárquico y  costo - beneficio">
+				<p:growl id="growl" showDetail="true" sticky="true" />
+
+				<p:panelGrid>
+					<p:row>
+
+						<p:column>
+							<h:panelGrid columns="1">
+
+								<p:outputLabel for="txtProyectoId" value="Proyecto:"
+									style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtProyectoId" effect="fade"
+									style="font-size: 0.9em; " filter="true"
+									filterMatchMode="contains"
+									binding="#{informeResultadoEvalAlternativasView.txtProyectoId}"
+									required="false" requiredMessage="Seleccione una ciudad">
+									<f:selectItems
+										value="#{informeResultadoEvalAlternativasView.selectItemProyecto}" />
+								</p:selectOneMenu>
+
+							</h:panelGrid>
+						</p:column>
+
+
+
+						<p:column>
+							<h:panelGrid columns="2">
+
+								<p:commandButton id="btnConsultar" value="Generar reporte"
+									icon="ui-icon-newwin"
+									action="#{informeResultadoEvalAlternativasView.pr_cuadro_resumen_eval_alternativas}"
+									update="growl, frm, :frm:txtTotalAlternativas" process="@all"
+									partialSubmit="true" />
+							</h:panelGrid>
+						</p:column>
+
+						<p:column>
+							<h:panelGrid columns="2">
+
+								<p:commandButton id="btnExportar" value="Exportar a excel"
+									icon="ui-icon-newwin"
+									action="#{informeResultadoEvalAlternativasView.exportarComparativaVpnCostosBeneficios}"
+									update="growl, frm" process="@all" partialSubmit="true" />
+
+							</h:panelGrid>
+						</p:column>
+
+						<p:column>
+							<h:panelGrid columns="2">
+								<p:commandButton
+									disabled="#{informeResultadoEvalAlternativasView.disableButton}"
+									icon="ui-icon-arrowthick-1-s" value="Descargar" ajax="false">
+									<p:fileDownload value="#{informeResultadoEvalAlternativasView.file}" />
+								</p:commandButton>
+							</h:panelGrid>
+						</p:column>
+
+
+
+					</p:row>
+				</p:panelGrid>
+			</p:panel>
+
+			<p:tabView>
+				<p:tab title="Alternativas de selección">
+
+					<p:growl id="men" />
+					<p:dataTable value="#{informeResultadoEvalAlternativasView.data}"
+						var="reporte" id="tbl" scrollable="true" scrollWidth="97%"
+						scrollHeight="400" rows="999999999">
+
+						<p:column headerText="Alternativa" width="200"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{reporte.nom_alternativa}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.nom_alternativa}" readonly="true" />
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+
+
+						<p:column headerText="Tipo tecnología" width="100"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{reporte.tipoTecnologia}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.tipoTecnologia}" readonly="true" />
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="Priorización" width="70"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{reporte.priorizacionAlternativa}">
+										<f:convertNumber pattern="#0.00"></f:convertNumber>
+									</h:outputText>
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.priorizacionAlternativa}"
+										readonly="true">
+										<f:convertNumber pattern="#0.00"></f:convertNumber>
+									</h:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="Preferencia Análisis jerarquíco" width="120"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{reporte.valoracion}">
+										<f:convertNumber pattern="#0.00"></f:convertNumber>
+									</h:outputText>
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.valoracion}" readonly="true">
+										<f:convertNumber pattern="#0.00"></f:convertNumber>
+									</h:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+
+						<p:column headerText="Costos asociados" width="200"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{reporte.conceptoCostos}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.conceptoCostos}" readonly="true" />
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="VPN Costos($) Miles de pesos" width="100"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<p:inputNumber value="#{reporte.valorVpnCostos}" size="12"
+										decimalSeparator="," thousandSeparator=".">
+									</p:inputNumber>
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.valorVpnCostos}" readonly="true">
+
+									</h:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="Beneficios asociados" width="200"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<h:outputText value="#{reporte.conceptoBeneficios}" />
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.conceptoBeneficios}"
+										readonly="true" />
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+						<p:column headerText="VPN Beneficios($) Miles de pesos"
+							width="100"
+							style=" font-size: 0.9em; background-color:#{reporte.color}; font-weight:bold">
+							<p:cellEditor>
+								<f:facet name="output">
+									<p:inputNumber value="#{reporte.valorVpnBeneficios}" size="12"
+										decimalSeparator="," thousandSeparator=".">
+									</p:inputNumber>
+								</f:facet>
+								<f:facet name="input">
+									<h:inputText value="#{reporte.valorVpnBeneficios}"
+										readonly="true">
+
+									</h:inputText>
+								</f:facet>
+							</p:cellEditor>
+						</p:column>
+
+					</p:dataTable>
+
+
+				</p:tab>
+
+
+
+
+				<p:tab title="Gráfica comparativa VPN Costos" id="grafico1">
+					<h:panelGrid columns="1">
+						<p:chart widgetVar="grafica" type="bar"
+							model="#{informeResultadoEvalAlternativasView.barModelCostos}"
+							style="width:1100px; vertical-align: top; height:600px"
+							responsive="true">
+							<p:ajax event="itemSelect" update=":frm"
+								listener="#{informeResultadoEvalAlternativasView.itemSelect}" />
+						</p:chart>
+					</h:panelGrid>
+				</p:tab>
+
+				<p:tab title="Gráfica comparativa VPN Beneficios" id="grafico2">
+					<h:panelGrid columns="1">
+						<p:inputText style="visibility:hidden" size="8" />
+						<p:chart widgetVar="grafica2" type="bar"
+							model="#{informeResultadoEvalAlternativasView.barModelBeneficios}"
+							style="width:1100px; vertical-align: top; height:600px"
+							responsive="true">
+							<p:ajax event="itemSelect" update=":frm"
+								listener="#{informeResultadoEvalAlternativasView.itemSelect}" />
+						</p:chart>
+					</h:panelGrid>
+				</p:tab>
+
+			</p:tabView>
+
+			<p:panel id="panelBoton">
+				<p:panelGrid columns="2">
+					<h:outputText for="txtTotalAlternativas"
+						value=" Total alternativas evaluadas" />
+					<p:inputText id="txtTotalAlternativas" readonly="true"
+						binding="#{informeResultadoEvalAlternativasView.txtTotalAlternativas}" />
+
+				</p:panelGrid>
+			</p:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>

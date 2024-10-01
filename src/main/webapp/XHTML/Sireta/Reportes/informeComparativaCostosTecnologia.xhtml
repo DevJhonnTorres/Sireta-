@@ -1,0 +1,76 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			<p:menuitem value="Categories" url="#" />
+			<p:menuitem value="Reportes" url="#" />
+			<p:menuitem value="Comparativo de alternativas de selección" url="#" />
+		</p:breadCrumb>
+		<h:form id="frm">
+
+			<p:panel id="panelDataTable"
+				header="Informe: Análisis de Costos en Tecnologías de Tratamiento de Aguas por Alternativa">
+				<p:growl id="growl" showDetail="true" sticky="true" />
+
+				<p:panelGrid>
+					<p:row>
+
+						<p:column>
+							<h:panelGrid columns="1">
+
+								<p:outputLabel for="txtAlternativaSta" value="Alternativa de tratamiento"
+									style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtAlternativaSta" effect="fade"
+									style="font-size: 0.9em; " filter="true"
+									filterMatchMode="contains"
+									binding="#{informeResultadoEvalAlternativasView.txtAlternativaSta}"
+									required="false" requiredMessage="Seleccione una alternativa">
+									<f:selectItems
+										value="#{informeResultadoEvalAlternativasView.selectItemAlternativaSta}" />
+								</p:selectOneMenu>
+
+							</h:panelGrid>
+						</p:column>
+
+
+
+					 
+
+						<p:column>
+							<h:panelGrid columns="2">
+
+								<p:commandButton id="btnExportar" value="Exportar a excel"
+									icon="ui-icon-newwin"
+									action="#{informeResultadoEvalAlternativasView.exportarComparativaCostosTecnologiaAlternativa}"
+									update="growl, frm" process="@all" partialSubmit="true" />
+
+							</h:panelGrid>
+						</p:column>
+
+						<p:column>
+							<h:panelGrid columns="2">
+								<p:commandButton
+									disabled="#{informeResultadoEvalAlternativasView.disableButton}"
+									icon="ui-icon-arrowthick-1-s" value="Descargar" ajax="false">
+									<p:fileDownload value="#{informeResultadoEvalAlternativasView.file}" />
+								</p:commandButton>
+							</h:panelGrid>
+						</p:column>
+
+
+
+					</p:row>
+				</p:panelGrid>
+			</p:panel>
+
+			 
+
+			 
+		</h:form>
+	</ui:define>
+</ui:composition>

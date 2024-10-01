@@ -1,0 +1,1621 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+
+
+
+	<ui:define name="content">
+
+		<p:breadCrumb>
+			<p:menuitem value="Categories" url="#" />
+			<p:menuitem value="Categories" url="#" />
+			<p:menuitem value="Tecnologías de tratamiento de agua" url="#" />
+		</p:breadCrumb>
+
+		<h:form id="frm">
+
+			<p:panel id="panelDataTable" header="Filtros">
+						<p:growl id="growl" showDetail="true" sticky="true" />
+						<p:panelGrid>
+							<p:row>
+								<p:column>
+									<h:panelGrid columns="2">
+
+										<p:outputLabel value="Tipo de tecnología: "
+											style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtTipoTecnologiaFiltro" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtTipoTecnologiaFiltro}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="false"
+											requiredMessage="Seleccione un tipo de tecnología">
+											<f:selectItem itemLabel="Seleccione un tipo de tecnología"
+												itemValue="" noSelectionOption="true" />
+
+										<f:selectItem itemLabel="UASB"
+											itemValue="UASB" />
+
+										</p:selectOneMenu>
+
+
+									</h:panelGrid>
+								</p:column>
+
+								<p:column>
+									<h:panelGrid columns="2">
+										<p:commandButton id="btnConsultar" value="Consultar"
+											style="font-size: 0.9em;" icon="ui-icon-newwin"
+											process="@this, txtTipoTecnologiaFiltro"
+											action="#{tecnologiaTratamientoAguaUasbcircuView.action_ConsultarDatos}"
+											update="panelDataTableTecnologiaTratamientoAgua" />
+									</h:panelGrid>
+								</p:column>
+
+
+							</p:row>
+						</p:panelGrid>
+					</p:panel>
+
+					<p:panel id="panelDataTableTecnologiaTratamientoAgua"
+						header="Tecnologia Tratamiento De Agua UASB">
+						<p:growl id="men" />
+						<p:dataTable value="#{tecnologiaTratamientoAguaUasbcircuView.data}"
+							var="tecnologiaTratamientoAguaUasbcircu" paginator="true" rows="5"
+							resizableColumns="true" style="margin-bottom:20px"
+							rowsPerPageTemplate="5,10,15" lazy="true" reflow="true">
+
+							<f:facet name="header">
+								<div align="right">
+
+									<h:commandLink id="excel" style=" margin-right:15px;">
+										<p:graphicImage
+											value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/xls.png"
+											width="30" />
+										<p:dataExporter type="xls" target="tbl" fileName="Productos" />
+									</h:commandLink>
+									<p:tooltip id="toolTipFade" for="excel"
+										value="Exportar todos los datos a Excel" />
+								</div>
+							</f:facet>
+							
+							<p:column>
+								<f:facet name="header">
+									<h:outputText value="Tipo Tecnologia" />
+								</f:facet>
+								<h:outputText
+									value="#{tecnologiaTratamientoAguaUasbcircu.tipoTecnologia}" />
+							</p:column>
+
+							<p:column>
+								<f:facet name="header">
+									<h:outputText value="Poblacion actual" />
+								</f:facet>
+								<h:outputText
+									value="#{tecnologiaTratamientoAguaUasbcircu.ddPoblacionActual}" />
+							</p:column>
+
+						 
+
+							<p:column headerText="Options">
+								<p:commandButton id="btnEdit" icon="ui-icon-pencil"
+									value="Editar" update=":dialogTecnologiaTratamientoAgua"
+									actionListener="#{tecnologiaTratamientoAguaUasbcircuView.action_edit}">
+									<f:attribute name="selectedtecnologiaTratamientoAguaUasbcircu"
+										value="#{tecnologiaTratamientoAguaUasbcircu}" />
+								</p:commandButton>
+								<p:commandButton id="btnDelete" title="Delete" value="Borrar"
+									actionListener="#{tecnologiaTratamientoAguaUasbcircuView.action_delete_datatable}"
+									onclick="if(!confirm('Estas seguro de que quieres eliminar este registro?')){return false;}"
+									icon="ui-icon-trash" update="@form">
+									<f:attribute name="selectedtecnologiaTratamientoAguaUasbcircu"
+										value="#{tecnologiaTratamientoAguaUasbcircu}" />
+								</p:commandButton>
+							</p:column>
+						</p:dataTable>
+
+						<h:panelGrid columns="2">
+
+							<p:outputLabel for="txtTotalRegistros" value="Total registros:" />
+							<p:inputText id="txtTotalRegistros"
+								binding="#{tecnologiaTratamientoAguaUasbcircuView.txtTotalRegistros}">
+							</p:inputText>
+
+						</h:panelGrid>
+
+					</p:panel>
+			<p:panel id="panelBoton">
+				<div align="center">
+					<p:commandButton id="btnNew" value="Nuevo"
+						action="#{tecnologiaTratamientoAguaUasbcircuView.action_new()}"
+						update=":dialogTecnologiaTratamientoAgua" />
+				</div>
+			</p:panel>
+		</h:form>
+		<p:dialog id="dialogTecnologiaTratamientoAgua" appendTo="@(body)"
+			draggable="true" closable="true"
+			visible="#{tecnologiaTratamientoAguaUasbcircuView.showDialog}"
+			resizable="false" modal="true" width="1200">
+			<h:form id="formDialog">
+				<p:messages id="msg" />
+
+				<p:panel id="panelDataTableTecnologiaTratamientoAgua"
+					header="UASB Circular">
+				</p:panel>
+				<p:scrollPanel id="panelTecnologiaTratamientoAgua"
+					header="UASB Circular" mode="native"
+					style="width:1100px; height: 450px">
+
+
+
+					<p:accordionPanel id="idAcordeonPanel">
+
+						<p:tab id="panelDatosEntrada" title="DATOS GENERALES">
+
+							<p:panel header="Datos demograficos: ">
+
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel for="txtTipoTecnologia"
+											value="Tipo de tecnología: " style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtTipoTecnologia" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtTipoTecnologia}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="true"
+											requiredMessage="Seleccione un tipo de tecnología">
+											<f:selectItem itemLabel="Seleccione un tipo de tecnología"
+												itemValue="" noSelectionOption="true" />
+											<f:selectItem itemLabel="UASB"
+											itemValue="UASB" />
+										</p:selectOneMenu>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel for="txtDdMunicipio"
+													value="Ciudades: " />
+												<p:selectOneMenu id="txtDdMunicipio"
+													binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdMunicipio}"
+													filter="true" filterMatchMode="contains" disabled="true">
+													<f:selectItem itemLabel="Seleccione una ciudad"
+														itemValue="" />
+													<f:selectItems
+														value="#{tecnologiaTratamientoAguaUasbcircuView.selectItemCiudad}" />
+												</p:selectOneMenu>
+												<p:outputLabel />
+												<p:outputLabel />
+
+									<p:outputLabel value="Planta " style="font-size: 0.9em;" />
+									<p:inputText id="txtDdPlanta" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdPlanta}"
+										size="14">
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+
+									<p:outputLabel value="Numero habitantes por vivienda: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdNumeroDeHabitantesPorVivienda"
+										disabled="false" style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdNumeroDeHabitantesPorVivienda}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+
+									<p:outputLabel value="Censo 2018: " style="font-size: 0.9em;" />
+									<p:inputText id="txtDdCenso2018" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCenso2018}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+
+
+									<p:outputLabel value="Año actual: " style="font-size: 0.9em;" />
+									<p:inputText id="txtDdAniocenso" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdAniocenso}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+
+									<p:outputLabel value="Tasa Geografica: " style="font-size: 0.9em;" />
+									<p:inputText id="txtDdTasaGeometrica" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdTasaGeometrica}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+
+									<p:outputLabel value="Periodo de diseño (Años):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdPeriodoDeDisenio" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdPeriodoDeDisenio}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Numero de unidades: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdcNumeroDeUnidades" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdcNumeroDeUnidades}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Datos caudales de diseño: ">
+								<h:panelGrid columns="4">
+								
+										<p:outputLabel value="Dotacion neta:"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdDotacionNeta" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdDotacionNeta}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Cobertura de alcantarillado:"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdCoberturaDeAlcantarillado" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCoberturaDeAlcantarillado}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Factor de retorno:"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdFactorDeRetorno" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdFactorDeRetorno}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Factor producción de aguas residuales industriales:"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesIndustriales" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdFactorProduccionDeAguasResidualesIndustriales}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Area industrial:"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdAreaIndustrial" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdAreaIndustrial}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Factor produccion de aguas reciduales comerciales: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesComerciales" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdFactorProduccionDeAguasResidualesComerciales}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Area comercial: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdAreaComercial" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdAreaComercial}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Factor producción de aguas residuales institucionales: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesInstitucionales" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdFactorProduccionDeAguasResidualesInstitucionales}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Area institucional: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdAreaInstitucionales" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdAreaInstitucionales}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Area infiltracion has: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdAreaInfiltracionHas" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdAreaInfiltracionHas}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Infiltrtacion L/s: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtDdInfiltracionLshas" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdInfiltracionLshas}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+													
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Datos calidad del agua: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Temperatura: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaTemperatura" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaTemperatura}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Ph: "
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaPh" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaPh}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="DQO (MG/l):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaDqomlg" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaDqomlg}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="DBO (MG/l):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaDbomgl" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaDbomgl}" 
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="SST (MG/l):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaSstmgl" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaSstmgl}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="SULFATOS (MG/l):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaSulfatosmgl" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaSulfatosmgl}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="NITROGENO TOTAL (MG/l):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaNitrogenoTotalmgl" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaNitrogenoTotalmgl}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value=" E. COLI (UFC/100 ML):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaEcoliUfc100Ml" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaEcoliUfc100Ml}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value=" COLILFOMRES FECALES (UFC/100 ML):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaColiformesFecalesUfc100ml" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaColiformesFecalesUfc100ml}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value=" HUEVOS HELMINTOS (HUEVOS/LITROS):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCdaHuevosDeHelmintosHuevoslitro" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCdaHuevosDeHelmintosHuevoslitro}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+								</h:panelGrid>
+							</p:panel>
+							
+								<p:commandButton icon="ui-icon-calculator" value="Calcular">
+										<p:ajax process="@all"
+											update="idAcordeonPanel:txtDdPoblacionActual, idAcordeonPanel:txtDdPoblacionEsperada, idAcordeonPanel:txtDdNumeroDeUsuarios, idAcordeonPanel:txtDdCaudalDeAguasResidualesDomesticas, idAcordeonPanel:txtDdCaudalDeAguasResidualesIndustriales, idAcordeonPanel:txtDdCaudalDeAguasResidualesComerciales, idAcordeonPanel:txtDdCaudalDeAguasResidualesInstitucionales, idAcordeonPanel:txtDdCaudalTotalDeAguasResiduales, idAcordeonPanel:txtDdCaudalDeInfiltracionLs, idAcordeonPanel:txtDdQmedioLs, idAcordeonPanel:txtApdcDqoPercapitaKghabdia, idAcordeonPanel:txtApdcDbo5PercapitaKghabdia, idAcordeonPanel:txtApdcSstPercapitaKghabdia, idAcordeonPanel:txtApdcSulfatosPercapitaKghabdia, idAcordeonPanel:txtApdcNitrogenoTotalPercapitaKghabdia, idAcordeonPanel:txtApdcEcoliPercapitaUfchabdia, idAcordeonPanel:txtApdcColiformesFecalesPercapitaUfchabdia, idAcordeonPanel:txtApdcHuevosHelmintosPercapitaHuevosl, idAcordeonPanel:txtCcddDqoAfluenteKgdia, idAcordeonPanel:txtCcddDbo5AfluenteKgdia, idAcordeonPanel:txtCcddSstAfluenteKgdia, idAcordeonPanel:txtCcddTitemperaturaAfluenteoc, idAcordeonPanel:txtCcddTaTemperaturaAmbienteoc, idAcordeonPanel:txtFmh, idAcordeonPanel:txtFmd, idAcordeonPanel:txtFmm, idAcordeonPanel:txtFmhCalcu, idAcordeonPanel:txtFmdCalcu, idAcordeonPanel:txtFmmCalcu, idAcordeonPanel:txtCaudalMaximoHorario, idAcordeonPanel:txtCaudalMaximoDiario, idAcordeonPanel:txtCaudalMaximoMensual"
+											listener="#{tecnologiaTratamientoAguaUasbcircuView.calcularTecnologiasGenerales}" />
+									</p:commandButton>
+							
+						</p:tab>
+
+
+						<p:tab id="panelResultados" title="RESULTADOS DATOS GENERALES">
+
+							<p:panel header="Resultados Datos demograficos: ">
+
+								<h:panelGrid columns="4">
+
+									<p:outputLabel value="Población poblacion actual: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdPoblacionActual" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdPoblacionActual}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Poblacion esperada: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdPoblacionEsperada" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdPoblacionEsperada}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Numero de usuarios: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdNumeroDeUsuarios" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdNumeroDeUsuarios}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Resultados Datos caudales de diseño: ">
+
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Caudal de aguas residuales domésticas (L/s): "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdCaudalDeAguasResidualesDomesticas" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCaudalDeAguasResidualesDomesticas}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />	
+										
+										<p:outputLabel value="Caudal de aguas residuales industriales: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdCaudalDeAguasResidualesIndustriales" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCaudalDeAguasResidualesIndustriales}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Caudal de aguas residuales comerciales: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdCaudalDeAguasResidualesComerciales" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCaudalDeAguasResidualesComerciales}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Caudal de aguas residuales institucionales: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdCaudalDeAguasResidualesInstitucionales" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCaudalDeAguasResidualesInstitucionales}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Caudal total de aguas residuales: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdCaudalTotalDeAguasResiduales" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCaudalTotalDeAguasResiduales}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Caudal de infiltracion: "
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdCaudalDeInfiltracionLs" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdCaudalDeInfiltracionLs}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+										
+										<p:outputLabel value="Q medio:"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDdQmedioLs" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{tecnologiaTratamientoAguaUasbcircuView.txtDdQmedioLs}"
+											size="14">
+											<f:converter converterId="javax.faces.Double" />
+										</p:inputText>
+										<p:outputLabel />
+										<p:outputLabel />
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Resultados de aporte percapita de cargas contaminantes: ">
+								<h:panelGrid columns="4">
+									
+									<p:outputLabel value="DQO PERCAPITA (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcDqoPercapitaKghabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcDqoPercapitaKghabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="DBO PERCAPITA (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcDbo5PercapitaKghabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcDbo5PercapitaKghabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="SST PERCAPITA (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcSstPercapitaKghabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcSstPercapitaKghabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="SULFATOS PERCAPITA (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcSulfatosPercapitaKghabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcSulfatosPercapitaKghabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="NITROGENO TOTAL PERCAPITA (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcNitrogenoTotalPercapitaKghabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcNitrogenoTotalPercapitaKghabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value=" E. COLI PERCAPITA (UFC/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcEcoliPercapitaUfchabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcEcoliPercapitaUfchabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value=" COLILFOMRES FECALES PERCAPITA (UFC/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcColiformesFecalesPercapitaUfchabdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcColiformesFecalesPercapitaUfchabdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value=" HUEVOS HELMINTOS PERCAPITA (HUEVOS/LITROS):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtApdcHuevosHelmintosPercapitaHuevosl" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtApdcHuevosHelmintosPercapitaHuevosl}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+								</h:panelGrid>
+							</p:panel>
+							<p:panel header="Resultados de cargas contaminantes antes de diseño: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="DQO AFLUENTE (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCcddDqoAfluenteKgdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCcddDqoAfluenteKgdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="DBO AFLUENTE (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCcddDbo5AfluenteKgdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCcddDbo5AfluenteKgdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="SST AFLUENTE (KG/HAB-DIA):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCcddSstAfluenteKgdia" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCcddSstAfluenteKgdia}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="TI: TEMPERATURA AFLUENTE (oC):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCcddTitemperaturaAfluenteoc" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCcddTitemperaturaAfluenteoc}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="TA: TEMPERATURA AMBIENTE (oC):"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCcddTaTemperaturaAmbienteoc" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCcddTaTemperaturaAmbienteoc}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+								</h:panelGrid>
+							</p:panel>
+							<p:panel header="Resultados de factor de mayoracion: ">
+								<h:panelGrid columns="4">
+								
+										<p:outputLabel value="FMH"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtFmh" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtFmh}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="FMD"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtFmd" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtFmd}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="FMM"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtFmm" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtFmm}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal máximo horario"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtFmhCalcu" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtFmhCalcu}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal máximo diario"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtFmdCalcu" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtFmdCalcu}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal máximo mensual"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtFmmCalcu" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtFmmCalcu}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal máximo horario final"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCaudalMaximoHorario" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCaudalMaximoHorario}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal máximo diario final"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCaudalMaximoDiario" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCaudalMaximoDiario}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal máximo mensual final"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtCaudalMaximoMensual" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtCaudalMaximoMensual}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+								
+								</h:panelGrid>
+							</p:panel>
+						</p:tab>
+						<p:tab id="paneldatosUasb" title="Entrada DATOS UASB">
+						
+							<p:panel header="Datos entrada UASB circular: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Carga organica kg BQO/M3"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenCargaOrganicaKgdqo" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenCargaOrganicaKgdqo}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Velocidad M/H"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenVelocidadMh" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenVelocidadMh}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Relacion L/B"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenRelacionLb" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenRelacionLb}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Altura Excavacion"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirAlturaDeExcavacionM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirAlturaDeExcavacionM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Espesor de muros"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirEspesorDeMurosM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirEspesorDeMurosM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Espesor de losa"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirEspesorDeLosaM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirEspesorDeLosaM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+								
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Datos entrada UASB: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Espesor de muros"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruEspesorDeMurosM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruEspesorDeMurosM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Espesor de losa"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruEspesorDeLosaM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruEspesorDeLosaM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Distancia de linderos"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruDistanciaALinderosM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruDistanciaALinderosM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:commandButton icon="ui-icon-calculator" value="Calcular">
+										<p:ajax process="@all"
+											update="idAcordeonPanel:txtUasbdatosCaudalMedioLs, idAcordeonPanel:txtUasbdatosCaudalDeDisenioLs, idAcordeonPanel:txtUasbdatosCaudalMaximoLs, idAcordeonPanel:txtUasbdatosCaudalDeCadaReactorLs, idAcordeonPanel:txtUasbdimenVolumenM3, idAcordeonPanel:txtUasbdimenAreaM2, idAcordeonPanel:txtUasbdimenAlturaM, idAcordeonPanel:txtUasbdimenAnchoM, idAcordeonPanel:txtUasbdimenLargoM, idAcordeonPanel:txtUasbdimenDiametroM, idAcordeonPanel:txtUasbRemocionDboporcen, idAcordeonPanel:txtUasbRemocionDqoporcen, idAcordeonPanel:txtUasbSstEfluenteMgL, idAcordeonPanel:txtUasbcirDiametroInteriorM, idAcordeonPanel:txtUasbcirAlturaUtilM, idAcordeonPanel:txtUasbcirAlturaTotalM, idAcordeonPanel:txtUasbcirL1M, idAcordeonPanel:txtUsruAlturaUtilM, idAcordeonPanel:txtUsruAlturaTotalM, idAcordeonPanel:txtUsruProfundidadDeExcavacionM, idAcordeonPanel:txtUasbdimenTiempoRetencionH,idAcordeonPanel:txtUsruL1M, idAcordeonPanel:txtUasbDboEfluenteMgL, idAcordeonPanel:txtUasbDqoEfluenteMgL "
+											listener="#{tecnologiaTratamientoAguaUasbcircuView.CalcularUasb}" />
+									</p:commandButton>
+							
+							</p:tab>
+							
+							<p:tab id="panelresulsUasb" title="RESULTADOS DATOS UASB">
+							
+							<p:panel header="Resultados UASB circular: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Caudal medio (L/s)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdatosCaudalMedioLs" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdatosCaudalMedioLs}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal de diseño (L/s)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdatosCaudalDeDisenioLs" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdatosCaudalDeDisenioLs}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Caudal de maximo (L/s)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdatosCaudalMaximoLs" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdatosCaudalMaximoLs}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+								
+									<p:outputLabel value="Caudal de cada reactor"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdatosCaudalDeCadaReactorLs" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdatosCaudalDeCadaReactorLs}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+								</h:panelGrid>
+							</p:panel>
+									
+							<p:panel header="Resultados dimensiones: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Tiempo de retencion (H)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenTiempoRetencionH" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenTiempoRetencionH}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Volumen (m3)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenVolumenM3" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenVolumenM3}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Area (m2)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenAreaM2" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenAreaM2}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Altura (m)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenAlturaM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenAlturaM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Ancho (m)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenAnchoM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenAnchoM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Largo (m)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenLargoM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenLargoM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Diametro (m)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbdimenDiametroM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbdimenDiametroM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Resultados Remocion ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Remocion DBO(%)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbRemocionDboporcen" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbRemocionDboporcen}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Remocion DQO(%)"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbRemocionDqoporcen" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbRemocionDqoporcen}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+							
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Resultados Efluentes ">
+								<h:panelGrid columns="4">
+									
+									<p:outputLabel value="DBO Efluente mg/l"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbDboEfluenteMgL" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbDboEfluenteMgL}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="DQO Efluente mg/l"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbDqoEfluenteMgL" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbDqoEfluenteMgL}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="SST Efluente mg/l"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbSstEfluenteMgL" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbSstEfluenteMgL}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+										
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Resultados UASB circular ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Diametro interior - M"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirDiametroInteriorM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirDiametroInteriorM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Altura util - M"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirAlturaUtilM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirAlturaUtilM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel /> 
+									
+									<p:outputLabel value="Altura total - M"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirAlturaTotalM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirAlturaTotalM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel /> 
+									
+									<p:outputLabel value="L1 - M"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUasbcirL1M" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUasbcirL1M}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel /> 
+									
+								</h:panelGrid>
+							</p:panel>
+							
+							<p:panel header="Resultados UASB: ">
+								<h:panelGrid columns="4">
+								
+									<p:outputLabel value="Altura util"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruAlturaUtilM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruAlturaUtilM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+										<p:outputLabel value="Altura total"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruAlturaTotalM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruAlturaTotalM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+									<p:outputLabel value="Profundidad de excavacion"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruProfundidadDeExcavacionM" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruProfundidadDeExcavacionM}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+																
+									<p:outputLabel value="L1 :M"
+										style="font-size: 0.9em;" />
+									<p:inputText id="txtUsruL1M" disabled="false"
+										style="font-size: 0.9em; " required="false"
+										binding="#{tecnologiaTratamientoAguaUasbcircuView.txtUsruL1M}"
+										size="14">
+										<f:converter converterId="javax.faces.Double" />
+									</p:inputText>
+									<p:outputLabel />
+									<p:outputLabel />
+									
+								</h:panelGrid>
+							</p:panel>
+							
+						</p:tab>
+						
+						<p:tab id="panelCOSTEODERECURSOS" title="COSTEO DE RECURSOS">
+
+									<p:commandButton icon="ui-icon-calculator"
+										value="Cargar recursos" id="cargarRecursosid">
+										<p:ajax process="@all" update="idAcordeonPanel:tabla, idAcordeonPanel:panelGridSubTotales"
+											listener="#{tecnologiaTratamientoAguaUasbcircuView.cargarRecursosUasb}" />
+									</p:commandButton>
+
+
+									<p:dataTable id="tabla"
+										value="#{tecnologiaTratamientoAguaUasbcircuView.dataDetalle}"
+										var="listaRecursos" scrollable="true" resizableColumns="true"
+										style="margin-bottom:20px" paginator="true" rows="5"
+										rowsPerPageTemplate="5,10,15" editable="true" editMode="cell"
+										widgetVar="cellEventos">
+
+										<p:ajax event="cellEdit"
+											listener="#{tecnologiaTratamientoAguaUasbcircuView.onCellEditEventos}" />
+
+										<p:column headerText="Nombre" width="250">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.nombreRecurso}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.nombreRecurso}" disabled="true" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+										
+										<p:column headerText="Codigo" width="50">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.codigoRecurso}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.codigoRecurso}" disabled="true" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="clasificacion" width="150">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.clasificacion}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.clasificacion}" disabled="true" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="Unidad de medida" width="60">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.descUnidadMedida}" />
+												</f:facet>
+												<f:facet name="input">
+													 	<p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
+																filter="true" filterMatchMode="contains"
+																value="#{listaRecursos.descUnidadMedida}"
+																autoWidth="false" style="width: 160; font-size: 0.9em;"
+																required="false"
+																requiredMessage="Seleccione el tipo de unidad de medida">
+																<f:selectItem itemLabel="Seleccione el tipo de unidad de medida"
+																	itemValue="" noSelectionOption="true" />
+																<f:selectItem itemLabel="kg" itemValue="kg" />
+																<f:selectItem itemLabel="m3" itemValue="m3" />
+																<f:selectItem itemLabel="m2" itemValue="m2" />
+																<f:selectItem itemLabel="ml" itemValue="ml" />
+																<f:selectItem itemLabel="un" itemValue="un" />
+															</p:selectOneMenu>
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="Precio unitario" width="150">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.valorUnitario}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.valorUnitario}" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="Cantidad" width="60">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.cantidad}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.cantidad}" disabled="true" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="Valor total:" width="150">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.valorTotal}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.valorTotal}" disabled="true" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+										<p:column headerText="Observación:" width="150">
+											<p:cellEditor>
+												<f:facet name="output">
+													<h:outputText style="font-size: 0.9em;"
+														value="#{listaRecursos.observacion}" />
+												</f:facet>
+												<f:facet name="input">
+													<p:inputText style="font-size: 0.9em;"
+														value="#{listaRecursos.observacion}" />
+												</f:facet>
+											</p:cellEditor>
+										</p:column>
+
+
+									</p:dataTable>
+									<p:panelGrid id="panelGridSubTotales">
+										<p:row>
+										
+											<p:column style="text-align:right">
+												<h:panelGrid columns="1">
+													<p:outputLabel for="txtSubtotalRecursos"
+														value="SUBTOTAL: " style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalRecursos"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalRecursos}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0" disabled="true">
+														
+													</p:inputNumber>
+													
+													<p:outputLabel for="txtSubtotalCostoOcvIvaEquipos"
+														value="COSTO TOTAL EQUIPOS" style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalCostoOcvIvaEquipos"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalCostoOcvIvaEquipos}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+													</p:inputNumber>
+													
+												</h:panelGrid>
+											</p:column>
+											
+											<p:column style="text-align:right">
+												<h:panelGrid columns="1">
+													<p:outputLabel for="txtSubtotalCostoOcv"
+														value="COSTO TOTAL OBRA CIVIL" style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalCostoOcv"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalCostoOcv}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+													</p:inputNumber>
+													
+													<p:outputLabel for="txtTotalCostoOcvPrimerAnio"
+														value="COSTO TOTAL DE LA INVERSION PRIMER AÑO"
+														style="font-size: 0.9em;" />
+													<p:inputNumber id="txtTotalCostoOcvPrimerAnio"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtTotalCostoOcvPrimerAnio}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+													</p:inputNumber>
+													
+												</h:panelGrid>
+											</p:column>
+
+											<p:column style="text-align:right">
+												<h:panelGrid columns="1">
+													<p:outputLabel for="txtSubtotalCostoOcvAdministracion"
+														value="ADMINISTRACIÓN" style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalCostoOcvAdministracion"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalCostoOcvAdministracion}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+
+													</p:inputNumber>
+													
+													<p:outputLabel for="txtTotalCostoOcvPrimerProyectado"
+														value="COSTO TOTAL DE LA INVERSIÓN PROYECTADO"
+														style="font-size: 0.9em;" />
+													<p:inputNumber id="txtTotalCostoOcvPrimerProyectado"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtTotalCostoOcvPrimerProyectado}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+
+													</p:inputNumber>
+													
+												</h:panelGrid>
+											</p:column>
+
+
+											<p:column style="text-align:right">
+												<h:panelGrid columns="1">
+													<p:outputLabel for="txtSubtotalCostoOcvImprevistos"
+														value="IMPREVISTOS" style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalCostoOcvImprevistos"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalCostoOcvImprevistos}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+
+													</p:inputNumber>
+												</h:panelGrid>
+											</p:column>
+
+											<p:column style="text-align:right">
+												<h:panelGrid columns="1">
+													<p:outputLabel for="txtSubtotalCostoOcvUtilidad"
+														value="UTILIDAD" style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalCostoOcvUtilidad"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalCostoOcvUtilidad}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+
+													</p:inputNumber>
+												</h:panelGrid>
+											</p:column>
+
+											<p:column style="text-align:right">
+												<h:panelGrid columns="1">
+													<p:outputLabel for="txtSubtotalCostoOcvIvaSobreUtilidad"
+														value="IVA SOBRE UTILIDAD" style="font-size: 0.9em;" />
+													<p:inputNumber id="txtSubtotalCostoOcvIvaSobreUtilidad"
+														style="font-size: 0.9em;" size="12"
+														binding="#{tecnologiaTratamientoAguaUasbcircuView.txtSubtotalCostoOcvIvaSobreUtilidad}"
+														required="false" decimalSeparator="."
+														thousandSeparator="," decimalPlaces="0">
+														
+
+													</p:inputNumber>
+												</h:panelGrid>
+											</p:column>
+
+											 
+
+											
+
+											
+										</p:row>
+									</p:panelGrid>
+
+
+								</p:tab> 
+						
+					</p:accordionPanel>
+
+				</p:scrollPanel>
+
+				<p:panel id="panelBotones">
+					<div align="center">
+						<p:commandButton id="btnSave"
+							binding="#{tecnologiaTratamientoAguaUasbcircuView.btnSave}"
+							value="Guardar"
+							action="#{tecnologiaTratamientoAguaUasbcircuView.action_save()}"
+							update=":dialogTecnologiaTratamientoAgua :frm:panelDataTableTecnologiaTratamientoAgua" />
+						<p:commandButton id="btnClear" value="Limpiar"
+							action="#{tecnologiaTratamientoAguaUasbcircuView.action_clear()}" 
+							update=":dialogTecnologiaTratamientoAgua" />
+
+					</div>
+				</p:panel>
+			</h:form>
+		</p:dialog>
+
+	</ui:define>
+</ui:composition>

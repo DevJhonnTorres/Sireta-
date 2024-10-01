@@ -1,0 +1,163 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+
+		<h:form id="frm">
+
+
+					<p:panel id="panelDataTableAlternativaSta" header="Alternativas de solución" data-background-color="green">
+						<!-- <p:growl id="men"/>	 -->
+						<p:dataTable id="tbl" value="#{alternativaStaView.data}" var="alternativaSta" i
+							paginator="true" rows="5"  rowsPerPageTemplate="5,10,15" reflow="true">
+							
+
+							<p:column  filterBy="#{alternativaSta.estado}" sortBy="#{alternativaSta.estado}" filterMatchMode="contains">
+								<f:facet name="header">
+									<h:outputText value="Filtro" />
+									<h:outputText value="Filtro" />
+								</f:facet>
+								<h:outputText value="#{alternativaSta.estado}" />
+							</p:column>
+
+
+							<p:column filterBy="#{alternativaSta.nombre}" sortBy="#{alternativaSta.nombre}" filterMatchMode="contains">
+								<f:facet name="header">
+									<h:outputText value="Nombre" />
+								</f:facet>
+								<h:outputText value="#{alternativaSta.nombre}" />
+							</p:column>
+
+
+							<p:column filterBy="#{alternativaSta.descrpcion}" sortBy="#{alternativaSta.descripcion}" filterMatchMode="contains">
+								<f:facet name="header">
+									<h:outputText value="Descripción" />
+								</f:facet>
+								<h:outputText value="#{alternativaSta.descripcion}" />
+							</p:column>
+
+							<p:column headerText="Opciones" exportable="false">
+								<div align="center">
+									<p:commandButton id="btnEdit" 
+										update=":dialogAlternativaSta"  title ="Editar" value="Editar"
+										actionListener="#{alternativaStaView.action_edit}">
+										<f:attribute name="selectedAlternativaSta" value="#{alternativaSta}" />
+									</p:commandButton>
+								</div>
+							</p:column>
+
+						</p:dataTable>
+					</p:panel>
+					<p:panel id="panelBoton">
+						<div align="center">
+							<p:commandButton id="btnNew" value="Nuevo" icon="ui-icon-newwin"
+								action="#{alternativaStaView.action_new()}" update=":dialogAlternativaSta" />
+						</div>
+					</p:panel>
+				</h:form>
+				<p:dialog id="dialogAlternativaSta" appendTo="@(body)" draggable="true"
+					closable="true" visible="#{alternativaStaView.showDialog}"
+					resizable="false" modal="true" width="600" showEffect="fade"
+					styleClass="dialogFix" responsive="true">
+					<h:form id="formDialog">
+						<p:messages id="msg" closable="true" />
+						<p:panel id="panelAlternativaSta" header="Alternativas de solución">
+							<h:panelGrid columns="2" id="panelGrid">
+
+								<p:outputLabel for="txtEstado" value="Estado: " />
+								<p:selectOneRadio id="txtEstado" disabled="true"
+									binding="#{alternativaStaView.txtEstado}" required="true"
+									requiredMessage="Seleccione un estado">
+									<f:selectItem itemLabel="Activo" itemValue="A" />
+									<f:selectItem itemLabel="Inactivo" itemValue="I" />
+								</p:selectOneRadio>
+								
+
+								<p:outputLabel for="txtNombre" value="Nombre: " />
+								<p:inputText id="txtNombre" disabled="true" size="45"
+									binding="#{alternativaStaView.txtNombre}" required="true"
+									requiredMessage="El Nombre es Obligatorio" />
+									
+									
+									
+						
+
+
+								<p:outputLabel for="txtDescripcion"
+									value="Descripción:" />
+								<p:inputTextarea id="txtDescripcion"
+									binding="#{alternativaStaView.txtDescripcion}" rows="1" cols="45"
+									 maxlength="100"
+									counterTemplate="{0} Caracteres" autoResize="true" />
+							
+								
+								<p:outputLabel for="txtCostoInversionAlcantarillado" value="Costos de inversión en alcantarillado($) (Miles): " />
+								<p:inputText id="txtCostoInversionAlcantarillado" disabled="true" size="12"
+									binding="#{alternativaStaView.txtCostoInversionAlcantarillado}" required="false">
+								<f:convertNumber  pattern="#0.00"/>
+								</p:inputText>
+								
+								<p:outputLabel for="txtCostoInversionPtar" value="Costos de inversión en PTAR($) (Miles): " />
+								<p:inputText id="txtCostoInversionPtar" disabled="true" size="12"
+									binding="#{alternativaStaView.txtCostoInversionPtar}" required="false">
+								<f:convertNumber  pattern="#0.00"/>
+								</p:inputText>
+								
+								<p:outputLabel for="txtTotalCostoInversion" value="Total costo Inversión($) (Miles): " />
+								<p:inputText id="txtTotalCostoInversion" disabled="true" size="12"
+									binding="#{alternativaStaView.txtTotalCostoInversion}" required="false">
+								<f:convertNumber  pattern="#0.00"/>
+								</p:inputText>
+								
+								
+								<p:outputLabel for="txtCostoOM" value="Costo de Operación y mantenimiento($) (Miles)" />
+								<p:inputText id="txtCostoOM" disabled="true" size="12"
+									binding="#{alternativaStaView.txtCostoOM}" required="false">
+								<f:convertNumber  pattern="#0.00"/>
+								</p:inputText>
+								
+								
+
+								<p:outputLabel for="txtInfoAdicional"
+									value="Info. Adicional 1:" />
+								<p:inputTextarea id="txtInfoAdicional"
+									binding="#{alternativaStaView.txtInfoAdicional}" rows="1" cols="30"
+									 maxlength="100"
+									 autoResize="true" />
+								
+
+								<p:outputLabel for="txtInfoAdicional2"
+									value="Info. Adicional 2:" />
+								<p:inputTextarea id="txtInfoAdicional2"
+									binding="#{alternativaStaView.txtInfoAdicional2}" rows="1" cols="30"
+									 maxlength="100"
+									 autoResize="true" />
+								<h:outputText id="display2" />
+
+								<!-- id auto incrementable -->
+								<p:inputText style="visibility:hidden" id="txtAlternativaStaId"
+									binding="#{alternativaStaView.txtAlternativaStaId}">
+								</p:inputText>
+
+							</h:panelGrid>
+						</p:panel>
+						<p:panel id="panelBotones">
+							<div align="center">
+								<p:commandButton id="btnSave" icon="ui-icon-disk"
+									binding="#{alternativaStaView.btnSave}" value="Grabar"
+									action="#{alternativaStaView.action_save()}"
+									update=":dialogAlternativaSta :frm:panelDataTableAlternativaSta" />
+								<p:commandButton id="btnClear" icon="ui-icon-trash"
+									value="Limpiar" action="#{alternativaStaView.action_clear()}"
+									process="@this" update=":dialogAlternativaSta" />
+							</div>
+						</p:panel>
+					</h:form>
+				</p:dialog>
+		
+		</ui:define>
+	</ui:composition>
+

@@ -1,0 +1,310 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+	<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	</h:head>
+
+	<h:body>
+		  <ui:composition template="/WEB-INF/facelets/template.xhtml">	
+		 
+		 	<ui:define name="body">	
+				<f:view>
+					<p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()"/>               
+					<p:dialog modal="true" widgetVar="statusDialog" header="Loading"  draggable="false" closable="false">  
+   						<p:graphicImage value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/ajaxloadingbar.gif" />   
+					</p:dialog>
+					
+					<!-- Expired session -->
+					<p:idleMonitor onactive="PF('sessionTimeOutDialog').show();" timeout="#{session.maxInactiveInterval * 1000}" />
+					<p:dialog modal="true" widgetVar="sessionTimeOutDialog" header="Expired session"  draggable="false" closable="false">  
+	   					<h:outputText value="The session is finished" />
+	                 	<input id="confirmBackToLogin" 
+	                 		type="button" 
+	                 		value="Sign in"
+	                    	onclick="window.location='#{facesContext.externalContext.requestContextPath}/index.jsp';" />   
+					</p:dialog>
+					
+		  			 
+					<p:dialog id="dialogTecnologiaTratamientoAguaColectores" appendTo="@(body)" draggable="true"
+						closable="false" visible="#{tecnologiaTratamientoAguaColectoresView.showDialog}" resizable="false"
+						modal="true" width="500">
+						<h:form id="formDialog">
+							<p:messages id="msg" />
+							<p:panel id="panelTecnologiaTratamientoAguaColectores" header="TecnologiaTratamientoAguaColectores">							
+							    <h:panelGrid columns="2" id="panelGrid" >
+																		 <h:outputText id="msgTecnologiaTratamientoAguaId" value="TecnologiaTratamientoAguaId"/>
+									 <p:inputText id="txtTecnologiaTratamientoAguaId" binding="#{tecnologiaTratamientoAguaColectoresView.txtTecnologiaTratamientoAguaId}">
+									 <p:ajax update=":dialogTecnologiaTratamientoAguaColectores" listener="#{tecnologiaTratamientoAguaColectoresView.listener_txtId}"/>
+									 </p:inputText>	
+																											
+																		<h:outputText id="msgAlternativaStaId" value=" AlternativaStaId"/>
+									<p:inputText id="txtAlternativaStaId" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtAlternativaStaId}"/>
+																		<h:outputText id="msgApdcColiformesFecalesPercapitaUfchabdia" value=" ApdcColiformesFecalesPercapitaUfchabdia"/>
+									<p:inputText id="txtApdcColiformesFecalesPercapitaUfchabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcColiformesFecalesPercapitaUfchabdia}"/>
+																		<h:outputText id="msgApdcDbo5PercapitaKghabdia" value=" ApdcDbo5PercapitaKghabdia"/>
+									<p:inputText id="txtApdcDbo5PercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcDbo5PercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcDqoPercapitaKghabdia" value=" ApdcDqoPercapitaKghabdia"/>
+									<p:inputText id="txtApdcDqoPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcDqoPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcEcoliPercapitaUfchabdia" value=" ApdcEcoliPercapitaUfchabdia"/>
+									<p:inputText id="txtApdcEcoliPercapitaUfchabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcEcoliPercapitaUfchabdia}"/>
+																		<h:outputText id="msgApdcHuevosHelmintosPercapitaHuevosl" value=" ApdcHuevosHelmintosPercapitaHuevosl"/>
+									<p:inputText id="txtApdcHuevosHelmintosPercapitaHuevosl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcHuevosHelmintosPercapitaHuevosl}"/>
+																		<h:outputText id="msgApdcNitrogenoTotalPercapitaKghabdia" value=" ApdcNitrogenoTotalPercapitaKghabdia"/>
+									<p:inputText id="txtApdcNitrogenoTotalPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcNitrogenoTotalPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcSstPercapitaKghabdia" value=" ApdcSstPercapitaKghabdia"/>
+									<p:inputText id="txtApdcSstPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcSstPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcSulfatosPercapitaKghabdia" value=" ApdcSulfatosPercapitaKghabdia"/>
+									<p:inputText id="txtApdcSulfatosPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtApdcSulfatosPercapitaKghabdia}"/>
+																		<h:outputText id="msgCalculoAreaFinal" value=" CalculoAreaFinal"/>
+									<p:inputText id="txtCalculoAreaFinal" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCalculoAreaFinal}"/>
+																		<h:outputText id="msgCaudalMaximoDiario" value=" CaudalMaximoDiario"/>
+									<p:inputText id="txtCaudalMaximoDiario" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCaudalMaximoDiario}"/>
+																		<h:outputText id="msgCaudalMaximoHorario" value=" CaudalMaximoHorario"/>
+									<p:inputText id="txtCaudalMaximoHorario" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCaudalMaximoHorario}"/>
+																		<h:outputText id="msgCaudalMaximoMensual" value=" CaudalMaximoMensual"/>
+									<p:inputText id="txtCaudalMaximoMensual" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCaudalMaximoMensual}"/>
+																		<h:outputText id="msgCcddDbo5AfluenteKgdia" value=" CcddDbo5AfluenteKgdia"/>
+									<p:inputText id="txtCcddDbo5AfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCcddDbo5AfluenteKgdia}"/>
+																		<h:outputText id="msgCcddDqoAfluenteKgdia" value=" CcddDqoAfluenteKgdia"/>
+									<p:inputText id="txtCcddDqoAfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCcddDqoAfluenteKgdia}"/>
+																		<h:outputText id="msgCcddSstAfluenteKgdia" value=" CcddSstAfluenteKgdia"/>
+									<p:inputText id="txtCcddSstAfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCcddSstAfluenteKgdia}"/>
+																		<h:outputText id="msgCcddTaTemperaturaAmbienteoc" value=" CcddTaTemperaturaAmbienteoc"/>
+									<p:inputText id="txtCcddTaTemperaturaAmbienteoc" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCcddTaTemperaturaAmbienteoc}"/>
+																		<h:outputText id="msgCcddTitemperaturaAfluenteoc" value=" CcddTitemperaturaAfluenteoc"/>
+									<p:inputText id="txtCcddTitemperaturaAfluenteoc" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCcddTitemperaturaAfluenteoc}"/>
+																		<h:outputText id="msgCdaColiformesFecalesUfc100ml" value=" CdaColiformesFecalesUfc100ml"/>
+									<p:inputText id="txtCdaColiformesFecalesUfc100ml" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaColiformesFecalesUfc100ml}"/>
+																		<h:outputText id="msgCdaDbomgl" value=" CdaDbomgl"/>
+									<p:inputText id="txtCdaDbomgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaDbomgl}"/>
+																		<h:outputText id="msgCdaDqomlg" value=" CdaDqomlg"/>
+									<p:inputText id="txtCdaDqomlg" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaDqomlg}"/>
+																		<h:outputText id="msgCdaEcoliUfc100Ml" value=" CdaEcoliUfc100Ml"/>
+									<p:inputText id="txtCdaEcoliUfc100Ml" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaEcoliUfc100Ml}"/>
+																		<h:outputText id="msgCdaHuevosDeHelmintosHuevoslitro" value=" CdaHuevosDeHelmintosHuevoslitro"/>
+									<p:inputText id="txtCdaHuevosDeHelmintosHuevoslitro" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaHuevosDeHelmintosHuevoslitro}"/>
+																		<h:outputText id="msgCdaNitrogenoTotalmgl" value=" CdaNitrogenoTotalmgl"/>
+									<p:inputText id="txtCdaNitrogenoTotalmgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaNitrogenoTotalmgl}"/>
+																		<h:outputText id="msgCdaPh" value=" CdaPh"/>
+									<p:inputText id="txtCdaPh" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaPh}"/>
+																		<h:outputText id="msgCdaSstmgl" value=" CdaSstmgl"/>
+									<p:inputText id="txtCdaSstmgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaSstmgl}"/>
+																		<h:outputText id="msgCdaSulfatosmgl" value=" CdaSulfatosmgl"/>
+									<p:inputText id="txtCdaSulfatosmgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaSulfatosmgl}"/>
+																		<h:outputText id="msgCdaTemperatura" value=" CdaTemperatura"/>
+									<p:inputText id="txtCdaTemperatura" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCdaTemperatura}"/>
+																		<h:outputText id="msgCompania" value=" Compania"/>
+									<p:inputText id="txtCompania" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtCompania}"/>
+																		<h:outputText id="msgDdAniocenso" value=" DdAniocenso"/>
+									<p:inputText id="txtDdAniocenso" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdAniocenso}"/>
+																		<h:outputText id="msgDdAreaComercial" value=" DdAreaComercial"/>
+									<p:inputText id="txtDdAreaComercial" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdAreaComercial}"/>
+																		<h:outputText id="msgDdAreaIndustrial" value=" DdAreaIndustrial"/>
+									<p:inputText id="txtDdAreaIndustrial" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdAreaIndustrial}"/>
+																		<h:outputText id="msgDdAreaInfiltracionHas" value=" DdAreaInfiltracionHas"/>
+									<p:inputText id="txtDdAreaInfiltracionHas" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdAreaInfiltracionHas}"/>
+																		<h:outputText id="msgDdAreaInstitucionales" value=" DdAreaInstitucionales"/>
+									<p:inputText id="txtDdAreaInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdAreaInstitucionales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesComerciales" value=" DdCaudalDeAguasResidualesComerciales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesComerciales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCaudalDeAguasResidualesComerciales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesDomesticas" value=" DdCaudalDeAguasResidualesDomesticas"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesDomesticas" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCaudalDeAguasResidualesDomesticas}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesIndustriales" value=" DdCaudalDeAguasResidualesIndustriales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesIndustriales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCaudalDeAguasResidualesIndustriales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesInstitucionales" value=" DdCaudalDeAguasResidualesInstitucionales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCaudalDeAguasResidualesInstitucionales}"/>
+																		<h:outputText id="msgDdCaudalDeInfiltracionLs" value=" DdCaudalDeInfiltracionLs"/>
+									<p:inputText id="txtDdCaudalDeInfiltracionLs" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCaudalDeInfiltracionLs}"/>
+																		<h:outputText id="msgDdCaudalTotalDeAguasResiduales" value=" DdCaudalTotalDeAguasResiduales"/>
+									<p:inputText id="txtDdCaudalTotalDeAguasResiduales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCaudalTotalDeAguasResiduales}"/>
+																		<h:outputText id="msgDdCenso2018" value=" DdCenso2018"/>
+									<p:inputText id="txtDdCenso2018" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCenso2018}"/>
+																		<h:outputText id="msgDdCoberturaDeAlcantarillado" value=" DdCoberturaDeAlcantarillado"/>
+									<p:inputText id="txtDdCoberturaDeAlcantarillado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdCoberturaDeAlcantarillado}"/>
+																		<h:outputText id="msgDdDotacionNeta" value=" DdDotacionNeta"/>
+									<p:inputText id="txtDdDotacionNeta" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdDotacionNeta}"/>
+																		<h:outputText id="msgDdFactorDeRetorno" value=" DdFactorDeRetorno"/>
+									<p:inputText id="txtDdFactorDeRetorno" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdFactorDeRetorno}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesComerciales" value=" DdFactorProduccionDeAguasResidualesComerciales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesComerciales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdFactorProduccionDeAguasResidualesComerciales}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesIndustriales" value=" DdFactorProduccionDeAguasResidualesIndustriales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesIndustriales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdFactorProduccionDeAguasResidualesIndustriales}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesInstitucionales" value=" DdFactorProduccionDeAguasResidualesInstitucionales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdFactorProduccionDeAguasResidualesInstitucionales}"/>
+																		<h:outputText id="msgDdInfiltracionLshas" value=" DdInfiltracionLshas"/>
+									<p:inputText id="txtDdInfiltracionLshas" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdInfiltracionLshas}"/>
+																		<h:outputText id="msgDdMunicipio" value=" DdMunicipio"/>
+									<p:inputText id="txtDdMunicipio" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdMunicipio}"/>
+																		<h:outputText id="msgDdNumeroDeHabitantesPorVivienda" value=" DdNumeroDeHabitantesPorVivienda"/>
+									<p:inputText id="txtDdNumeroDeHabitantesPorVivienda" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdNumeroDeHabitantesPorVivienda}"/>
+																		<h:outputText id="msgDdNumeroDeUsuarios" value=" DdNumeroDeUsuarios"/>
+									<p:inputText id="txtDdNumeroDeUsuarios" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdNumeroDeUsuarios}"/>
+																		<h:outputText id="msgDdPeriodoDeDisenio" value=" DdPeriodoDeDisenio"/>
+									<p:inputText id="txtDdPeriodoDeDisenio" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdPeriodoDeDisenio}"/>
+																		<h:outputText id="msgDdPlanta" value=" DdPlanta"/>
+									<p:inputText id="txtDdPlanta" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdPlanta}"/>
+																		<h:outputText id="msgDdPoblacionActual" value=" DdPoblacionActual"/>
+									<p:inputText id="txtDdPoblacionActual" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdPoblacionActual}"/>
+																		<h:outputText id="msgDdPoblacionEsperada" value=" DdPoblacionEsperada"/>
+									<p:inputText id="txtDdPoblacionEsperada" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdPoblacionEsperada}"/>
+																		<h:outputText id="msgDdQmedioLs" value=" DdQmedioLs"/>
+									<p:inputText id="txtDdQmedioLs" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdQmedioLs}"/>
+																		<h:outputText id="msgDdTasaGeometrica" value=" DdTasaGeometrica"/>
+									<p:inputText id="txtDdTasaGeometrica" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdTasaGeometrica}"/>
+																		<h:outputText id="msgDdcCaudalDeCadaReactor" value=" DdcCaudalDeCadaReactor"/>
+									<p:inputText id="txtDdcCaudalDeCadaReactor" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcCaudalDeCadaReactor}"/>
+																		<h:outputText id="msgDdcCaudalDeDiseniols" value=" DdcCaudalDeDiseniols"/>
+									<p:inputText id="txtDdcCaudalDeDiseniols" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcCaudalDeDiseniols}"/>
+																		<h:outputText id="msgDdcCaudalMaximols" value=" DdcCaudalMaximols"/>
+									<p:inputText id="txtDdcCaudalMaximols" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcCaudalMaximols}"/>
+																		<h:outputText id="msgDdcCaudalMediols" value=" DdcCaudalMediols"/>
+									<p:inputText id="txtDdcCaudalMediols" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcCaudalMediols}"/>
+																		<h:outputText id="msgDdcDboMgl" value=" DdcDboMgl"/>
+									<p:inputText id="txtDdcDboMgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcDboMgl}"/>
+																		<h:outputText id="msgDdcDqoMgl" value=" DdcDqoMgl"/>
+									<p:inputText id="txtDdcDqoMgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcDqoMgl}"/>
+																		<h:outputText id="msgDdcNumeroDeUnidades" value=" DdcNumeroDeUnidades"/>
+									<p:inputText id="txtDdcNumeroDeUnidades" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcNumeroDeUnidades}"/>
+																		<h:outputText id="msgDdcSstMgl" value=" DdcSstMgl"/>
+									<p:inputText id="txtDdcSstMgl" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDdcSstMgl}"/>
+																		<h:outputText id="msgDistanciaLinderosParaarea" value=" DistanciaLinderosParaarea"/>
+									<p:inputText id="txtDistanciaLinderosParaarea" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtDistanciaLinderosParaarea}"/>
+																		<h:outputText id="msgEstado" value=" Estado"/>
+									<p:inputText id="txtEstado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtEstado}"/>
+																		<h:outputText id="msgFmd" value=" Fmd"/>
+									<p:inputText id="txtFmd" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtFmd}"/>
+																		<h:outputText id="msgFmdCalcu" value=" FmdCalcu"/>
+									<p:inputText id="txtFmdCalcu" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtFmdCalcu}"/>
+																		<h:outputText id="msgFmh" value=" Fmh"/>
+									<p:inputText id="txtFmh" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtFmh}"/>
+																		<h:outputText id="msgFmhCalcu" value=" FmhCalcu"/>
+									<p:inputText id="txtFmhCalcu" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtFmhCalcu}"/>
+																		<h:outputText id="msgFmm" value=" Fmm"/>
+									<p:inputText id="txtFmm" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtFmm}"/>
+																		<h:outputText id="msgFmmCalcu" value=" FmmCalcu"/>
+									<p:inputText id="txtFmmCalcu" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtFmmCalcu}"/>
+																		<h:outputText id="msgLcolectoresAlturaDeExcesoEntibado" value=" LcolectoresAlturaDeExcesoEntibado"/>
+									<p:inputText id="txtLcolectoresAlturaDeExcesoEntibado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresAlturaDeExcesoEntibado}"/>
+																		<h:outputText id="msgLcolectoresAnchoDeLaExcavacion" value=" LcolectoresAnchoDeLaExcavacion"/>
+									<p:inputText id="txtLcolectoresAnchoDeLaExcavacion" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresAnchoDeLaExcavacion}"/>
+																		<h:outputText id="msgLcolectoresCaidaEnCamara" value=" LcolectoresCaidaEnCamara"/>
+									<p:inputText id="txtLcolectoresCaidaEnCamara" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCaidaEnCamara}"/>
+																		<h:outputText id="msgLcolectoresCaidaPorPendiente" value=" LcolectoresCaidaPorPendiente"/>
+									<p:inputText id="txtLcolectoresCaidaPorPendiente" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCaidaPorPendiente}"/>
+																		<h:outputText id="msgLcolectoresCaidaTotal" value=" LcolectoresCaidaTotal"/>
+									<p:inputText id="txtLcolectoresCaidaTotal" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCaidaTotal}"/>
+																		<h:outputText id="msgLcolectoresCaidasEnCamaras" value=" LcolectoresCaidasEnCamaras"/>
+									<p:inputText id="txtLcolectoresCaidasEnCamaras" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCaidasEnCamaras}"/>
+																		<h:outputText id="msgLcolectoresCamaras1525" value=" LcolectoresCamaras1525"/>
+									<p:inputText id="txtLcolectoresCamaras1525" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCamaras1525}"/>
+																		<h:outputText id="msgLcolectoresCamaras2535" value=" LcolectoresCamaras2535"/>
+									<p:inputText id="txtLcolectoresCamaras2535" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCamaras2535}"/>
+																		<h:outputText id="msgLcolectoresCamarasDe3540" value=" LcolectoresCamarasDe3540"/>
+									<p:inputText id="txtLcolectoresCamarasDe3540" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCamarasDe3540}"/>
+																		<h:outputText id="msgLcolectoresCamrasDeMayor45" value=" LcolectoresCamrasDeMayor45"/>
+									<p:inputText id="txtLcolectoresCamrasDeMayor45" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCamrasDeMayor45}"/>
+																		<h:outputText id="msgLcolectoresCaudalDeTransporteCaudalMaximoHorarioPtar" value=" LcolectoresCaudalDeTransporteCaudalMaximoHorarioPtar"/>
+									<p:inputText id="txtLcolectoresCaudalDeTransporteCaudalMaximoHorarioPtar" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresCaudalDeTransporteCaudalMaximoHorarioPtar}"/>
+																		<h:outputText id="msgLcolectoresDiametroCalculado" value=" LcolectoresDiametroCalculado"/>
+									<p:inputText id="txtLcolectoresDiametroCalculado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresDiametroCalculado}"/>
+																		<h:outputText id="msgLcolectoresDiametroComercialSeleccionado" value=" LcolectoresDiametroComercialSeleccionado"/>
+									<p:inputText id="txtLcolectoresDiametroComercialSeleccionado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresDiametroComercialSeleccionado}"/>
+																		<h:outputText id="msgLcolectoresDiametroExterno" value=" LcolectoresDiametroExterno"/>
+									<p:inputText id="txtLcolectoresDiametroExterno" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresDiametroExterno}"/>
+																		<h:outputText id="msgLcolectoresDiasDeBombeoDeAgua" value=" LcolectoresDiasDeBombeoDeAgua"/>
+									<p:inputText id="txtLcolectoresDiasDeBombeoDeAgua" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresDiasDeBombeoDeAgua}"/>
+																		<h:outputText id="msgLcolectoresDistDelPfinalDeRecoleccionASitioDePlanta" value=" LcolectoresDistDelPfinalDeRecoleccionASitioDePlanta"/>
+									<p:inputText id="txtLcolectoresDistDelPfinalDeRecoleccionASitioDePlanta" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresDistDelPfinalDeRecoleccionASitioDePlanta}"/>
+																		<h:outputText id="msgLcolectoresEntibados" value=" LcolectoresEntibados"/>
+									<p:inputText id="txtLcolectoresEntibados" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresEntibados}"/>
+																		<h:outputText id="msgLcolectoresFranjaTuberia" value=" LcolectoresFranjaTuberia"/>
+									<p:inputText id="txtLcolectoresFranjaTuberia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresFranjaTuberia}"/>
+																		<h:outputText id="msgLcolectoresLongitudDeEntibado" value=" LcolectoresLongitudDeEntibado"/>
+									<p:inputText id="txtLcolectoresLongitudDeEntibado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresLongitudDeEntibado}"/>
+																		<h:outputText id="msgLcolectoresNAsumido" value=" LcolectoresNAsumido"/>
+									<p:inputText id="txtLcolectoresNAsumido" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresNAsumido}"/>
+																		<h:outputText id="msgLcolectoresNumeroDeCamarasEstimado" value=" LcolectoresNumeroDeCamarasEstimado"/>
+									<p:inputText id="txtLcolectoresNumeroDeCamarasEstimado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresNumeroDeCamarasEstimado}"/>
+																		<h:outputText id="msgLcolectoresPorcDeLongitudDeExcavacionAMaquina" value=" LcolectoresPorcDeLongitudDeExcavacionAMaquina"/>
+									<p:inputText id="txtLcolectoresPorcDeLongitudDeExcavacionAMaquina" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresPorcDeLongitudDeExcavacionAMaquina}"/>
+																		<h:outputText id="msgLcolectoresPorcDeLongitudDeExcavacionBajoAgua" value=" LcolectoresPorcDeLongitudDeExcavacionBajoAgua"/>
+									<p:inputText id="txtLcolectoresPorcDeLongitudDeExcavacionBajoAgua" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresPorcDeLongitudDeExcavacionBajoAgua}"/>
+																		<h:outputText id="msgLcolectoresPorcDeLongitudDeExcavacionEnSeco" value=" LcolectoresPorcDeLongitudDeExcavacionEnSeco"/>
+									<p:inputText id="txtLcolectoresPorcDeLongitudDeExcavacionEnSeco" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresPorcDeLongitudDeExcavacionEnSeco}"/>
+																		<h:outputText id="msgLcolectoresPorcDeLongitudDeExcavacionManual" value=" LcolectoresPorcDeLongitudDeExcavacionManual"/>
+									<p:inputText id="txtLcolectoresPorcDeLongitudDeExcavacionManual" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresPorcDeLongitudDeExcavacionManual}"/>
+																		<h:outputText id="msgLcolectoresProfundidadDeLlegada" value=" LcolectoresProfundidadDeLlegada"/>
+									<p:inputText id="txtLcolectoresProfundidadDeLlegada" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresProfundidadDeLlegada}"/>
+																		<h:outputText id="msgLcolectoresProfundidadInicialColectorFinal" value=" LcolectoresProfundidadInicialColectorFinal"/>
+									<p:inputText id="txtLcolectoresProfundidadInicialColectorFinal" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresProfundidadInicialColectorFinal}"/>
+																		<h:outputText id="msgLcolectoresQTuboLleno" value=" LcolectoresQTuboLleno"/>
+									<p:inputText id="txtLcolectoresQTuboLleno" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresQTuboLleno}"/>
+																		<h:outputText id="msgLcolectoresRelacionQQ" value=" LcolectoresRelacionQQ"/>
+									<p:inputText id="txtLcolectoresRelacionQQ" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresRelacionQQ}"/>
+																		<h:outputText id="msgLcolectoresRelacionYDAdoptada" value=" LcolectoresRelacionYDAdoptada"/>
+									<p:inputText id="txtLcolectoresRelacionYDAdoptada" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresRelacionYDAdoptada}"/>
+																		<h:outputText id="msgLcolectoresSAsumidaPendienteDeLaTuberia" value=" LcolectoresSAsumidaPendienteDeLaTuberia"/>
+									<p:inputText id="txtLcolectoresSAsumidaPendienteDeLaTuberia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresSAsumidaPendienteDeLaTuberia}"/>
+																		<h:outputText id="msgLcolectoresSeccionesDeCamaras" value=" LcolectoresSeccionesDeCamaras"/>
+									<p:inputText id="txtLcolectoresSeccionesDeCamaras" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtLcolectoresSeccionesDeCamaras}"/>
+																		<h:outputText id="msgPorcenAdministracion" value=" PorcenAdministracion"/>
+									<p:inputText id="txtPorcenAdministracion" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtPorcenAdministracion}"/>
+																		<h:outputText id="msgPorcenImprevistos" value=" PorcenImprevistos"/>
+									<p:inputText id="txtPorcenImprevistos" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtPorcenImprevistos}"/>
+																		<h:outputText id="msgPorcenIvaSobreUtilidad" value=" PorcenIvaSobreUtilidad"/>
+									<p:inputText id="txtPorcenIvaSobreUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtPorcenIvaSobreUtilidad}"/>
+																		<h:outputText id="msgPorcenUtilidad" value=" PorcenUtilidad"/>
+									<p:inputText id="txtPorcenUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtPorcenUtilidad}"/>
+																		<h:outputText id="msgSubtotalCostoOcv" value=" SubtotalCostoOcv"/>
+									<p:inputText id="txtSubtotalCostoOcv" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalCostoOcv}"/>
+																		<h:outputText id="msgSubtotalCostoOcvAdministracion" value=" SubtotalCostoOcvAdministracion"/>
+									<p:inputText id="txtSubtotalCostoOcvAdministracion" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalCostoOcvAdministracion}"/>
+																		<h:outputText id="msgSubtotalCostoOcvImprevistos" value=" SubtotalCostoOcvImprevistos"/>
+									<p:inputText id="txtSubtotalCostoOcvImprevistos" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalCostoOcvImprevistos}"/>
+																		<h:outputText id="msgSubtotalCostoOcvIvaEquipos" value=" SubtotalCostoOcvIvaEquipos"/>
+									<p:inputText id="txtSubtotalCostoOcvIvaEquipos" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalCostoOcvIvaEquipos}"/>
+																		<h:outputText id="msgSubtotalCostoOcvIvaSobreUtilidad" value=" SubtotalCostoOcvIvaSobreUtilidad"/>
+									<p:inputText id="txtSubtotalCostoOcvIvaSobreUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalCostoOcvIvaSobreUtilidad}"/>
+																		<h:outputText id="msgSubtotalCostoOcvUtilidad" value=" SubtotalCostoOcvUtilidad"/>
+									<p:inputText id="txtSubtotalCostoOcvUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalCostoOcvUtilidad}"/>
+																		<h:outputText id="msgSubtotalRecursos" value=" SubtotalRecursos"/>
+									<p:inputText id="txtSubtotalRecursos" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtSubtotalRecursos}"/>
+																		<h:outputText id="msgTipoTecnologia" value=" TipoTecnologia"/>
+									<p:inputText id="txtTipoTecnologia" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtTipoTecnologia}"/>
+																		<h:outputText id="msgTotalCostoOcvPrimerAnio" value=" TotalCostoOcvPrimerAnio"/>
+									<p:inputText id="txtTotalCostoOcvPrimerAnio" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtTotalCostoOcvPrimerAnio}"/>
+																		<h:outputText id="msgTotalCostoOcvPrimerProyectado" value=" TotalCostoOcvPrimerProyectado"/>
+									<p:inputText id="txtTotalCostoOcvPrimerProyectado" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtTotalCostoOcvPrimerProyectado}"/>
+																		<h:outputText id="msgUsuarioDigitacion" value=" UsuarioDigitacion"/>
+									<p:inputText id="txtUsuarioDigitacion" disabled="true" binding="#{tecnologiaTratamientoAguaColectoresView.txtUsuarioDigitacion}"/>
+																		
+																													<h:outputText id="msgFechaCreacion" value=" FechaCreacion"/>
+																				<p:calendar showOn="button" navigator="true" locale="en" 
+										binding="#{tecnologiaTratamientoAguaColectoresView.txtFechaCreacion}" >
+										<p:ajax event="dateSelect" listener="#{tecnologiaTratamientoAguaColectoresView.listener_txtFechaCreacion}" />
+										</p:calendar>
+																				<h:outputText id="msgFechaModificacion" value=" FechaModificacion"/>
+																				<p:calendar showOn="button" navigator="true" locale="en" 
+										binding="#{tecnologiaTratamientoAguaColectoresView.txtFechaModificacion}" >
+										<p:ajax event="dateSelect" listener="#{tecnologiaTratamientoAguaColectoresView.listener_txtFechaModificacion}" />
+										</p:calendar>
+																										    </h:panelGrid>
+							</p:panel>						   
+							<p:panel id="panelBotones">
+								<div align="center">					
+									<p:commandButton id="btnSave" binding="#{tecnologiaTratamientoAguaColectoresView.btnSave}" value="Save" action="#{tecnologiaTratamientoAguaColectoresView.action_save()}" update=":dialogTecnologiaTratamientoAguaColectores :frm:panelDataTableTecnologiaTratamientoAguaColectores" />
+									<p:commandButton id="btnClear" value="Clear" action="#{tecnologiaTratamientoAguaColectoresView.action_clear()}" update=":dialogTecnologiaTratamientoAguaColectores" />
+									<p:commandButton id="btnExit" value="Exit" action="#{tecnologiaTratamientoAguaColectoresView.action_closeDialog()}" update=":dialogTecnologiaTratamientoAguaColectores" />
+								</div>
+							</p:panel>					
+						</h:form>
+					</p:dialog>
+				</f:view>
+			</ui:define>		
+		</ui:composition>	
+	</h:body>	
+</html>	

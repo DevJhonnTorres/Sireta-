@@ -1,0 +1,155 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 13-abr-2018 9:41:11 by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.DatAnaLaboratorio" table="dat_ana_laboratorio" >
+        <id name="datAnaLabId" type="java.lang.Long">
+            <column name="dat_ana_lab_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="anaLaboratorio" class="co.com.arcosoft.modelo.AnaLaboratorio" fetch="select">
+            <column name="ana_lab_id" />
+        </many-to-one>
+        
+    
+        
+     
+        <property name="nroTicket" type="java.lang.Long">
+            <column name="nro_ticket" />
+        </property>
+        
+        <property name="nivel3Id" type="java.lang.Long">
+            <column name="nivel3_id" />
+        </property>
+        
+        <property name="nivel1Id" type="java.lang.Long">
+            <column name="nivel1_id" />
+        </property>
+        
+        <property name="consecutivo" type="java.lang.Long">
+            <column name="consecutivo" />
+        </property>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="fechaAnalisis" type="java.util.Date">
+            <column name="fecha_analisis" length="19" />
+        </property>
+        <property name="observacion" type="java.lang.String">
+            <column name="observacion" length="1000" />
+        </property>
+        <property name="mobileId" type="java.lang.String">
+            <column name="mobile_id" length="100" />
+        </property>
+        <property name="usuarioDigitacion" type="java.lang.Long">
+            <column name="usuario_digitacion" />
+        </property>
+        <property name="observacionAnularReg" type="java.lang.String">
+            <column name="observacion_anular_reg" length="500" />
+        </property>
+          <property name="origenDatos" type="java.lang.String">
+            <column name="origen_datos" length="50" />
+        </property>
+        
+        <property name="horaDigitacion" type="java.lang.String">
+            <column name="hora_digitacion" length="5"  />
+        </property>
+        
+ 
+        
+        <property name="trabajador" type="java.lang.Long">
+            <column name="supervisor" />
+        </property>
+        
+         <property name="responsable" type="java.lang.Long">
+            <column name="responsable" />
+        </property>
+            
+        <property name="metodo" type="java.lang.String">
+            <column name="metodo" length="50" />
+        </property>
+        
+        <property name="operarioLabor" type="java.lang.Long">
+            <column name="operario_labor" />
+        </property>
+        
+           <property name="equipoTrabajoId" type="java.lang.Long">
+            <column name="equipo_trabajo_id" />
+        </property>
+        
+         <property name="foto" type="java.lang.String">
+            <column name="foto" length="300" />
+        </property>
+        
+         <property name="tipoFruta" type="java.lang.String">
+            <column name="tipo_fruta" length="300" />
+        </property>
+        
+          <property name="numeroLote" type="java.lang.String">
+            <column name="numero_lote " length="60" />
+        </property>
+         
+        <property name="almacenId" type="java.lang.Long">
+            <column name="almacen_id " />
+        </property>
+         
+        <property name="empaqueId" type="java.lang.Long">
+            <column name="empaque_id" />
+        </property>
+            <property name="fechaRecepcion" type="java.util.Date">
+            <column name="fecha_recepcion" length="19" />
+        </property>
+        <property name="variable1" type="java.lang.Double">
+            <column name="variable1" precision="12" scale="4" />
+        </property>
+        <property name="variable2" type="java.lang.Double">
+            <column name="variable2" precision="12" scale="4" />
+        </property>
+        <property name="variable3" type="java.lang.Double">
+            <column name="variable3" precision="12" scale="4" />
+        </property>
+        <property name="variable4" type="java.lang.Double">
+            <column name="variable4" precision="12" scale="4" />
+        </property>
+        <property name="variable5" type="java.lang.Double">
+            <column name="variable5" precision="12" scale="4" />
+        </property>
+        <property name="analisisReferenciaId" type="java.lang.Long">
+            <column name="analisis_referencia_id" />
+        </property>
+         <property name="datOrdenProduccionPtDetId" type="java.lang.Long">
+            <column name="dat_orden_produccion_pt_det_id" />
+        </property>
+            <property name="fechaProceso" type="java.util.Date">
+            <column name="fecha_proceso" length="19" />
+        </property>
+            <property name="turnoCampoId" type="java.lang.Long">
+            <column name="turno_campo_id" />
+        </property>
+                 <property name="accionCorrectiva" type="java.lang.String">
+            <column name="accion_correctiva" length="1000" />
+        </property>
+        <set name="datAnaLaboratorioDets" table="dat_ana_laboratorio_det" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="dat_ana_lab_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.DatAnaLaboratorioDet" />
+        </set>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,70 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 10:40:37 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.TecnologiaTratamientoAguaDetalle" table="tecnologia_tratamiento_agua_detalle" >
+        <id name="tecnologiaTratamientoAguaDetalleId" type="java.lang.Long">
+            <column name="tecnologia_tratamiento_agua_detalle_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="recursosTtagua" class="co.com.arcosoft.modelo.RecursosTtagua" fetch="select">
+            <column name="recursos_ttagua_id" />
+        </many-to-one>
+        <many-to-one name="tecnologiaTratamientoAgua" class="co.com.arcosoft.modelo.TecnologiaTratamientoAgua" fetch="select">
+            <column name="tecnologia_tratamiento_agua_id" />
+        </many-to-one>
+        <property name="cantidad" type="java.lang.Double">
+            <column name="cantidad" precision="12" scale="4" />
+        </property>
+        <property name="valorUnitario" type="java.lang.Double">
+            <column name="valor_unitario" precision="12" scale="4" />
+        </property>
+        <property name="valorTotal" type="java.lang.Double">
+            <column name="valor_total" precision="16" scale="4" />
+        </property>
+        <property name="descUnidadMedida" type="java.lang.String">
+            <column name="desc_unidad_medida" length="60" />
+        </property>
+        <property name="observacion" type="java.lang.String">
+            <column name="observacion" length="3900" />
+        </property>
+        
+        <many-to-one name="tecnologiaTratamientoAguaAnaerobios" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaAnaerobios" fetch="select">
+            <column name="tecnologia_tratamiento_agua_anaerobios_id" />
+        </many-to-one>
+        
+        <many-to-one name="tecnologiaTratamientoAguaSedimentador" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaSediprima" fetch="select">
+            <column name="tecnologia_tratamiento_agua_sedimentadorpri_id" />
+        </many-to-one>
+        
+         <many-to-one name="tecnologiaTratamientoAguaFacultativa" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaFacultiva" fetch="select">
+            <column name="tecnologia_tratamiento_agua_facultiva_id" />
+        </many-to-one>
+        
+        <many-to-one name="tecnologiaTratamientoAguaUASBCircu" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaUasbcircu" fetch="select">
+            <column name="tecnologia_tratamiento_agua_uasbcircular_id" />
+        </many-to-one>
+        
+           <many-to-one name="tecnologiaTratamientoAguaSediSecundarioId" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaSediSecundario" fetch="select">
+            <column name="tecnologia_tratamiento_agua_sedi_secundario_id" />
+        </many-to-one>
+        
+            <many-to-one name="tecnologiaTratamientoAguaLodosActivadosId" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaLodosActivados" fetch="select">
+            <column name="tecnologia_tratamiento_agua_lodos_activados_id" />
+        </many-to-one>
+        
+            <many-to-one name="tecnologiaTratamientoAguaFiltroPercoladorId" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaFiltroPercolador" fetch="select">
+            <column name="tecnologia_tratamiento_agua_filtro_percolador_id" />
+        </many-to-one>
+        
+          <many-to-one name="tecnologiaTratamientoAguaColectoresId" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaColectores" fetch="select">
+            <column name="tecnologia_tratamiento_agua_colectores_id" />
+        </many-to-one>
+        
+            <many-to-one name="tecnologiaTratamientoAguaTbiodigestorId" class="co.com.arcosoft.modelo.TecnologiaTratamientoAguaTbiodigestor" fetch="select">
+            <column name="tecnologia_tratamiento_agua_tbiodigestor_id" />
+        </many-to-one>
+        
+    </class>
+</hibernate-mapping>

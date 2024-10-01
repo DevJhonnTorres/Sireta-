@@ -1,0 +1,642 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+<ui:composition>
+	<!-- Sidebar -->
+	<div class="sidebar sidebar-style-2">
+		<div class="sidebar-wrapper scrollbar scrollbar-inner">
+			<div class="sidebar-content">
+				<div class="user">
+					<div class="avatar-sm float-left mr-2">
+						<i style="color: gray; font-size: 30px; margin: 8px"
+							class="fas fa-user-circle "></i>
+					</div>
+					<div class="info">
+						<a data-toggle="collapse" href="#collapseExample" aria-expanded="false">
+							<span>
+								#{initialMenuView.usuario} 								
+								<sec:authorize ifAnyGranted="Administrador">
+									<span class="user-level">Administrador</span>
+								</sec:authorize> 
+								<sec:authorize ifAnyGranted="Digitador">
+									<span class="user-level">Digitador</span>
+								</sec:authorize> 
+								<sec:authorize ifAnyGranted="Consultas">
+									<span class="user-level">Consultas</span>
+								</sec:authorize> <span class="caret"></span>
+							</span>
+						</a>
+						<div class="clearfix"></div>
+					</div>
+				</div>
+				<ul class="nav nav-primary">
+
+					<li class="nav-section"><span class="sidebar-mini-icon">
+							<i class="fa fa-ellipsis-h"></i>
+					</span>
+						<h4 class="text-section">#{initialMenuView.tituloModulo}</h4></li>
+
+
+					<!-- AYUDA -->
+
+					<li class="nav-item"><a data-toggle="collapse" href="#base">
+							<i class="fas fa-book"></i>
+							<p><b>Glosario de Terminos</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="base">
+							<ul class="nav nav-collapse">
+							
+								<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/glosario.xhtml">
+										<span class="sub-item"><b>Glosario</b></span>
+								</a></li>
+								
+							</ul>
+						</div>
+					</li>
+
+					<!-- CATALOGOS-->
+
+					<li class="nav-item"><a data-toggle="collapse" href="#submenu">
+							<i class="fas fa-cogs"></i>
+							<p><b>Catalogos</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="submenu">
+							<ul class="nav nav-collapse">
+
+								<!-- CATALOGOS   -->
+
+								<li><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/persEmprListDataTable.xhtml">
+										<span class="sub-item"><b>Empresas/Proveedores</b></span>
+								</a><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/maderaListDataTable.xhtml">
+										<span class="sub-item"><b>Maderas</b></span>
+								</a></li>
+
+								<li><a data-toggle="collapse" href="#subnav1"> <span
+										class="sub-item"><b>Unidad de Medida</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav1">
+										<ul class="nav nav-collapse subnav">
+
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/udadMedListDataTable.xhtml">
+													<span class="sub-item"><b>Unidad de Medida</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/factorConversionListDataTable.xhtml">
+													<span class="sub-item"><b>Factores de Convesión</b></span>
+											</a></li>
+
+										</ul>
+									</div>
+								</li>
+								<!-- COSTOS  -->
+
+								<li><a data-toggle="collapse" href="#subnav1_1"> <span
+										class="sub-item"><b>Costos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav1_1">
+										<ul class="nav nav-collapse subnav">
+
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/cuentaContableListDataTable.xhtml">
+													<span class="sub-item"><b>Cuentas Contables</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/conceptoNominaListDataTable.xhtml">
+													<span class="sub-item"><b>Conceptos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/conceptoKardexListDataTable.xhtml">
+													<span class="sub-item"><b>Concepto kardex</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/centCostListDataTable.xhtml">
+													<span class="sub-item"><b>Centro de Costos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/elementoCostoListDataTable.xhtml">
+													<span class="sub-item"><b>Elementos de Costos</b></span>
+											</a></li>
+
+										</ul>
+									</div>
+								</li>
+
+								<!-- MANO DE OBRA -->
+
+								<li><a data-toggle="collapse" href="#subnavM"> <span
+										class="sub-item"><b>Mano de Obra</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavM">
+										<ul class="nav nav-collapse subnav">
+
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/profesionListDataTable.xhtml">
+													<span class="sub-item"><b>Cargos/Profesiones</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/trabajadorListDataTable.xhtml">
+													<span class="sub-item"><b>Trabajadores</b></span>
+											</a></li>
+
+										</ul>
+									</div>
+								</li>
+
+								<!-- MAQUINARIA Y EQUIPOS   -->
+								<li><a data-toggle="collapse" href="#subnav2"> <span
+										class="sub-item"><b>Maquinaria y Equipos</b></span> <span
+										class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav2">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/fabricanteEquipoListDataTable.xhtml">
+													<span class="sub-item"><b>Fabricantes</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/categoriaEquipoListDataTable.xhtml">
+													<span class="sub-item"><b>Categorías/Clasificación</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/modeloEquipoListDataTable.xhtml">
+													<span class="sub-item"><b>Modelos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/medidorListDataTable.xhtml">
+													<span class="sub-item"><b>Medidores</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/numeroEjeListDataTable.xhtml">
+													<span class="sub-item"><b>Número de Ejes</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/equipoListDataTable.xhtml">
+													<span class="sub-item"><b>Maquinaria/Equipos</b></span>
+											</a></li>
+											
+										</ul>										
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnav3"> <span
+										class="sub-item"><b>Productos y Servicios</b></span> <span
+										class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav3">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/almacenListDataTable.xhtml">
+													<span class="sub-item"><b>Almacén</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/tipoProductoListDataTable.xhtml">
+													<span class="sub-item"><b>Tipos de Productos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/claseToxicologicaListDataTable.xhtml">
+													<span class="sub-item"><b>Clases Toxicológicas</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/empaqueListDataTable.xhtml">
+													<span class="sub-item"><b>Empaques</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/productoListDataTable.xhtml">
+													<span class="sub-item"><b>Productos</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<!-- RIEGOS -->
+
+								<li><a data-toggle="collapse" href="#subnav4"> <span
+										class="sub-item"><b>Riegos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav4">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/tipoInfraestructuraListDataTable.xhtml">
+													<span class="sub-item"><b>Tipo de Infraestructura</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/infraestructuraListDataTable.xhtml">
+													<span class="sub-item"><b>Infraestructura</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/sistemaRiegoListDataTable.xhtml">
+													<span class="sub-item"><b>Sistema de Riego</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<!-- PRESUPUESTO DE LABORES -->
+
+								<li><a data-toggle="collapse" href="#subnav5"> <span
+										class="sub-item"><b>Presupuesto de Labores</b></span> <span
+										class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav5">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/cronogramaLaboresPorLaborMes.xhtml">
+													<span class="sub-item"><b>Plan Anual de Labores (Haciendas)</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/cronogramaLaboresExpresV2.xhtml">
+													<span class="sub-item"><b>Cronograma de Labores Express</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/servicioListDataTable.xhtml">
+													<span class="sub-item"><b>Otros Recursos/Servicios</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/tipoRecursoListDataTable.xhtml">
+													<span class="sub-item"><b>Configuración de Recursos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/cronogramaLaboresLabores.xhtml">
+													<span class="sub-item"><b>Cronograma de Labores</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<!--LABORES -->
+
+								<li><a data-toggle="collapse" href="#subnav6"> <span
+										class="sub-item"><b>Labores</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav6">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/grpLaborListDataTable.xhtml">
+													<span class="sub-item"><b>Grupo de Labores</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/laborListDataTable.xhtml">
+													<span class="sub-item"><b>Labor</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<!--INDICADORES DE PRODUCCION-->
+
+								<li><a data-toggle="collapse" href="#subnav7"> <span
+										class="sub-item"><b>Indicadores de producción</b></span> <span
+										class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav7">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/colorIdentProduccionListDataTable.xhtml">
+													<span class="sub-item"><b>Colores Identificados</b></span>													
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<!--TURNOS-->
+
+								<li><a data-toggle="collapse" href="#subnav8"> <span
+										class="sub-item"><b>Turnos Campo</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnav8">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/planificacionEjecucion/turnoCampoListDataTable.xhtml">
+													<span class="sub-item"><b>Turnos de Campo</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+
+					<li class="nav-item"><a data-toggle="collapse" href="#Sum">
+							<i class="fas fa-globe"></i>
+							<p><b>Suministros</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="Sum">
+							<ul class="nav nav-collapse">
+							
+								<li><a data-toggle="collapse"
+									href="#SumTransacciones"> <span class="sub-item"><b>Transacciones</b></span>
+										<span class="caret"></span>
+								</a>
+									<div class="collapse" id="SumTransacciones">
+										<ul class="nav nav-collapse">
+
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datCompraProductosListDataTable.xhtml">
+													<span class="sub-item"><b>Compra directa nacional</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datCompraProductosInternacional.xhtml">
+													<span class="sub-item"><b>Compra directa internacional</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datOtrosMovInventarioListDataTable.xhtml">
+													<span class="sub-item"><b>Movimientos del kardex</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datOtrosMovInventarioMaquina.xhtml">
+													<span class="sub-item"><b>Suministros de maquinaria</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datOtrosMovInventarioTraslados.xhtml">
+													<span class="sub-item"><b>Traslados internos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datOtrosMovInventarioEdicionItemKardex.xhtml">
+													<span class="sub-item"><b>Edita registros del kardex</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datRequerimientoProductos.xhtml">
+													<span class="sub-item"><b>Requerimiento de productos</b></span>
+											</a></li>
+
+										</ul>
+									</div>
+								</li>
+	
+								<li><a data-toggle="collapse"
+									href="#SumReportes"> <span class="sub-item"><b>Reportes</b></span>
+										<span class="caret"></span>
+								</a>
+									<div class="collapse" id="SumReportes">
+										<ul class="nav nav-collapse">
+
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeCompraProductosMaquinaria.xhtml">
+													<span class="sub-item"><b>Consulta compras realizadas</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioMovimientoDetalladoProducto.xhtml">
+													<span class="sub-item"><b>Consulta movimientos por producto</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioProductosMaquinariaDet.xhtml">
+													<span class="sub-item"><b>Consulta movimientos de inventario</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioDocumentoKardex.xhtml">
+													<span class="sub-item"><b>Consultar documento del kardex</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeSuministrosReposicionMaquinaria.xhtml">
+													<span class="sub-item"><b>Consulta suministros para reposición</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioSaldosBodega.xhtml">
+													<span class="sub-item"><b>Consulta saldos por bodega</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioSaldosProducto.xhtml">
+													<span class="sub-item"><b>Consulta saldos por producto</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioConsumoMaq.xhtml">
+													<span class="sub-item"><b>Consulta consumos consolidados</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioListaProducto.xhtml">
+													<span class="sub-item"><b>Productos para inventario fisico</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioMovimientoMes.xhtml">
+													<span class="sub-item"><b>Consolidado de inventario mes a mes</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInventarioRotacionProducto.xhtml">
+													<span class="sub-item"><b>Rotación del inventario por bodega</b></span>
+											</a></li>
+
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+
+					<!--TRANSACCIONES -->
+					<li class="nav-item"><a data-toggle="collapse"
+						href="#baseTransacciones"> <i class="fas fa-exchange-alt"></i>
+							<p><b>Transacciones</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="baseTransacciones">
+							<ul class="nav nav-collapse">
+							
+								<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datPlanLaborListDataTable.xhtml">
+										<span class="sub-item"><b>Programador Operativo de Labores</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/datPlanLaborAprobacion.xhtml">
+										<span class="sub-item"><b>Autorización de Labores a realizar</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/planificacion/proyeccionLaboresARealizar.xhtml">
+										<span class="sub-item"><b>Proyección de Labores (Hda/Lote)</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datEjecucionLaboresUnificadaVer3.xhtml">
+										<span class="sub-item"><b>Ejecución de Labores Unificada</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datlaboresManuales.xhtml">
+										<span class="sub-item"><b>Labores manuales</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datEjecucionLaboresUnificadaErpLoteEquipo.xhtml">
+										<span class="sub-item"><b>Labores Mecanizadas</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datEjecucionLaboresUnificadaErpLoteInsumos.xhtml">
+										<span class="sub-item"><b>Labores con Apl. Insumos</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datEjecucionLaboresUnificadaErpLoteRiegos.xhtml">
+										<span class="sub-item"><b>Labores de riego</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datManoObraEdicion.xhtml">
+										<span class="sub-item"><b>Edicion labores manuales</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datMaquinariaEdicion.xhtml">
+										<span class="sub-item"><b>Edicion labores maquinaria</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datProdInsuEdicion.xhtml">
+										<span class="sub-item"><b>Edicion labores de insumos</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datRiegosEdicion.xhtml">
+										<span class="sub-item"><b>Edicion labores de riegos</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datNominaTrabajadorDetListDataTable.xhtml">
+										<span class="sub-item"><b>Consolidado de Nómina</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/precioPromProdListDataTable.xhtml">
+										<span class="sub-item"><b>Registro de entradas a almacén</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/datDiferidos.xhtml">
+										<span class="sub-item"><b>Registrar diferidos</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/AdminAgricola/transacciones/ejecucion/OtrosCostos.xhtml">
+										<span class="sub-item"><b>Otros Costos</b></span>
+								</a></li>
+								
+							</ul>
+						</div>
+					</li>
+					
+					<!-- REPORTES    -->
+
+					<li class="nav-item"><a data-toggle="collapse"
+						href="#submenuReportes"> <i class="far fa-chart-bar"></i>
+							<p><b>Reportes</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="submenuReportes">
+							<ul class="nav nav-collapse">
+
+								<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/infoAgricola/informeProntuarioLotes.xhtml">
+										<span class="sub-item"><b>Labores Programadas</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datFichaTecnicaCultivo.xhtml">
+										<span class="sub-item"><b>Ficha tecnica cultivo</b></span>
+								</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datFichaEconomicaCultivo.xhtml">
+										<span class="sub-item"><b>Ficha economica cultivo</b></span>
+								</a></li>
+
+								<li><a data-toggle="collapse"
+									href="#subnavReportesPresupuesto"> <span class="sub-item"><b>Presupuesto</b></span>
+										<span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesPresupuesto">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informePresupuestoPorHacienda.xhtml">
+													<span class="sub-item"><b>Presupuesto de Labores por Hda</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeProyeccionLaboresLote.xhtml">
+													<span class="sub-item"><b>Proyección de Labores por Lote</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informePresupuestoExpres.xhtml">
+													<span class="sub-item"><b>Presupuesto de Labores Express</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informePresupuestoDetallado.xhtml">
+													<span class="sub-item"><b>Presupuesto de Labores Detallado</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesMO">
+										<span class="sub-item"><b>Mano de Obra/Servicios</b></span> <span
+										class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesMO">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeNominaDetallada.xhtml">
+													<span class="sub-item"><b>Labores Manuales</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeConsolidadoNominaExcel.xhtml">
+													<span class="sub-item"><b>Consolidado de nómina (Otros Devengos)</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datDesprendiblePago.xhtml">
+													<span class="sub-item"><b>Liquidacion de nomina</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorEmpleado.xhtml">
+													<span class="sub-item"><b>Labores por trabajador</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorHacienda.xhtml">
+													<span class="sub-item"><b>Labores manuales por hacienda</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datRegistroLaboresPorHacienda.xhtml">
+													<span class="sub-item"><b>Labores por hacienda (General)</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesCON">
+										<span class="sub-item"><b>Contratación</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesCON">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorContratista.xhtml">
+													<span class="sub-item"><b>Labores por contratista</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorHaciendaContratista.xhtml">
+													<span class="sub-item"><b>Labores contratadas por hacienda</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesINS">
+										<span class="sub-item"><b>Insumos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesINS">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeConsultaStockAlmacen.xhtml">
+													<span class="sub-item"><b>Consulta de Stock Almacen</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeSalidaInsumosLoteAlmacen.xhtml">
+													<span class="sub-item"><b>Salidas de Productos Almacén - Lote</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeInsumosAgricolasExcel.xhtml">
+													<span class="sub-item"><b>Insumos Aplicados</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorInsumo.xhtml">
+													<span class="sub-item"><b>Labores por insumo</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCosechasPorLotes.xhtml">
+													<span class="sub-item"><b>Cosechas por lote</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesMQ">
+										<span class="sub-item"><b>Maquinaria/Equipos</b></span> <span
+										class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesMQ">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeMaquinariaDetalladaExcel.xhtml">
+													<span class="sub-item"><b>Labores realizadas MQ/EQUIPO</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorMaquina.xhtml">
+													<span class="sub-item"><b>Labores por maquina</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesID">
+										<span class="sub-item"><b>Costos Indirectos (Otros Costos)</b></span>
+										<span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesID">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeOtrosCostosIndirectos.xhtml">
+													<span class="sub-item"><b>Costos Indirectos Distribuidos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datGastosGenPorCuenta.xhtml">
+													<span class="sub-item"><b>Gastos por cuenta</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesCostos">
+										<span class="sub-item"><b>Costos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesCostos">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeCostosTotales.xhtml">
+													<span class="sub-item"><b>Costos detallados</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeHojaVidaLote.xhtml">
+													<span class="sub-item"><b>Hoja de Vida Lote</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datGastosDiferidos.xhtml">
+													<span class="sub-item"><b>Gastos diferidos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCostosGastosPorHacienda.xhtml">
+													<span class="sub-item"><b>Costos y gastos por hacienda</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCostosPorLabor.xhtml">
+													<span class="sub-item"><b>Costos por labor</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCostosPorGrupoLabor.xhtml">
+													<span class="sub-item"><b>Costos por grupo/labor por periodo</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCostosGastosPorLaborHacienda.xhtml">
+													<span class="sub-item"><b>Costos por grupo/labor lote cosechado</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCostosPorPeriodo.xhtml">
+													<span class="sub-item"><b>Costos por periodo</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datGastosGenPorHacienda.xhtml">
+													<span class="sub-item"><b>Gastos generales por hacienda</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datGastosGenPorHaciendaLote.xhtml">
+													<span class="sub-item"><b>Gastos generales por hacienda / Lote</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datCostosPorLoteDetallado.xhtml">
+													<span class="sub-item"><b>Costos por lote detallado</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+
+								<li><a data-toggle="collapse" href="#subnavReportesRiegos">
+										<span class="sub-item"><b>Riegos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavReportesRiegos">									
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/informeRiegoDetalladoExcel.xhtml">
+													<span class="sub-item"><b>Disponibilidad Hídrica</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Reportes/adminAgricola/datLaboresPorRiego.xhtml">
+													<span class="sub-item"><b>Labores por riego</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+
+					<!-- INTEGRACIONES   -->
+
+					<li class="nav-item"><a data-toggle="collapse"
+						href="#submenuIntegraciones"> <i
+							class="fas fa-project-diagram"></i>
+							<p><b>Interfaces</b></p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="submenuIntegraciones">
+							<ul class="nav nav-collapse">
+								<li><a data-toggle="collapse" href="#subnavIntCatalogos">
+										<span class="sub-item"><b>Catalogos</b></span> <span class="caret"></span>
+								</a>
+									<div class="collapse" id="subnavIntCatalogos">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Catalogos/interfaceCatalogosManager.xhtml">
+													<span class="sub-item"><b>Importación de Catalogos(Manager)</b></span>
+											</a></li>
+										</ul>
+									</div> <a data-toggle="collapse" href="#subnavIntTransacciones">
+										<span class="sub-item"><b>Transacciones (Manager)</b></span> <span
+										class="caret"></span>
+									</a>
+									<div class="collapse" id="subnavIntTransacciones">
+										<ul class="nav nav-collapse subnav">
+										
+											<li><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Nomina/interfaceCalculoDominicalesFestivos.xhtml">
+													<span class="sub-item"><b>Interface Calculo dominicales y festivos</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Nomina/interfaceManagerExportRegMo.xhtml">
+													<span class="sub-item"><b>Exportación de registros de mano de obra (Novedades)</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Nomina/interfaceManagerExportRegAusMo.xhtml">
+													<span class="sub-item"><b>Exportación de registros de mano de obra (Ausentismos)</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Nomina/interfaceDistribuccionCostosNominaLotes.xhtml">
+													<span class="sub-item"><b>Distrib. Costos de Nómina Lotes</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Maquinaria/interfaceDistribuccionCostosMaquinariaLotes.xhtml">
+													<span class="sub-item"><b>Distrib. Costos de Mtto de MQ Lotes</b></span>
+											</a><a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/ERP/Financiero/interfaceDistribuccionCostosAgricolas.xhtml">
+													<span class="sub-item"><b>Distrib. otros costos</b></span>
+											</a></li>
+											
+										</ul>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</ui:composition>
+</html>

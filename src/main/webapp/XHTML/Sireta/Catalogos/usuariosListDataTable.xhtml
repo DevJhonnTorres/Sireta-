@@ -1,0 +1,165 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+
+		<h:form id="frm">
+
+			<p:panel id="panelDataTableUsuarios" header="Usuarios">
+				<p:growl id="men" />
+
+				<p:dataTable value="#{usuariosView.data}" var="usuarios"
+					paginator="true" rows="5">
+
+					<p:column filterBy="#{usuarios.login}" sortBy="#{usuarios.login}">
+						<f:facet name="header">
+							<h:outputText value="Login" />
+						</f:facet>
+						<h:outputText value="#{usuarios.login}" />
+					</p:column>
+
+					<p:column filterBy="#{usuarios.nombre}" sortBy="#{usuarios.nombre}">
+						<f:facet name="header">
+							<h:outputText value="Nombre" />
+						</f:facet>
+						<h:outputText value="#{usuarios.nombre}" />
+					</p:column>
+
+					<p:column filterBy="#{usuarios.enabled}"
+						sortBy="#{usuarios.enabled}">
+						<f:facet name="header">
+							<h:outputText value="Estado" />
+						</f:facet>
+						<h:outputText value="#{usuarios.enabled}" />
+					</p:column>
+
+					<p:column headerText="Opciones">
+						<p:commandButton id="btnEdit" icon="ui-icon-pencil"
+							update=":dialogUsuarios"
+							actionListener="#{usuariosView.action_edit}">
+							<f:attribute name="selectedUsuarios" value="#{usuarios}" />
+						</p:commandButton>
+					</p:column>
+				</p:dataTable>
+			</p:panel>
+			<p:panel id="panelBoton">
+				<div align="center">
+					<p:commandButton id="btnNew" value="Crear"
+						action="#{usuariosView.action_new()}" update=":dialogUsuarios" />
+				</div>
+			</p:panel>
+		</h:form>
+		<p:dialog id="dialogUsuarios" appendTo="@(body)" draggable="true"
+			closable="true" visible="#{usuariosView.showDialog}"
+			resizable="false" modal="true" width="700">
+			<h:form id="formDialog">
+				<p:messages id="msg" />
+				<p:panel id="panelUsuarios" header="Usuarios">
+					<h:panelGrid columns="2" id="panelGrid">
+
+						<p:outputLabel for="txtEstado" value="Estado: " />
+						<p:selectOneRadio id="txtEstado" disabled="true"
+							binding="#{usuariosView.txtEstado}" required="true"
+							requiredMessage="Seleccione un estado">
+							<f:selectItem itemLabel="Activo" itemValue="true" />
+							<f:selectItem itemLabel="Inactivo" itemValue="false" />
+						</p:selectOneRadio>
+
+
+						<p:outputLabel for="txtNombre" value=" Nombre" />
+						<p:inputText id="txtNombre" disabled="true"
+							binding="#{usuariosView.txtNombre}" required="true" />
+
+
+						<p:outputLabel for="txtLogin" value=" Login" />
+						<p:inputText id="txtLogin" disabled="true"
+							binding="#{usuariosView.txtLogin}" required="true"
+							requiredMessage="El campo Login es obligatorio">
+							<p:ajax update=":dialogUsuarios"
+								listener="#{usuariosView.listener_txtLogin}" />
+						</p:inputText>
+
+
+						<p:outputLabel for="txtContrasena" value=" Contraseña" />
+						<p:password id="txtContrasena" disabled="false" redisplay="true"
+							binding="#{usuariosView.txtContrasena}"
+							value="#{usuariosView.contrasena}" required="true" />
+
+
+
+						<p:outputLabel for="txtCompania" value="Compañia" />
+						<p:selectOneMenu id="txtCompania" filter="true"
+							filterMatchMode="contains" binding="#{usuariosView.txtCompania}"
+							required="true" requiredMessage="Seleccione una compañia">
+							<f:selectItem itemLabel="Seleccione una compañia" itemValue="" />
+							<f:selectItems value="#{usuariosView.selectCompania}" />
+						</p:selectOneMenu>
+
+
+
+						<p:outputLabel for="txtTelefono" value="Teléfono: "
+							style="font-size: 0.9em;" />
+						<p:inputMask id="txtTelefono" disabled="false"
+							binding="#{usuariosView.txtTelefono}" style="font-size: 0.9em;"
+							mask="999-9999999" required="false">
+						</p:inputMask>
+
+
+						<p:outputLabel for="txtCorreoElectronico"
+							value="Correo electrónico: " style="font-size: 0.9em;" />
+						<p:inputText id="txtCorreoElectronico" style="font-size: 0.9em;"
+							binding="#{usuariosView.txtCorreoElectronico}" required="true"
+							size="50" requiredMessage="El email es obligatorio"
+							validatorMessage="El Email no es valido">
+							<f:validateRegex
+								pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+						</p:inputText>
+
+
+						<p:outputLabel for="txtNivelEducacion" style="font-size: 0.9em;"
+							value="Nivel de educación: " />
+						<p:selectOneMenu id="txtNivelEducacion" disabled="false"
+							required="false" style="font-size: 0.9em;"
+							requiredMessage="El nivel de eduación es obligatorio"
+							binding="#{usuariosView.txtNivelEducacion}" filter="true"
+							filterMatchMode="contains">
+							<f:selectItem itemLabel="Seleccione.." itemValue=" " />
+							<f:selectItem itemLabel="Bachicher" itemValue="Bachicher" />
+							<f:selectItem itemLabel="Profesional" itemValue="Profesional" />
+							<f:selectItem itemLabel="Maestría" itemValue="Maestria" />
+							<f:selectItem itemLabel="Doctorado" itemValue="Doctorado" />
+							<f:selectItem itemLabel="Otro" itemValue="Otro" />
+						</p:selectOneMenu>
+
+						<p:outputLabel for="txtOficio" style="font-size: 0.9em;"
+							value="Cargo/puesto de trabajo: " />
+						<p:inputText id="txtOficio" disabled="false"
+							style="font-size: 0.9em;" size="50" required="true"
+							binding="#{usuariosView.txtOficio}"
+							requiredMessage="El campo es obligatorio" />
+
+
+
+						<p:inputText id="txtUsuariosId" style="visibility:hidden"
+							binding="#{usuariosView.txtUsuariosId}" />
+
+					</h:panelGrid>
+				</p:panel>
+				<p:panel id="panelBotones">
+					<div align="center">
+						<p:commandButton id="btnSave" binding="#{usuariosView.btnSave}"
+							value="Grabar" action="#{usuariosView.action_save()}"
+							update=":dialogUsuarios :frm:panelDataTableUsuarios" />
+						<p:commandButton id="btnClear" value="Limpiar"
+							action="#{usuariosView.action_clear()}" update=":dialogUsuarios" />
+					</div>
+				</p:panel>
+			</h:form>
+		</p:dialog>
+	</ui:define>
+</ui:composition>
+

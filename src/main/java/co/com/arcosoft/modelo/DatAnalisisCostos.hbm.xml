@@ -1,0 +1,129 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.DatAnalisisCostos" table="dat_analisis_costos" >
+        <id name="datAnalisisCostosId" type="java.lang.Long">
+            <column name="dat_analisis_costos_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="alternativaSta" class="co.com.arcosoft.modelo.AlternativaSta" fetch="select">
+            <column name="alternativa_sta_id" />
+        </many-to-one>
+        <many-to-one name="listaCostos" class="co.com.arcosoft.modelo.ListaCostos" fetch="select">
+            <column name="lista_costos_id" />
+        </many-to-one>
+        <many-to-one name="proyecto" class="co.com.arcosoft.modelo.Proyecto" fetch="select">
+            <column name="proyecto_id" />
+        </many-to-one>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="usuarioDigitacion" type="java.lang.Long">
+            <column name="usuario_digitacion" />
+        </property>
+        <property name="variable1" type="java.lang.Double">
+            <column name="variable1" precision="16" scale="4" />
+        </property>
+        <property name="variable2" type="java.lang.Double">
+            <column name="variable2" precision="16" scale="4" />
+        </property>
+        <property name="variable3" type="java.lang.Double">
+            <column name="variable3" precision="16" scale="4" />
+        </property>
+        <property name="variable4" type="java.lang.Double">
+            <column name="variable4" precision="16" scale="4" />
+        </property>
+        <property name="variable5" type="java.lang.Double">
+            <column name="variable5" precision="16" scale="4" />
+        </property>
+        <property name="variable6" type="java.lang.Double">
+            <column name="variable6" precision="16" scale="4" />
+        </property>
+        <property name="variable7" type="java.lang.Double">
+            <column name="variable7" precision="16" scale="4" />
+        </property>
+        <property name="variable8" type="java.lang.Double">
+            <column name="variable8" precision="16" scale="4" />
+        </property>
+        <property name="variable9" type="java.lang.Double">
+            <column name="variable9" precision="16" scale="4" />
+        </property>
+        <property name="variable10" type="java.lang.Double">
+            <column name="variable10" precision="16" scale="4" />
+        </property>
+        <property name="variable11" type="java.lang.Double">
+            <column name="variable11" precision="16" scale="4" />
+        </property>
+        <property name="variable12" type="java.lang.Double">
+            <column name="variable12" precision="16" scale="4" />
+        </property>
+        <property name="variable13" type="java.lang.Double">
+            <column name="variable13" precision="16" scale="4" />
+        </property>
+        <property name="variable14" type="java.lang.Double">
+            <column name="variable14" precision="16" scale="4" />
+        </property>
+        <property name="variable15" type="java.lang.Double">
+            <column name="variable15" precision="16" scale="4" />
+        </property>
+        <property name="variable16" type="java.lang.Double">
+            <column name="variable16" precision="16" scale="4" />
+        </property>
+        <property name="variable17" type="java.lang.Double">
+            <column name="variable17" precision="16" scale="4" />
+        </property>
+        <property name="variable18" type="java.lang.Double">
+            <column name="variable18" precision="16" scale="4" />
+        </property>
+        <property name="variable19" type="java.lang.Double">
+            <column name="variable19" precision="16" scale="4" />
+        </property>
+        <property name="variable20" type="java.lang.Double">
+            <column name="variable20" precision="16" scale="4" />
+        </property>
+        <property name="variable21" type="java.lang.Double">
+            <column name="variable21" precision="16" scale="4" />
+        </property>
+        <property name="variable22" type="java.lang.Double">
+            <column name="variable22" precision="16" scale="4" />
+        </property>
+        <property name="variable23" type="java.lang.Double">
+            <column name="variable23" precision="16" scale="4" />
+        </property>
+        <property name="variable24" type="java.lang.Double">
+            <column name="variable24" precision="16" scale="4" />
+        </property>
+        <property name="variable25" type="java.lang.Double">
+            <column name="variable25" precision="16" scale="4" />
+        </property>
+        <property name="variable26" type="java.lang.Double">
+            <column name="variable26" precision="16" scale="4" />
+        </property>
+        <property name="variable27" type="java.lang.Double">
+            <column name="variable27" precision="16" scale="4" />
+        </property>
+        <property name="variable28" type="java.lang.Double">
+            <column name="variable28" precision="16" scale="4" />
+        </property>
+        <property name="variable29" type="java.lang.Double">
+            <column name="variable29" precision="16" scale="4" />
+        </property>
+        <property name="variable30" type="java.lang.Double">
+            <column name="variable30" precision="16" scale="4" />
+        </property>
+        <property name="totalCostos" type="java.lang.Double">
+            <column name="total_costos" precision="16" scale="4" />
+        </property>
+    </class>
+</hibernate-mapping>

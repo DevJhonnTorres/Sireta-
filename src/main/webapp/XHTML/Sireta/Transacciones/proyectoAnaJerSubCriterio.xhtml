@@ -1,0 +1,545 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Análisis" url="#" />
+			    <p:menuitem value="Análisis jerárquico de alternativas" url="#" />
+			</p:breadCrumb>
+		<h:form id="frm">
+			<p:growl id="growl1"></p:growl>
+			<p:panel id="panelBoton">
+				<div align="right">
+					<p:commandButton id="pesos"
+						action="#{proyectoAnaJerSubCriterioView.action_dialogPesos()}"
+						value="Consulta escala de pesos" update="dialogEscalaPesos" />
+
+				</div>
+			</p:panel>
+			<p:panel id="panelDataTableproyectos"
+				header="Proyectos - ANÁLISIS JERÁRQUICO DE ALTERNATIVAS">
+
+				<!-- <p:growl id="men"/>	 -->
+
+				<p:dataTable id="tbl1" value="#{proyectoAnaJerSubCriterioView.data}"
+					var="proyectos" paginator="true" rows="5"
+					rowsPerPageTemplate="5,10,15" reflow="true">
+
+
+					<p:column filterBy="#{proyectos.estado}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+						sortBy="#{proyectos.estado}">
+						<f:facet name="header">
+							<h:outputText value="Estado" />
+						</f:facet>
+						<h:outputText value="#{proyectos.estado}" />
+					</p:column>
+
+					<p:column filterBy="#{proyectos.nombre}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+						sortBy="#{proyectos.nombre}">
+						<f:facet name="header">
+							<h:outputText value="Nombre" />
+						</f:facet>
+						<h:outputText value="#{proyectos.nombre}" />
+					</p:column>
+
+					<p:column filterBy="#{proyectos.nombre}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+						sortBy="#{proyectos.nombre}">
+						<f:facet name="header">
+							<h:outputText value="Proyecto" />
+						</f:facet>
+						<h:outputText value="#{proyectos.nombre}" />
+					</p:column>
+
+					<p:column filterBy="#{proyectos.descripcion}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+						sortBy="#{proyectos.descripcion}">
+						<f:facet name="header">
+							<h:outputText value="Descripción" />
+						</f:facet>
+						<h:outputText value="#{proyectos.descripcion}" />
+					</p:column>
+
+					<p:column headerText="Opciones" exportable="false">
+						<div align="center">
+
+							<p:commandButton id="btnCriterio" update=":dialogProyectoCriterio"
+								title="Evaluar criterios" value="Evaluar criterios" icon="fa fa-check-circle"
+								
+								 
+								actionListener="#{proyectoAnaJerSubCriterioView.action_editCriterio}">
+								<f:attribute name="selectedProyecto" value="#{proyectos}" />
+							</p:commandButton>
+							
+							<p:commandButton id="btnAlternativas" update=":dialogProyecto"
+								title="Evaluar alternativas" value="Evaluar alternativas"  icon="fa fa-check-circle"
+								style=" font-size: 1em; background-color:#48C9B0; font-weight:bold"	
+								 
+								actionListener="#{proyectoAnaJerSubCriterioView.action_edit}">
+								<f:attribute name="selectedProyecto" value="#{proyectos}" />
+							</p:commandButton>
+
+							<p:commandButton id="btnBorrarAnalisis" icon="fa fa-trash"
+								update=":frm, :frm:tbl1, :frm:growl1"
+								title="Borrar análisis jerarquico asociado"
+								value="Borrar análisis"  
+								style=" font-size: 1em; background-color:#E74C3C; font-weight:bold"	
+								onclick="if(!confirm('Realmente desea borrar este registro?')){return false;}"
+								actionListener="#{proyectoAnaJerSubCriterioView.borrarAnalisisJerarquico}">
+								<f:attribute name="selectedProyecto" value="#{proyectos}" />
+							</p:commandButton>
+
+						</div>
+					</p:column>
+
+				</p:dataTable>
+			</p:panel>
+
+		</h:form>
+		<p:dialog id="dialogProyecto" appendTo="@(body)" draggable="true"
+			closable="false" visible="#{proyectoAnaJerSubCriterioView.showDialog}"
+			resizable="false" modal="true" width="1300" showEffect="fade"
+			styleClass="dialogFix" responsive="true">
+			<h:form id="formDialog">
+				<p:growl id="growl2"></p:growl>
+				<p:panel id="panelalternativas"
+					header="Evaluación de alternativas de selección">
+
+					<h:panelGrid columns="1">
+
+						<p:commandButton id="btnAnalisis"  
+							binding="#{proyectoAnaJerSubCriterioView.btnConsultar}"
+							update="tbl,:dialogProyecto,:formDialog, columnTemplate, :formDialog:growl2 "
+							onclick="if(!confirm('Realmente desea generar la matríz de análisis jerárquico de alternativas?')){return false;}"
+							title="Generar matriz" value="Generar matriz de análisis de alternativas ①"
+							style=" font-size: 1em; background-color:#28B463; font-weight:bold"		
+							actionListener="#{proyectoAnaJerSubCriterioView.cargarAnalisisJerarquicoSubCriterio}">
+							<f:attribute name="selectedProyecto" value="#{proyectos}" />
+						</p:commandButton>
+
+
+
+					</h:panelGrid>
+
+					<h:panelGrid columns="7" id="panelGrid">
+
+
+						<p:outputLabel for="txtNombre" value="Nombre:" />
+						<p:inputTextarea id="txtNombre" readonly="true"
+							binding="#{proyectoAnaJerSubCriterioView.txtNombre}" rows="1"
+							cols="30" maxlength="300" autoResize="true" />
+
+
+						<p:inputText id="txtProyectoId"
+							binding="#{proyectoAnaJerSubCriterioView.txtProyectoId}"
+							style="visibility:hidden" size="4" />
+
+						<p:outputLabel for="txtCriterioSeleccion"
+							value="Criterios de selección ②: " />
+						<p:selectOneMenu id="txtCriterioSeleccion"
+							binding="#{proyectoAnaJerSubCriterioView.txtCriterioSeleccion}"
+							filter="true" filterMatchMode="contains">
+							<f:selectItem itemLabel="Seleccione un criterio" itemValue="" />
+							<f:selectItems
+								value="#{proyectoAnaJerSubCriterioView.selectItemCriterioSeleccion}" />
+							<p:ajax update=" tbl, columnTemplate" process="@all"
+								listener="#{proyectoAnaJerSubCriterioView.consultarAnalisisPorCriterio}"></p:ajax>
+						</p:selectOneMenu>
+
+						<p:inputText style="visibility:hidden" size="30" />
+
+						<p:commandButton id="btnRecarga" icon="fa fa-refresh"
+							update=" tbl"
+							style=" font-size: 1em; background-color:#E6B622 ; font-weight:bold"	
+							process="@this, txtProyectoId,txtCriterioSeleccion"
+							value="Actualizar tabla ③">
+						</p:commandButton>
+
+					</h:panelGrid>
+				</p:panel>
+
+
+
+
+				<h:panelGrid columns="2" style="display:none">
+
+					<p:inputText id="columnTemplate"
+						value="#{proyectoAnaJerSubCriterioView.columnTemplate}" size="50" />
+
+				</h:panelGrid>
+
+				<p:panel>
+					<div align="center"></div>
+				</p:panel>
+
+				<p:dataTable id="tbl" var="reporte"
+					value="#{proyectoAnaJerSubCriterioView.dataDetalle}"
+					style=" font-size: 1em; padding:12px; ; line-height:1.4;"
+					widgetVar="tblTable" editMode="cell" reflow="true"
+					scrollable="true" scrollWidth="97%" scrollHeight="400"
+					paginator="true" rows="#{proyectoAnaJerSubCriterioView.numeroRegistrosPagina}"
+					
+					 editable="true">
+
+
+					<p:ajax event="cellEdit"
+						listener="#{proyectoAnaJerSubCriterioView.cellEdit}"
+						update=":formDialog:tbl" />
+
+					<!--	<p:ajax event="rowEdit"
+						listener="#{proyectoAnaJerSubCriterioView.onRowEdit}" />-->
+
+
+					<p:column headerText="Criterio" width="120"
+						style=" font-size: 1em; background-color:#{reporte.color}; font-weight:bold">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.nomCriterio}" />
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.nomCriterio}" readonly="true" />
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+					
+						<p:column headerText="SubCriterio" width="120"
+						style=" font-size: 1em; background-color:#{reporte.color}; font-weight:bold">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.nomSubCriterio}" />
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.nomSubCriterio}" readonly="true" />
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+
+					<p:column headerText="Alternativas" width="120"
+						style=" font-size: 1em; background-color:#{reporte.colorVariable}; font-weight:bold">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.nomAlternativa}" />
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.nomAlternativa}" readonly="true" />
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+
+
+					<p:columns width="100" headerText="#{column.header}"
+						style=" font-size: 0.9em; background-color:#{reporte.colorVariable}; font-weight:bold"
+						value="#{proyectoAnaJerSubCriterioView.columnsVar}" var="column"
+						columnIndexVar="colIndex">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte[column.property]}"
+									style="font-size: 0.9em;" />
+							</f:facet>
+							<f:facet name="input">
+								<p:inputText value="#{reporte[column.property]}"
+									readonly="#{reporte.modificarValores}" size="4" 
+									style="font-size: 0.9em;" >
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+							</f:facet>
+						</p:cellEditor>
+					</p:columns>
+
+					<p:columns width="100"
+						value="#{proyectoAnaJerSubCriterioView.columnsMtz}"
+						style=" font-size: 0.9em; background-color:#{reporte.colorMatriz}; font-weight:bold "
+						var="column" columnIndexVar="colIndex">
+						<f:facet name="header">
+							<h:outputText value="#{column.header}" style="font-size: 0.9em;" />
+						</f:facet>
+						<h:inputText value="#{reporte[column.property]}" size="4"
+							style="font-size: 0.9em;" readonly="true" >
+							<f:converter converterId="javax.faces.Double" />
+						</h:inputText>
+					</p:columns>
+
+
+
+
+					<p:column headerText="Vector promedio" width="120" 
+						style=" font-size: 0.9em; background-color:#{reporte.colorValorPromedio}; font-weight:bold">
+						<h:inputText value="#{reporte.vectorPromedio}" readonly="true" size="4">
+						<f:converter converterId="javax.faces.Double" />
+						</h:inputText>
+					</p:column>
+
+					<f:attribute name="selectedDetalle" value="#{reporte}" />
+
+				</p:dataTable>
+				
+				<p:panel id="panelBotones">
+					<div align="center">
+						
+						<p:commandButton id="btnCerrar2" 
+							style=" font-size: 1em; background-color:#DD056A; font-weight:bold"	
+							value="Cerrar" action="#{proyectoAnaJerSubCriterioView.action_closeDialog()}"
+							process="@this" update=":dialogProyecto" />
+					</div>
+				</p:panel>
+
+			</h:form>
+		</p:dialog>
+
+
+		<p:dialog id="dialogProyectoCriterio" appendTo="@(body)" draggable="true"
+			closable="false" visible="#{proyectoAnaJerSubCriterioView.showDialog}"
+			resizable="false" modal="true" width="1300" showEffect="fade"
+			styleClass="dialogFix" responsive="true">
+			<h:form id="formDialogCriterio">
+				<p:growl id="growl3"></p:growl>
+				<p:panel id="panelproyectos"
+					header="Evaluación de proyectos de selección">
+
+					<h:panelGrid columns="1">
+
+						<p:commandButton id="btnCriterioSeleccion2" 
+							binding="#{proyectoAnaJerSubCriterioView.btnConsultarCriterio}"
+							update="tbl2,:dialogProyectoCriterio,:formDialogCriterio, columnTemplateCriterio, :formDialogCriterio:growl3 "
+							onclick="if(!confirm('Realmente desea generar la matríz de análisis jerárquico de proyectos ?')){return false;}"
+							title="Generar matriz de criterios ①"  value="Generar matriz de criterios ①"
+							style=" font-size: 1em; background-color:#28B463; font-weight:bold"
+							actionListener="#{proyectoAnaJerSubCriterioView.cargarAnalisisJerarquicoEvalCriteiro}">
+							<f:attribute name="selectedProyecto" value="#{proyectos}" />
+						</p:commandButton>
+
+
+
+					</h:panelGrid>
+
+					<h:panelGrid columns="7" id="panelGrid">
+
+
+						<p:outputLabel for="txtNombre2" value="Nombre:" />
+						<p:inputTextarea id="txtNombre2" readonly="true"
+							binding="#{proyectoAnaJerSubCriterioView.txtNombre2}" rows="1"
+							cols="30" maxlength="300" autoResize="true" />
+
+
+						<p:inputText id="txtProyectoId2"
+							binding="#{proyectoAnaJerSubCriterioView.txtProyectoId2}"
+							style="visibility:hidden" size="4" />
+
+
+
+						<p:commandButton id="btnListarCriterios" icon="fa fa-bars"
+							update=" tbl2" action="#{proyectoAnaJerSubCriterioView.consultarAnalisisPorProyecto}"
+							binding="#{proyectoAnaJerSubCriterioView.btnListarCriterio}"
+							process="@this, txtProyectoId2"
+							value="Listar criterios ②">
+						</p:commandButton>
+						
+					
+						<p:inputText style="visibility:hidden" size="30" />
+
+						<p:commandButton id="btnRecarga2" icon="fa fa-refresh"
+							update=" tbl2"
+							style=" font-size: 1em; background-color:#E6B622 ; font-weight:bold"	
+							process="@this, txtProyectoId2"
+							value="Actualizar tabla ③">
+						</p:commandButton>
+
+					</h:panelGrid>
+				</p:panel>
+
+
+
+
+				<h:panelGrid columns="2" style="display:none">
+
+					<p:inputText id="columnTemplateCriterio"
+						value="#{proyectoAnaJerSubCriterioView.columnTemplateCriterio}" size="50" />
+
+				</h:panelGrid>
+
+				<p:panel>
+					<div align="center"></div>
+				</p:panel>
+
+				<p:dataTable id="tbl2" var="reporte"
+					value="#{proyectoAnaJerSubCriterioView.dataDetalleCriterio}"
+					style=" font-size: 1em; padding:12px; ; line-height:1.4;"
+					widgetVar="tblTable2" editMode="cell" reflow="true"
+					scrollable="true" scrollWidth="97%" scrollHeight="400"
+					 rows="999999"
+					editable="true">
+
+
+					<p:ajax event="cellEdit"
+						listener="#{proyectoAnaJerSubCriterioView.cellEditCriterio}"
+						update=":formDialogCriterio:tbl2" />
+
+					<!--	<p:ajax event="rowEdit"
+						listener="#{proyectoAnaJerSubCriterioView.onRowEdit}" />-->
+
+					
+					<p:column headerText="Criterio" width="120"
+						style=" font-size: 1em; background-color:#{reporte.colorVariable}; font-weight:bold">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.nomCriterio}" />
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.nomCriterio}" readonly="true" />
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+					
+					<p:column headerText="SubCriterio" width="120"
+						style=" font-size: 1em; background-color:#{reporte.colorVariable}; font-weight:bold">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.nomSubCriterio}" />
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.nomSubCriterio}" readonly="true" />
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+
+					<p:columns width="100" headerText="#{column.header}"
+						style=" font-size: 0.9em; background-color:#{reporte.colorVariable}; font-weight:bold"
+						value="#{proyectoAnaJerSubCriterioView.columnsVarCriterio}" var="column"
+						columnIndexVar="colIndex">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte[column.property]}"
+									style="font-size: 0.9em;" />
+							</f:facet>
+							<f:facet name="input">
+								<p:inputText value="#{reporte[column.property]}"
+									readonly="#{reporte.modificarValores}" size="4" 
+									style="font-size: 0.9em;" >
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+							</f:facet>
+						</p:cellEditor>
+					</p:columns>
+
+					<p:columns width="100"
+						value="#{proyectoAnaJerSubCriterioView.columnsMtzCriterio}"
+						style=" font-size: 0.9em; background-color:#{reporte.colorMatriz}; font-weight:bold "
+						var="column" columnIndexVar="colIndex">
+						<f:facet name="header">
+							<h:outputText value="#{column.header}" style="font-size: 0.9em;" />
+						</f:facet>
+						<h:inputText value="#{reporte[column.property]}" size="4"
+							style="font-size: 0.9em;" readonly="true" >
+							<f:converter converterId="javax.faces.Double" />
+						</h:inputText>
+					</p:columns>
+
+
+
+
+					<p:column headerText="Ponderación" width="120" 
+						style=" font-size: 0.9em; background-color:#{reporte.colorValorPromedio}; font-weight:bold">
+						<h:inputText value="#{reporte.vectorPromedio}" readonly="true" size="4">
+						<f:converter converterId="javax.faces.Double" />
+						</h:inputText>
+					</p:column>
+
+					<f:attribute name="selectedDetalleCriterio" value="#{reporte}" />
+
+				</p:dataTable>
+				
+				<p:panel id="panelBotones">
+					<div align="center">
+						
+						<p:commandButton id="btnCerrar1"  
+							style=" font-size: 1em; background-color:#DD056A; font-weight:bold"	
+							value="Cerrar" action="#{proyectoAnaJerSubCriterioView.action_closeDialog()}"
+							process="@this" update=":dialogProyectoCriterio" />
+					</div>
+				</p:panel>
+
+			</h:form>
+		</p:dialog>
+
+		<p:dialog id="dialogEscalaPesos" appendTo="@(body)" draggable="true"
+			closable="true"
+			visible="#{proyectoAnaJerSubCriterioView.visibleDialog}"
+			resizable="false" modal="true" width="900" responsive="true">
+			<h:form id="formDialogPesos">
+				<p:messages id="msg" closable="true" />
+				<p:panel id="panelEscalaPesos"
+					header="Escala de calificación  de Thomas Saaty">
+					<p:panelGrid>
+						<p:row>
+
+							<p:column width="100">
+								<p:panelGrid columns="1">
+									<h:outputText value="NÚMERICA"
+										style="font-size: 1em; text-align: center;" readonly="true" />
+									<h:inputTextarea value=" 1" style="font-size: 0.9em; background-color:#EBDEF0" rows="3" readonly="true"	/>
+									<h:inputTextarea value=" 3" style="font-size: 0.9em; background-color:#F5CBA7" rows="3" readonly="true"/>
+									<h:inputTextarea value=" 5" style="font-size: 0.9em; background-color:#F9E79F" rows="3" readonly="true"/>
+									<h:inputTextarea value=" 7" style="font-size: 0.9em; background-color:#ABEBC6" rows="3" readonly="true"/>
+									<h:inputTextarea value=" 9" style="font-size: 0.9em; background-color:#AED6F1" rows="3" readonly="true"/>
+									<h:inputTextarea value=" 2,4,6,8" style="font-size: 0.9em;background-color:#EBEDEF"
+										rows="3" />
+								</p:panelGrid>
+							</p:column>
+
+							<p:column width="100">
+								<p:panelGrid columns="1">
+									<h:outputText value="VERBAL"
+										style="font-size: 1em; text-align: center;" rows="3" readonly="true"/>
+									<h:inputTextarea value=" Igualmente importante"
+										style="font-size: 0.9em;background-color:#EBDEF0" rows="3" readonly="true"/>
+									<h:inputTextarea value=" Moderadamente importante"
+										style="font-size: 0.9em;background-color:#F5CBA7" rows="3" readonly="true" />
+									<h:inputTextarea value=" Fuertemente importante"
+										style="font-size: 0.9em;background-color:#F9E79F" rows="3" readonly="true"/>
+									<h:inputTextarea value=" Importancia muy fuerte o demostrada"
+										style="font-size: 0.9em;background-color:#ABEBC6" rows="3" readonly="true"/>
+									<h:inputTextarea value=" Importancia extremadamente fuerte"
+										style="font-size: 0.9em;background-color:#AED6F1" rows="3"  readonly="true"/>
+									<h:inputTextarea value="..........." style="font-size: 0.9em;background-color:#EBEDEF"
+										rows="3" readonly="true"/>
+								</p:panelGrid>
+							</p:column>
+
+							<p:column width="150">
+								<p:panelGrid columns="1">
+									<h:outputText value="EXPLICACIÓN"
+										style="font-size: 1em; text-align: center;" readonly="true"/>
+									<h:inputTextarea
+										value=" Dos elementos contribuyen en igual medida al objetivo" 
+										style="font-size: 0.9em;background-color:#EBDEF0"   rows="3" cols="50"  readonly="true"/>
+									<h:inputTextarea
+										value=" Preferencia leve de un elemento sobre otro"
+										style="font-size: 0.9em;background-color:#F5CBA7"   rows="3" cols="50"  readonly="true"/>
+									<h:inputTextarea
+										value=" Preferencia fuerte de un elemento sobre otro"
+										style="font-size: 0.9em;background-color:#F9E79F"   rows="3" cols="50"  readonly="true"/>
+									<h:inputTextarea
+										value=" Mucho más preferencia de un elemento sobre otro. Predominancia demostrada"
+										style="font-size: 0.9em;background-color:#ABEBC6"   cols="50" rows="3"  readonly="true"/>
+									<h:inputTextarea
+										value=" Preferencia clara y absoluta de un elemento sobre el otro"
+										style="font-size: 0.9em;background-color:#AED6F1"  cols="50" rows="3"  readonly="true"/>
+									<h:inputTextarea value=" Intermedio de los valores anteriores"
+										style="font-size: 0.9em;background-color:#EBEDEF"   cols="50" rows="3"  readonly="true"/>
+								</p:panelGrid>
+							</p:column>
+
+						</p:row>
+					</p:panelGrid>
+
+				</p:panel>
+
+			</h:form>
+		</p:dialog>
+
+
+	</ui:define>
+</ui:composition>

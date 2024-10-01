@@ -1,0 +1,1246 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+	<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	</h:head>
+
+	<h:body>
+		  <ui:composition template="/WEB-INF/facelets/template.xhtml">	
+		 
+		 	<ui:define name="body">	
+				<f:view>
+					<p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()"/>               
+					<p:dialog modal="true" widgetVar="statusDialog" header="Loading"  draggable="false" closable="false">  
+   						<p:graphicImage value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/ajaxloadingbar.gif" />   
+					</p:dialog>
+					
+					<!-- Expired session -->
+					<p:idleMonitor onactive="PF('sessionTimeOutDialog').show();" timeout="#{session.maxInactiveInterval * 1000}" />
+					<p:dialog modal="true" widgetVar="sessionTimeOutDialog" header="Expired session"  draggable="false" closable="false">  
+	   					<h:outputText value="The session is finished" />
+	                 	<input id="confirmBackToLogin" 
+	                 		type="button" 
+	                 		value="Sign in"
+	                    	onclick="window.location='#{facesContext.externalContext.requestContextPath}/index.jsp';" />   
+					</p:dialog>
+					
+		  			<h:form id="frm">								  		
+						
+						<p:panel id="panelDataTableTecnologiaTratamientoAguaHumedalartificial" header="TecnologiaTratamientoAguaHumedalartificialData">
+							<p:growl id="men"/>				
+							<p:dataTable value="#{tecnologiaTratamientoAguaHumedalartificialView.data}" var="tecnologiaTratamientoAguaHumedalartificial"
+								paginator="true" rows="5">
+																										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.tecnologiaTratamientoAguaId}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.tecnologiaTratamientoAguaId}" >
+										 <f:facet name="header">
+										<h:outputText value="tecnologiaTratamientoAguaId"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.tecnologiaTratamientoAguaId}"/>
+										 </p:column>
+			                    																									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.alternativaStaId}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.alternativaStaId}" >
+										 <f:facet name="header">
+										<h:outputText value="AlternativaStaId"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.alternativaStaId}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcColiformesFecalesPercapitaUfchabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcColiformesFecalesPercapitaUfchabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcColiformesFecalesPercapitaUfchabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcColiformesFecalesPercapitaUfchabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcDbo5PercapitaKghabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcDbo5PercapitaKghabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcDbo5PercapitaKghabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcDbo5PercapitaKghabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcDqoPercapitaKghabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcDqoPercapitaKghabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcDqoPercapitaKghabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcDqoPercapitaKghabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcEcoliPercapitaUfchabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcEcoliPercapitaUfchabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcEcoliPercapitaUfchabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcEcoliPercapitaUfchabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcHuevosHelmintosPercapitaHuevosl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcHuevosHelmintosPercapitaHuevosl}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcHuevosHelmintosPercapitaHuevosl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcHuevosHelmintosPercapitaHuevosl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcNitrogenoTotalPercapitaKghabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcNitrogenoTotalPercapitaKghabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcNitrogenoTotalPercapitaKghabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcNitrogenoTotalPercapitaKghabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcSstPercapitaKghabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcSstPercapitaKghabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcSstPercapitaKghabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcSstPercapitaKghabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcSulfatosPercapitaKghabdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.apdcSulfatosPercapitaKghabdia}" >
+										 <f:facet name="header">
+										<h:outputText value="ApdcSulfatosPercapitaKghabdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.apdcSulfatosPercapitaKghabdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddDbo5AfluenteKgdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddDbo5AfluenteKgdia}" >
+										 <f:facet name="header">
+										<h:outputText value="CcddDbo5AfluenteKgdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ccddDbo5AfluenteKgdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddDqoAfluenteKgdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddDqoAfluenteKgdia}" >
+										 <f:facet name="header">
+										<h:outputText value="CcddDqoAfluenteKgdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ccddDqoAfluenteKgdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddSstAfluenteKgdia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddSstAfluenteKgdia}" >
+										 <f:facet name="header">
+										<h:outputText value="CcddSstAfluenteKgdia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ccddSstAfluenteKgdia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddTaTemperaturaAmbienteoc}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddTaTemperaturaAmbienteoc}" >
+										 <f:facet name="header">
+										<h:outputText value="CcddTaTemperaturaAmbienteoc"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ccddTaTemperaturaAmbienteoc}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddTitemperaturaAfluenteoc}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ccddTitemperaturaAfluenteoc}" >
+										 <f:facet name="header">
+										<h:outputText value="CcddTitemperaturaAfluenteoc"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ccddTitemperaturaAfluenteoc}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaColiformesFecalesUfc100ml}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaColiformesFecalesUfc100ml}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaColiformesFecalesUfc100ml"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaColiformesFecalesUfc100ml}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaDbomgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaDbomgl}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaDbomgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaDbomgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaDqomlg}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaDqomlg}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaDqomlg"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaDqomlg}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaEcoliUfc100Ml}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaEcoliUfc100Ml}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaEcoliUfc100Ml"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaEcoliUfc100Ml}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaHuevosDeHelmintosHuevoslitro}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaHuevosDeHelmintosHuevoslitro}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaHuevosDeHelmintosHuevoslitro"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaHuevosDeHelmintosHuevoslitro}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaNitrogenoTotalmgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaNitrogenoTotalmgl}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaNitrogenoTotalmgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaNitrogenoTotalmgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaPh}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaPh}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaPh"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaPh}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaSstmgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaSstmgl}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaSstmgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaSstmgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaSulfatosmgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaSulfatosmgl}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaSulfatosmgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaSulfatosmgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaTemperatura}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.cdaTemperatura}" >
+										 <f:facet name="header">
+										<h:outputText value="CdaTemperatura"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.cdaTemperatura}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.compania}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.compania}" >
+										 <f:facet name="header">
+										<h:outputText value="Compania"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.compania}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAniocenso}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAniocenso}" >
+										 <f:facet name="header">
+										<h:outputText value="DdAniocenso"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddAniocenso}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaComercial}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaComercial}" >
+										 <f:facet name="header">
+										<h:outputText value="DdAreaComercial"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaComercial}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaIndustrial}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaIndustrial}" >
+										 <f:facet name="header">
+										<h:outputText value="DdAreaIndustrial"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaIndustrial}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaInfiltracionHas}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaInfiltracionHas}" >
+										 <f:facet name="header">
+										<h:outputText value="DdAreaInfiltracionHas"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaInfiltracionHas}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaInstitucionales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaInstitucionales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdAreaInstitucionales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddAreaInstitucionales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesComerciales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesComerciales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCaudalDeAguasResidualesComerciales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesComerciales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesDomesticas}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesDomesticas}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCaudalDeAguasResidualesDomesticas"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesDomesticas}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesIndustriales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesIndustriales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCaudalDeAguasResidualesIndustriales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesIndustriales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesInstitucionales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesInstitucionales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCaudalDeAguasResidualesInstitucionales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeAguasResidualesInstitucionales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeInfiltracionLs}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeInfiltracionLs}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCaudalDeInfiltracionLs"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalDeInfiltracionLs}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalTotalDeAguasResiduales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalTotalDeAguasResiduales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCaudalTotalDeAguasResiduales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCaudalTotalDeAguasResiduales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCenso2018}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCenso2018}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCenso2018"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCenso2018}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCoberturaDeAlcantarillado}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddCoberturaDeAlcantarillado}" >
+										 <f:facet name="header">
+										<h:outputText value="DdCoberturaDeAlcantarillado"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddCoberturaDeAlcantarillado}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddDotacionNeta}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddDotacionNeta}" >
+										 <f:facet name="header">
+										<h:outputText value="DdDotacionNeta"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddDotacionNeta}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorDeRetorno}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorDeRetorno}" >
+										 <f:facet name="header">
+										<h:outputText value="DdFactorDeRetorno"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorDeRetorno}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesComerciales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesComerciales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdFactorProduccionDeAguasResidualesComerciales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesComerciales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesIndustriales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesIndustriales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdFactorProduccionDeAguasResidualesIndustriales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesIndustriales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesInstitucionales}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesInstitucionales}" >
+										 <f:facet name="header">
+										<h:outputText value="DdFactorProduccionDeAguasResidualesInstitucionales"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddFactorProduccionDeAguasResidualesInstitucionales}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddInfiltracionLshas}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddInfiltracionLshas}" >
+										 <f:facet name="header">
+										<h:outputText value="DdInfiltracionLshas"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddInfiltracionLshas}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddMunicipio}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddMunicipio}" >
+										 <f:facet name="header">
+										<h:outputText value="DdMunicipio"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddMunicipio}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddNumeroDeHabitantesPorVivienda}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddNumeroDeHabitantesPorVivienda}" >
+										 <f:facet name="header">
+										<h:outputText value="DdNumeroDeHabitantesPorVivienda"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddNumeroDeHabitantesPorVivienda}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddNumeroDeUsuarios}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddNumeroDeUsuarios}" >
+										 <f:facet name="header">
+										<h:outputText value="DdNumeroDeUsuarios"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddNumeroDeUsuarios}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPeriodoDeDisenio}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPeriodoDeDisenio}" >
+										 <f:facet name="header">
+										<h:outputText value="DdPeriodoDeDisenio"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddPeriodoDeDisenio}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPlanta}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPlanta}" >
+										 <f:facet name="header">
+										<h:outputText value="DdPlanta"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddPlanta}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPoblacionActual}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPoblacionActual}" >
+										 <f:facet name="header">
+										<h:outputText value="DdPoblacionActual"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddPoblacionActual}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPoblacionEsperada}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddPoblacionEsperada}" >
+										 <f:facet name="header">
+										<h:outputText value="DdPoblacionEsperada"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddPoblacionEsperada}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddQmedioLs}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddQmedioLs}" >
+										 <f:facet name="header">
+										<h:outputText value="DdQmedioLs"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddQmedioLs}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddTasaGeometrica}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddTasaGeometrica}" >
+										 <f:facet name="header">
+										<h:outputText value="DdTasaGeometrica"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddTasaGeometrica}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalDeCadaReactor}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalDeCadaReactor}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcCaudalDeCadaReactor"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalDeCadaReactor}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalDeDiseniols}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalDeDiseniols}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcCaudalDeDiseniols"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalDeDiseniols}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalMaximols}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalMaximols}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcCaudalMaximols"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalMaximols}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalMediols}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalMediols}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcCaudalMediols"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcCaudalMediols}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcDboMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcDboMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcDboMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcDboMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcDqoMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcDqoMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcDqoMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcDqoMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcNumeroDeUnidades}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcNumeroDeUnidades}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcNumeroDeUnidades"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcNumeroDeUnidades}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcSstMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.ddcSstMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="DdcSstMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.ddcSstMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.estado}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.estado}" >
+										 <f:facet name="header">
+										<h:outputText value="Estado"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.estado}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.fechaCreacion}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.fechaCreacion}" >
+										 <f:facet name="header">
+										<h:outputText value="FechaCreacion"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.fechaCreacion}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.fechaModificacion}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.fechaModificacion}" >
+										 <f:facet name="header">
+										<h:outputText value="FechaModificacion"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.fechaModificacion}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosanchoM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosanchoM}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticalculosanchoM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosanchoM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosareaSuperficialM2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosareaSuperficialM2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticalculosareaSuperficialM2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosareaSuperficialM2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosareaTranversalM2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosareaTranversalM2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticalculosareaTranversalM2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosareaTranversalM2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaColifesD1ve}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaColifesD1ve}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticalculosconstanteCorregidaParaTemperaturaColifesD1ve"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaColifesD1ve}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaColiformesD1}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaColiformesD1}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticalculosconstanteCorregidaParaTemperaturaColiformesD1"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaColiformesD1}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaDboD1}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaDboD1}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticalculosconstanteCorregidaParaTemperaturaDboD1"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticalculosconstanteCorregidaParaTemperaturaDboD1}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisealturaDelMedioM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisealturaDelMedioM}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticridisealturaDelMedioM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisealturaDelMedioM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisecargaHidraulicaCmd}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisecargaHidraulicaCmd}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticridisecargaHidraulicaCmd"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisecargaHidraulicaCmd}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisecaudalM3d}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisecaudalM3d}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticridisecaudalM3d"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisecaudalM3d}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisedboAfluenteMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisedboAfluenteMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticridisedboAfluenteMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisedboAfluenteMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisedboEfluenteEsperadoMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisedboEfluenteEsperadoMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticridisedboEfluenteEsperadoMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticridisedboEfluenteEsperadoMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulos}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulos}" >
+										 <f:facet name="header">
+										<h:outputText value="Huarticulos"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulos}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloscargaHidraulicaCmd}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloscargaHidraulicaCmd}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticuloscargaHidraulicaCmd"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloscargaHidraulicaCmd}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloscargaHidraulicaCmd2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloscargaHidraulicaCmd2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticuloscargaHidraulicaCmd2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloscargaHidraulicaCmd2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosconstanteCorregidaParaTemperaturaND1}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosconstanteCorregidaParaTemperaturaND1}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosconstanteCorregidaParaTemperaturaND1"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosconstanteCorregidaParaTemperaturaND1}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosconstantePara20gcND1}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosconstantePara20gcND1}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosconstantePara20gcND1"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosconstantePara20gcND1}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosdboEfluenteGm3}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosdboEfluenteGm3}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosdboEfluenteGm3"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosdboEfluenteGm3}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloslargoM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloslargoM}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticuloslargoM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticuloslargoM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnitr�genoAmoniacalEfluenteMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnitr�genoAmoniacalEfluenteMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="Huarticulosnitr�genoAmoniacalEfluenteMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnitr�genoAmoniacalEfluenteMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnoColiformesFecales100MlEfluente}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnoColiformesFecales100MlEfluente}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosnoColiformesFecales100MlEfluente"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnoColiformesFecales100MlEfluente}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnoColiformesFecales100MlEfluente2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnoColiformesFecales100MlEfluente2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosnoColiformesFecales100MlEfluente2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosnoColiformesFecales100MlEfluente2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosporcentajeOcupadoPorLasRaicesEnElLecho}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosporcentajeOcupadoPorLasRaicesEnElLecho}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosporcentajeOcupadoPorLasRaicesEnElLecho"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosporcentajeOcupadoPorLasRaicesEnElLecho}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosrelacionLargoancho}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosrelacionLargoancho}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosrelacionLargoancho"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosrelacionLargoancho}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionColiformesFecalesPorcen}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionColiformesFecalesPorcen}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosremocionColiformesFecalesPorcen"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionColiformesFecalesPorcen}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionColiformesFecalesPorcen2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionColiformesFecalesPorcen2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosremocionColiformesFecalesPorcen2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionColiformesFecalesPorcen2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionDbo5Porcen}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionDbo5Porcen}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosremocionDbo5Porcen"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionDbo5Porcen}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionNPorcen}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionNPorcen}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosremocionNPorcen"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionNPorcen}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionSstPorcen}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionSstPorcen}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosremocionSstPorcen"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionSstPorcen}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionSstPorcen2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionSstPorcen2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosremocionSstPorcen2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosremocionSstPorcen2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosstEfluenteMgl}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosstEfluenteMgl}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosstEfluenteMgl"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosstEfluenteMgl}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosstEfluenteMgl2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosstEfluenteMgl2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulosstEfluenteMgl2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulosstEfluenteMgl2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulostiempoDeRetencionHidraulicoD}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulostiempoDeRetencionHidraulicoD}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulostiempoDeRetencionHidraulicoD"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulostiempoDeRetencionHidraulicoD}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulostiempoDeRetencionHidraulicoD2}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huarticulostiempoDeRetencionHidraulicoD2}" >
+										 <f:facet name="header">
+										<h:outputText value="HuarticulostiempoDeRetencionHidraulicoD2"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huarticulostiempoDeRetencionHidraulicoD2}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraalturaDelMedioM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraalturaDelMedioM}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentraalturaDelMedioM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraalturaDelMedioM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraconductividadHidraulicaDelLechoM3m2d}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraconductividadHidraulicaDelLechoM3m2d}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentraconductividadHidraulicaDelLechoM3m2d"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraconductividadHidraulicaDelLechoM3m2d}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraconstantePara20gcDboD1}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraconstantePara20gcDboD1}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentraconstantePara20gcDboD1"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraconstantePara20gcDboD1}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentralargoDeLaRaizM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentralargoDeLaRaizM}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentralargoDeLaRaizM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentralargoDeLaRaizM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentrapendiente}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentrapendiente}" >
+										 <f:facet name="header">
+										<h:outputText value="Huartidatosentrapendiente"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentrapendiente}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraporosidadDelMedio}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraporosidadDelMedio}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentraporosidadDelMedio"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentraporosidadDelMedio}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentratemperaturaGc}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentratemperaturaGc}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentratemperaturaGc"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentratemperaturaGc}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentratipoDeLecho}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentratipoDeLecho}" >
+										 <f:facet name="header">
+										<h:outputText value="HuartidatosentratipoDeLecho"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.huartidatosentratipoDeLecho}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenAdministracion}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenAdministracion}" >
+										 <f:facet name="header">
+										<h:outputText value="PorcenAdministracion"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.porcenAdministracion}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenImprevistos}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenImprevistos}" >
+										 <f:facet name="header">
+										<h:outputText value="PorcenImprevistos"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.porcenImprevistos}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenIvaSobreUtilidad}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenIvaSobreUtilidad}" >
+										 <f:facet name="header">
+										<h:outputText value="PorcenIvaSobreUtilidad"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.porcenIvaSobreUtilidad}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenUtilidad}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.porcenUtilidad}" >
+										 <f:facet name="header">
+										<h:outputText value="PorcenUtilidad"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.porcenUtilidad}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcv}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcv}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalCostoOcv"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcv}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvAdministracion}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvAdministracion}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalCostoOcvAdministracion"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvAdministracion}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvImprevistos}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvImprevistos}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalCostoOcvImprevistos"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvImprevistos}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvIvaEquipos}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvIvaEquipos}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalCostoOcvIvaEquipos"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvIvaEquipos}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvIvaSobreUtilidad}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvIvaSobreUtilidad}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalCostoOcvIvaSobreUtilidad"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvIvaSobreUtilidad}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvUtilidad}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvUtilidad}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalCostoOcvUtilidad"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalCostoOcvUtilidad}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalRecursos}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.subtotalRecursos}" >
+										 <f:facet name="header">
+										<h:outputText value="SubtotalRecursos"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.subtotalRecursos}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.tipoTecnologia}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.tipoTecnologia}" >
+										 <f:facet name="header">
+										<h:outputText value="TipoTecnologia"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.tipoTecnologia}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.totalCostoOcvPrimerAnio}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.totalCostoOcvPrimerAnio}" >
+										 <f:facet name="header">
+										<h:outputText value="TotalCostoOcvPrimerAnio"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.totalCostoOcvPrimerAnio}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.totalCostoOcvPrimerProyectado}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.totalCostoOcvPrimerProyectado}" >
+										 <f:facet name="header">
+										<h:outputText value="TotalCostoOcvPrimerProyectado"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.totalCostoOcvPrimerProyectado}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruAlturaTotalM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruAlturaTotalM}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruAlturaTotalM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruAlturaTotalM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruAlturaUtilM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruAlturaUtilM}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruAlturaUtilM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruAlturaUtilM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruDistanciaALinderosM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruDistanciaALinderosM}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruDistanciaALinderosM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruDistanciaALinderosM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruEspesorDeLosaM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruEspesorDeLosaM}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruEspesorDeLosaM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruEspesorDeLosaM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruEspesorDeMurosM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruEspesorDeMurosM}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruEspesorDeMurosM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruEspesorDeMurosM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruL1M}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruL1M}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruL1M"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruL1M}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usruProfundidadDeExcavacionM}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usruProfundidadDeExcavacionM}" >
+										 <f:facet name="header">
+										<h:outputText value="UsruProfundidadDeExcavacionM"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usruProfundidadDeExcavacionM}"/>
+										</p:column>   
+			                    									
+										<p:column filterBy="#{tecnologiaTratamientoAguaHumedalartificial.usuarioDigitacion}" sortBy="#{tecnologiaTratamientoAguaHumedalartificial.usuarioDigitacion}" >
+										 <f:facet name="header">
+										<h:outputText value="UsuarioDigitacion"/>
+										</f:facet>
+										 <h:outputText value="#{tecnologiaTratamientoAguaHumedalartificial.usuarioDigitacion}"/>
+										</p:column>   
+			                    			                    
+								<p:column headerText="Options">
+									<p:commandButton id="btnEdit" icon="ui-icon-pencil"
+										update=":dialogTecnologiaTratamientoAguaHumedalartificial"
+										actionListener="#{tecnologiaTratamientoAguaHumedalartificialView.action_edit}">
+										<f:attribute name="selectedTecnologiaTratamientoAguaHumedalartificial" value="#{tecnologiaTratamientoAguaHumedalartificial}" />
+									</p:commandButton>
+									<p:commandButton id="btnDelete"									
+										title="Delete" actionListener="#{tecnologiaTratamientoAguaHumedalartificialView.action_delete_datatable}"
+										onclick="if(!confirm('Do you really want to delete this Entry?')){return false;}"
+										icon="ui-icon-trash" update="@form">
+										<f:attribute name="selectedTecnologiaTratamientoAguaHumedalartificial" value="#{tecnologiaTratamientoAguaHumedalartificial}" />
+									</p:commandButton>
+								</p:column>									                    
+							</p:dataTable>	
+						</p:panel>
+						<p:panel id="panelBoton">
+							<div align="center">
+								<p:commandButton id="btnNew" value="New"
+									action="#{tecnologiaTratamientoAguaHumedalartificialView.action_new()}" update=":dialogTecnologiaTratamientoAguaHumedalartificial" />
+							</div>
+						</p:panel>						
+		   			</h:form>
+					<p:dialog id="dialogTecnologiaTratamientoAguaHumedalartificial" appendTo="@(body)" draggable="true"
+						closable="false" visible="#{tecnologiaTratamientoAguaHumedalartificialView.showDialog}" resizable="false"
+						modal="true" width="500">
+						<h:form id="formDialog">
+							<p:messages id="msg" />
+							<p:panel id="panelTecnologiaTratamientoAguaHumedalartificial" header="TecnologiaTratamientoAguaHumedalartificial">							
+							    <h:panelGrid columns="2" id="panelGrid" >
+																		 <h:outputText id="msgTecnologiaTratamientoAguaId" value="TecnologiaTratamientoAguaId"/>
+									 <p:inputText id="txtTecnologiaTratamientoAguaId" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtTecnologiaTratamientoAguaId}">
+									 <p:ajax update=":dialogTecnologiaTratamientoAguaHumedalartificial" listener="#{tecnologiaTratamientoAguaHumedalartificialView.listener_txtId}"/>
+									 </p:inputText>	
+																											
+																		<h:outputText id="msgAlternativaStaId" value=" AlternativaStaId"/>
+									<p:inputText id="txtAlternativaStaId" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtAlternativaStaId}"/>
+																		<h:outputText id="msgApdcColiformesFecalesPercapitaUfchabdia" value=" ApdcColiformesFecalesPercapitaUfchabdia"/>
+									<p:inputText id="txtApdcColiformesFecalesPercapitaUfchabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcColiformesFecalesPercapitaUfchabdia}"/>
+																		<h:outputText id="msgApdcDbo5PercapitaKghabdia" value=" ApdcDbo5PercapitaKghabdia"/>
+									<p:inputText id="txtApdcDbo5PercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcDbo5PercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcDqoPercapitaKghabdia" value=" ApdcDqoPercapitaKghabdia"/>
+									<p:inputText id="txtApdcDqoPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcDqoPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcEcoliPercapitaUfchabdia" value=" ApdcEcoliPercapitaUfchabdia"/>
+									<p:inputText id="txtApdcEcoliPercapitaUfchabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcEcoliPercapitaUfchabdia}"/>
+																		<h:outputText id="msgApdcHuevosHelmintosPercapitaHuevosl" value=" ApdcHuevosHelmintosPercapitaHuevosl"/>
+									<p:inputText id="txtApdcHuevosHelmintosPercapitaHuevosl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcHuevosHelmintosPercapitaHuevosl}"/>
+																		<h:outputText id="msgApdcNitrogenoTotalPercapitaKghabdia" value=" ApdcNitrogenoTotalPercapitaKghabdia"/>
+									<p:inputText id="txtApdcNitrogenoTotalPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcNitrogenoTotalPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcSstPercapitaKghabdia" value=" ApdcSstPercapitaKghabdia"/>
+									<p:inputText id="txtApdcSstPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcSstPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcSulfatosPercapitaKghabdia" value=" ApdcSulfatosPercapitaKghabdia"/>
+									<p:inputText id="txtApdcSulfatosPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtApdcSulfatosPercapitaKghabdia}"/>
+																		<h:outputText id="msgCcddDbo5AfluenteKgdia" value=" CcddDbo5AfluenteKgdia"/>
+									<p:inputText id="txtCcddDbo5AfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCcddDbo5AfluenteKgdia}"/>
+																		<h:outputText id="msgCcddDqoAfluenteKgdia" value=" CcddDqoAfluenteKgdia"/>
+									<p:inputText id="txtCcddDqoAfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCcddDqoAfluenteKgdia}"/>
+																		<h:outputText id="msgCcddSstAfluenteKgdia" value=" CcddSstAfluenteKgdia"/>
+									<p:inputText id="txtCcddSstAfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCcddSstAfluenteKgdia}"/>
+																		<h:outputText id="msgCcddTaTemperaturaAmbienteoc" value=" CcddTaTemperaturaAmbienteoc"/>
+									<p:inputText id="txtCcddTaTemperaturaAmbienteoc" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCcddTaTemperaturaAmbienteoc}"/>
+																		<h:outputText id="msgCcddTitemperaturaAfluenteoc" value=" CcddTitemperaturaAfluenteoc"/>
+									<p:inputText id="txtCcddTitemperaturaAfluenteoc" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCcddTitemperaturaAfluenteoc}"/>
+																		<h:outputText id="msgCdaColiformesFecalesUfc100ml" value=" CdaColiformesFecalesUfc100ml"/>
+									<p:inputText id="txtCdaColiformesFecalesUfc100ml" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaColiformesFecalesUfc100ml}"/>
+																		<h:outputText id="msgCdaDbomgl" value=" CdaDbomgl"/>
+									<p:inputText id="txtCdaDbomgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaDbomgl}"/>
+																		<h:outputText id="msgCdaDqomlg" value=" CdaDqomlg"/>
+									<p:inputText id="txtCdaDqomlg" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaDqomlg}"/>
+																		<h:outputText id="msgCdaEcoliUfc100Ml" value=" CdaEcoliUfc100Ml"/>
+									<p:inputText id="txtCdaEcoliUfc100Ml" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaEcoliUfc100Ml}"/>
+																		<h:outputText id="msgCdaHuevosDeHelmintosHuevoslitro" value=" CdaHuevosDeHelmintosHuevoslitro"/>
+									<p:inputText id="txtCdaHuevosDeHelmintosHuevoslitro" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaHuevosDeHelmintosHuevoslitro}"/>
+																		<h:outputText id="msgCdaNitrogenoTotalmgl" value=" CdaNitrogenoTotalmgl"/>
+									<p:inputText id="txtCdaNitrogenoTotalmgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaNitrogenoTotalmgl}"/>
+																		<h:outputText id="msgCdaPh" value=" CdaPh"/>
+									<p:inputText id="txtCdaPh" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaPh}"/>
+																		<h:outputText id="msgCdaSstmgl" value=" CdaSstmgl"/>
+									<p:inputText id="txtCdaSstmgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaSstmgl}"/>
+																		<h:outputText id="msgCdaSulfatosmgl" value=" CdaSulfatosmgl"/>
+									<p:inputText id="txtCdaSulfatosmgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaSulfatosmgl}"/>
+																		<h:outputText id="msgCdaTemperatura" value=" CdaTemperatura"/>
+									<p:inputText id="txtCdaTemperatura" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCdaTemperatura}"/>
+																		<h:outputText id="msgCompania" value=" Compania"/>
+									<p:inputText id="txtCompania" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtCompania}"/>
+																		<h:outputText id="msgDdAniocenso" value=" DdAniocenso"/>
+									<p:inputText id="txtDdAniocenso" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdAniocenso}"/>
+																		<h:outputText id="msgDdAreaComercial" value=" DdAreaComercial"/>
+									<p:inputText id="txtDdAreaComercial" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdAreaComercial}"/>
+																		<h:outputText id="msgDdAreaIndustrial" value=" DdAreaIndustrial"/>
+									<p:inputText id="txtDdAreaIndustrial" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdAreaIndustrial}"/>
+																		<h:outputText id="msgDdAreaInfiltracionHas" value=" DdAreaInfiltracionHas"/>
+									<p:inputText id="txtDdAreaInfiltracionHas" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdAreaInfiltracionHas}"/>
+																		<h:outputText id="msgDdAreaInstitucionales" value=" DdAreaInstitucionales"/>
+									<p:inputText id="txtDdAreaInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdAreaInstitucionales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesComerciales" value=" DdCaudalDeAguasResidualesComerciales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesComerciales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCaudalDeAguasResidualesComerciales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesDomesticas" value=" DdCaudalDeAguasResidualesDomesticas"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesDomesticas" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCaudalDeAguasResidualesDomesticas}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesIndustriales" value=" DdCaudalDeAguasResidualesIndustriales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesIndustriales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCaudalDeAguasResidualesIndustriales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesInstitucionales" value=" DdCaudalDeAguasResidualesInstitucionales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCaudalDeAguasResidualesInstitucionales}"/>
+																		<h:outputText id="msgDdCaudalDeInfiltracionLs" value=" DdCaudalDeInfiltracionLs"/>
+									<p:inputText id="txtDdCaudalDeInfiltracionLs" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCaudalDeInfiltracionLs}"/>
+																		<h:outputText id="msgDdCaudalTotalDeAguasResiduales" value=" DdCaudalTotalDeAguasResiduales"/>
+									<p:inputText id="txtDdCaudalTotalDeAguasResiduales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCaudalTotalDeAguasResiduales}"/>
+																		<h:outputText id="msgDdCenso2018" value=" DdCenso2018"/>
+									<p:inputText id="txtDdCenso2018" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCenso2018}"/>
+																		<h:outputText id="msgDdCoberturaDeAlcantarillado" value=" DdCoberturaDeAlcantarillado"/>
+									<p:inputText id="txtDdCoberturaDeAlcantarillado" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdCoberturaDeAlcantarillado}"/>
+																		<h:outputText id="msgDdDotacionNeta" value=" DdDotacionNeta"/>
+									<p:inputText id="txtDdDotacionNeta" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdDotacionNeta}"/>
+																		<h:outputText id="msgDdFactorDeRetorno" value=" DdFactorDeRetorno"/>
+									<p:inputText id="txtDdFactorDeRetorno" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdFactorDeRetorno}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesComerciales" value=" DdFactorProduccionDeAguasResidualesComerciales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesComerciales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdFactorProduccionDeAguasResidualesComerciales}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesIndustriales" value=" DdFactorProduccionDeAguasResidualesIndustriales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesIndustriales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdFactorProduccionDeAguasResidualesIndustriales}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesInstitucionales" value=" DdFactorProduccionDeAguasResidualesInstitucionales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdFactorProduccionDeAguasResidualesInstitucionales}"/>
+																		<h:outputText id="msgDdInfiltracionLshas" value=" DdInfiltracionLshas"/>
+									<p:inputText id="txtDdInfiltracionLshas" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdInfiltracionLshas}"/>
+																		<h:outputText id="msgDdMunicipio" value=" DdMunicipio"/>
+									<p:inputText id="txtDdMunicipio" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdMunicipio}"/>
+																		<h:outputText id="msgDdNumeroDeHabitantesPorVivienda" value=" DdNumeroDeHabitantesPorVivienda"/>
+									<p:inputText id="txtDdNumeroDeHabitantesPorVivienda" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdNumeroDeHabitantesPorVivienda}"/>
+																		<h:outputText id="msgDdNumeroDeUsuarios" value=" DdNumeroDeUsuarios"/>
+									<p:inputText id="txtDdNumeroDeUsuarios" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdNumeroDeUsuarios}"/>
+																		<h:outputText id="msgDdPeriodoDeDisenio" value=" DdPeriodoDeDisenio"/>
+									<p:inputText id="txtDdPeriodoDeDisenio" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdPeriodoDeDisenio}"/>
+																		<h:outputText id="msgDdPlanta" value=" DdPlanta"/>
+									<p:inputText id="txtDdPlanta" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdPlanta}"/>
+																		<h:outputText id="msgDdPoblacionActual" value=" DdPoblacionActual"/>
+									<p:inputText id="txtDdPoblacionActual" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdPoblacionActual}"/>
+																		<h:outputText id="msgDdPoblacionEsperada" value=" DdPoblacionEsperada"/>
+									<p:inputText id="txtDdPoblacionEsperada" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdPoblacionEsperada}"/>
+																		<h:outputText id="msgDdQmedioLs" value=" DdQmedioLs"/>
+									<p:inputText id="txtDdQmedioLs" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdQmedioLs}"/>
+																		<h:outputText id="msgDdTasaGeometrica" value=" DdTasaGeometrica"/>
+									<p:inputText id="txtDdTasaGeometrica" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdTasaGeometrica}"/>
+																		<h:outputText id="msgDdcCaudalDeCadaReactor" value=" DdcCaudalDeCadaReactor"/>
+									<p:inputText id="txtDdcCaudalDeCadaReactor" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcCaudalDeCadaReactor}"/>
+																		<h:outputText id="msgDdcCaudalDeDiseniols" value=" DdcCaudalDeDiseniols"/>
+									<p:inputText id="txtDdcCaudalDeDiseniols" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcCaudalDeDiseniols}"/>
+																		<h:outputText id="msgDdcCaudalMaximols" value=" DdcCaudalMaximols"/>
+									<p:inputText id="txtDdcCaudalMaximols" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcCaudalMaximols}"/>
+																		<h:outputText id="msgDdcCaudalMediols" value=" DdcCaudalMediols"/>
+									<p:inputText id="txtDdcCaudalMediols" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcCaudalMediols}"/>
+																		<h:outputText id="msgDdcDboMgl" value=" DdcDboMgl"/>
+									<p:inputText id="txtDdcDboMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcDboMgl}"/>
+																		<h:outputText id="msgDdcDqoMgl" value=" DdcDqoMgl"/>
+									<p:inputText id="txtDdcDqoMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcDqoMgl}"/>
+																		<h:outputText id="msgDdcNumeroDeUnidades" value=" DdcNumeroDeUnidades"/>
+									<p:inputText id="txtDdcNumeroDeUnidades" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcNumeroDeUnidades}"/>
+																		<h:outputText id="msgDdcSstMgl" value=" DdcSstMgl"/>
+									<p:inputText id="txtDdcSstMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtDdcSstMgl}"/>
+																		<h:outputText id="msgEstado" value=" Estado"/>
+									<p:inputText id="txtEstado" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtEstado}"/>
+																		<h:outputText id="msgHuarticalculosanchoM" value=" HuarticalculosanchoM"/>
+									<p:inputText id="txtHuarticalculosanchoM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticalculosanchoM}"/>
+																		<h:outputText id="msgHuarticalculosareaSuperficialM2" value=" HuarticalculosareaSuperficialM2"/>
+									<p:inputText id="txtHuarticalculosareaSuperficialM2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticalculosareaSuperficialM2}"/>
+																		<h:outputText id="msgHuarticalculosareaTranversalM2" value=" HuarticalculosareaTranversalM2"/>
+									<p:inputText id="txtHuarticalculosareaTranversalM2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticalculosareaTranversalM2}"/>
+																		<h:outputText id="msgHuarticalculosconstanteCorregidaParaTemperaturaColifesD1ve" value=" HuarticalculosconstanteCorregidaParaTemperaturaColifesD1ve"/>
+									<p:inputText id="txtHuarticalculosconstanteCorregidaParaTemperaturaColifesD1ve" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticalculosconstanteCorregidaParaTemperaturaColifesD1ve}"/>
+																		<h:outputText id="msgHuarticalculosconstanteCorregidaParaTemperaturaColiformesD1" value=" HuarticalculosconstanteCorregidaParaTemperaturaColiformesD1"/>
+									<p:inputText id="txtHuarticalculosconstanteCorregidaParaTemperaturaColiformesD1" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticalculosconstanteCorregidaParaTemperaturaColiformesD1}"/>
+																		<h:outputText id="msgHuarticalculosconstanteCorregidaParaTemperaturaDboD1" value=" HuarticalculosconstanteCorregidaParaTemperaturaDboD1"/>
+									<p:inputText id="txtHuarticalculosconstanteCorregidaParaTemperaturaDboD1" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticalculosconstanteCorregidaParaTemperaturaDboD1}"/>
+																		<h:outputText id="msgHuarticridisealturaDelMedioM" value=" HuarticridisealturaDelMedioM"/>
+									<p:inputText id="txtHuarticridisealturaDelMedioM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticridisealturaDelMedioM}"/>
+																		<h:outputText id="msgHuarticridisecargaHidraulicaCmd" value=" HuarticridisecargaHidraulicaCmd"/>
+									<p:inputText id="txtHuarticridisecargaHidraulicaCmd" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticridisecargaHidraulicaCmd}"/>
+																		<h:outputText id="msgHuarticridisecaudalM3d" value=" HuarticridisecaudalM3d"/>
+									<p:inputText id="txtHuarticridisecaudalM3d" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticridisecaudalM3d}"/>
+																		<h:outputText id="msgHuarticridisedboAfluenteMgl" value=" HuarticridisedboAfluenteMgl"/>
+									<p:inputText id="txtHuarticridisedboAfluenteMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticridisedboAfluenteMgl}"/>
+																		<h:outputText id="msgHuarticridisedboEfluenteEsperadoMgl" value=" HuarticridisedboEfluenteEsperadoMgl"/>
+									<p:inputText id="txtHuarticridisedboEfluenteEsperadoMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticridisedboEfluenteEsperadoMgl}"/>
+																		<h:outputText id="msgHuarticulos" value=" Huarticulos"/>
+									<p:inputText id="txtHuarticulos" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulos}"/>
+																		<h:outputText id="msgHuarticuloscargaHidraulicaCmd" value=" HuarticuloscargaHidraulicaCmd"/>
+									<p:inputText id="txtHuarticuloscargaHidraulicaCmd" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticuloscargaHidraulicaCmd}"/>
+																		<h:outputText id="msgHuarticuloscargaHidraulicaCmd2" value=" HuarticuloscargaHidraulicaCmd2"/>
+									<p:inputText id="txtHuarticuloscargaHidraulicaCmd2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticuloscargaHidraulicaCmd2}"/>
+																		<h:outputText id="msgHuarticulosconstanteCorregidaParaTemperaturaND1" value=" HuarticulosconstanteCorregidaParaTemperaturaND1"/>
+									<p:inputText id="txtHuarticulosconstanteCorregidaParaTemperaturaND1" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosconstanteCorregidaParaTemperaturaND1}"/>
+																		<h:outputText id="msgHuarticulosconstantePara20gcND1" value=" HuarticulosconstantePara20gcND1"/>
+									<p:inputText id="txtHuarticulosconstantePara20gcND1" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosconstantePara20gcND1}"/>
+																		<h:outputText id="msgHuarticulosdboEfluenteGm3" value=" HuarticulosdboEfluenteGm3"/>
+									<p:inputText id="txtHuarticulosdboEfluenteGm3" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosdboEfluenteGm3}"/>
+																		<h:outputText id="msgHuarticuloslargoM" value=" HuarticuloslargoM"/>
+									<p:inputText id="txtHuarticuloslargoM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticuloslargoM}"/>
+																		<h:outputText id="msgHuarticulosnitrogenoAmoniacalEfluenteMgl" value=" HuarticulosnitrogenoAmoniacalEfluenteMgl"/>
+									<p:inputText id="txtHuarticulosnitrogenoAmoniacalEfluenteMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosnitrogenoAmoniacalEfluenteMgl}"/>
+																		<h:outputText id="msgHuarticulosnoColiformesFecales100MlEfluente" value=" HuarticulosnoColiformesFecales100MlEfluente"/>
+									<p:inputText id="txtHuarticulosnoColiformesFecales100MlEfluente" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosnoColiformesFecales100MlEfluente}"/>
+																		<h:outputText id="msgHuarticulosnoColiformesFecales100MlEfluente2" value=" HuarticulosnoColiformesFecales100MlEfluente2"/>
+									<p:inputText id="txtHuarticulosnoColiformesFecales100MlEfluente2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosnoColiformesFecales100MlEfluente2}"/>
+																		<h:outputText id="msgHuarticulosporcentajeOcupadoPorLasRaicesEnElLecho" value=" HuarticulosporcentajeOcupadoPorLasRaicesEnElLecho"/>
+									<p:inputText id="txtHuarticulosporcentajeOcupadoPorLasRaicesEnElLecho" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosporcentajeOcupadoPorLasRaicesEnElLecho}"/>
+																		<h:outputText id="msgHuarticulosrelacionLargoancho" value=" HuarticulosrelacionLargoancho"/>
+									<p:inputText id="txtHuarticulosrelacionLargoancho" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosrelacionLargoancho}"/>
+																		<h:outputText id="msgHuarticulosremocionColiformesFecalesPorcen" value=" HuarticulosremocionColiformesFecalesPorcen"/>
+									<p:inputText id="txtHuarticulosremocionColiformesFecalesPorcen" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosremocionColiformesFecalesPorcen}"/>
+																		<h:outputText id="msgHuarticulosremocionColiformesFecalesPorcen2" value=" HuarticulosremocionColiformesFecalesPorcen2"/>
+									<p:inputText id="txtHuarticulosremocionColiformesFecalesPorcen2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosremocionColiformesFecalesPorcen2}"/>
+																		<h:outputText id="msgHuarticulosremocionDbo5Porcen" value=" HuarticulosremocionDbo5Porcen"/>
+									<p:inputText id="txtHuarticulosremocionDbo5Porcen" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosremocionDbo5Porcen}"/>
+																		<h:outputText id="msgHuarticulosremocionNPorcen" value=" HuarticulosremocionNPorcen"/>
+									<p:inputText id="txtHuarticulosremocionNPorcen" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosremocionNPorcen}"/>
+																		<h:outputText id="msgHuarticulosremocionSstPorcen" value=" HuarticulosremocionSstPorcen"/>
+									<p:inputText id="txtHuarticulosremocionSstPorcen" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosremocionSstPorcen}"/>
+																		<h:outputText id="msgHuarticulosremocionSstPorcen2" value=" HuarticulosremocionSstPorcen2"/>
+									<p:inputText id="txtHuarticulosremocionSstPorcen2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosremocionSstPorcen2}"/>
+																		<h:outputText id="msgHuarticulosstEfluenteMgl" value=" HuarticulosstEfluenteMgl"/>
+									<p:inputText id="txtHuarticulosstEfluenteMgl" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosstEfluenteMgl}"/>
+																		<h:outputText id="msgHuarticulosstEfluenteMgl2" value=" HuarticulosstEfluenteMgl2"/>
+									<p:inputText id="txtHuarticulosstEfluenteMgl2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulosstEfluenteMgl2}"/>
+																		<h:outputText id="msgHuarticulostiempoDeRetencionHidraulicoD" value=" HuarticulostiempoDeRetencionHidraulicoD"/>
+									<p:inputText id="txtHuarticulostiempoDeRetencionHidraulicoD" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulostiempoDeRetencionHidraulicoD}"/>
+																		<h:outputText id="msgHuarticulostiempoDeRetencionHidraulicoD2" value=" HuarticulostiempoDeRetencionHidraulicoD2"/>
+									<p:inputText id="txtHuarticulostiempoDeRetencionHidraulicoD2" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuarticulostiempoDeRetencionHidraulicoD2}"/>
+																		<h:outputText id="msgHuartidatosentraalturaDelMedioM" value=" HuartidatosentraalturaDelMedioM"/>
+									<p:inputText id="txtHuartidatosentraalturaDelMedioM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentraalturaDelMedioM}"/>
+																		<h:outputText id="msgHuartidatosentraconductividadHidraulicaDelLechoM3m2d" value=" HuartidatosentraconductividadHidraulicaDelLechoM3m2d"/>
+									<p:inputText id="txtHuartidatosentraconductividadHidraulicaDelLechoM3m2d" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentraconductividadHidraulicaDelLechoM3m2d}"/>
+																		<h:outputText id="msgHuartidatosentraconstantePara20gcDboD1" value=" HuartidatosentraconstantePara20gcDboD1"/>
+									<p:inputText id="txtHuartidatosentraconstantePara20gcDboD1" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentraconstantePara20gcDboD1}"/>
+																		<h:outputText id="msgHuartidatosentralargoDeLaRaizM" value=" HuartidatosentralargoDeLaRaizM"/>
+									<p:inputText id="txtHuartidatosentralargoDeLaRaizM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentralargoDeLaRaizM}"/>
+																		<h:outputText id="msgHuartidatosentrapendiente" value=" Huartidatosentrapendiente"/>
+									<p:inputText id="txtHuartidatosentrapendiente" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentrapendiente}"/>
+																		<h:outputText id="msgHuartidatosentraporosidadDelMedio" value=" HuartidatosentraporosidadDelMedio"/>
+									<p:inputText id="txtHuartidatosentraporosidadDelMedio" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentraporosidadDelMedio}"/>
+																		<h:outputText id="msgHuartidatosentratemperaturaGc" value=" HuartidatosentratemperaturaGc"/>
+									<p:inputText id="txtHuartidatosentratemperaturaGc" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentratemperaturaGc}"/>
+																		<h:outputText id="msgHuartidatosentratipoDeLecho" value=" HuartidatosentratipoDeLecho"/>
+									<p:inputText id="txtHuartidatosentratipoDeLecho" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtHuartidatosentratipoDeLecho}"/>
+																		<h:outputText id="msgPorcenAdministracion" value=" PorcenAdministracion"/>
+									<p:inputText id="txtPorcenAdministracion" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtPorcenAdministracion}"/>
+																		<h:outputText id="msgPorcenImprevistos" value=" PorcenImprevistos"/>
+									<p:inputText id="txtPorcenImprevistos" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtPorcenImprevistos}"/>
+																		<h:outputText id="msgPorcenIvaSobreUtilidad" value=" PorcenIvaSobreUtilidad"/>
+									<p:inputText id="txtPorcenIvaSobreUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtPorcenIvaSobreUtilidad}"/>
+																		<h:outputText id="msgPorcenUtilidad" value=" PorcenUtilidad"/>
+									<p:inputText id="txtPorcenUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtPorcenUtilidad}"/>
+																		<h:outputText id="msgSubtotalCostoOcv" value=" SubtotalCostoOcv"/>
+									<p:inputText id="txtSubtotalCostoOcv" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalCostoOcv}"/>
+																		<h:outputText id="msgSubtotalCostoOcvAdministracion" value=" SubtotalCostoOcvAdministracion"/>
+									<p:inputText id="txtSubtotalCostoOcvAdministracion" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalCostoOcvAdministracion}"/>
+																		<h:outputText id="msgSubtotalCostoOcvImprevistos" value=" SubtotalCostoOcvImprevistos"/>
+									<p:inputText id="txtSubtotalCostoOcvImprevistos" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalCostoOcvImprevistos}"/>
+																		<h:outputText id="msgSubtotalCostoOcvIvaEquipos" value=" SubtotalCostoOcvIvaEquipos"/>
+									<p:inputText id="txtSubtotalCostoOcvIvaEquipos" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalCostoOcvIvaEquipos}"/>
+																		<h:outputText id="msgSubtotalCostoOcvIvaSobreUtilidad" value=" SubtotalCostoOcvIvaSobreUtilidad"/>
+									<p:inputText id="txtSubtotalCostoOcvIvaSobreUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalCostoOcvIvaSobreUtilidad}"/>
+																		<h:outputText id="msgSubtotalCostoOcvUtilidad" value=" SubtotalCostoOcvUtilidad"/>
+									<p:inputText id="txtSubtotalCostoOcvUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalCostoOcvUtilidad}"/>
+																		<h:outputText id="msgSubtotalRecursos" value=" SubtotalRecursos"/>
+									<p:inputText id="txtSubtotalRecursos" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtSubtotalRecursos}"/>
+																		<h:outputText id="msgTipoTecnologia" value=" TipoTecnologia"/>
+									<p:inputText id="txtTipoTecnologia" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtTipoTecnologia}"/>
+																		<h:outputText id="msgTotalCostoOcvPrimerAnio" value=" TotalCostoOcvPrimerAnio"/>
+									<p:inputText id="txtTotalCostoOcvPrimerAnio" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtTotalCostoOcvPrimerAnio}"/>
+																		<h:outputText id="msgTotalCostoOcvPrimerProyectado" value=" TotalCostoOcvPrimerProyectado"/>
+									<p:inputText id="txtTotalCostoOcvPrimerProyectado" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtTotalCostoOcvPrimerProyectado}"/>
+																		<h:outputText id="msgUsruAlturaTotalM" value=" UsruAlturaTotalM"/>
+									<p:inputText id="txtUsruAlturaTotalM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruAlturaTotalM}"/>
+																		<h:outputText id="msgUsruAlturaUtilM" value=" UsruAlturaUtilM"/>
+									<p:inputText id="txtUsruAlturaUtilM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruAlturaUtilM}"/>
+																		<h:outputText id="msgUsruDistanciaALinderosM" value=" UsruDistanciaALinderosM"/>
+									<p:inputText id="txtUsruDistanciaALinderosM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruDistanciaALinderosM}"/>
+																		<h:outputText id="msgUsruEspesorDeLosaM" value=" UsruEspesorDeLosaM"/>
+									<p:inputText id="txtUsruEspesorDeLosaM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruEspesorDeLosaM}"/>
+																		<h:outputText id="msgUsruEspesorDeMurosM" value=" UsruEspesorDeMurosM"/>
+									<p:inputText id="txtUsruEspesorDeMurosM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruEspesorDeMurosM}"/>
+																		<h:outputText id="msgUsruL1M" value=" UsruL1M"/>
+									<p:inputText id="txtUsruL1M" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruL1M}"/>
+																		<h:outputText id="msgUsruProfundidadDeExcavacionM" value=" UsruProfundidadDeExcavacionM"/>
+									<p:inputText id="txtUsruProfundidadDeExcavacionM" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsruProfundidadDeExcavacionM}"/>
+																		<h:outputText id="msgUsuarioDigitacion" value=" UsuarioDigitacion"/>
+									<p:inputText id="txtUsuarioDigitacion" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtUsuarioDigitacion}"/>
+																		
+									<h:outputText id="msgnitrogenoAmoniacalAfluente" value=" Huarticulosnitr�genoAmoniacalafluenteMgl"/>
+									<p:inputText id="txtnitrogenoAmoniacalAfluente" disabled="true" binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtnitrogenoAmoniacalAfluente}"/>
+									
+																													<h:outputText id="msgFechaCreacion" value=" FechaCreacion"/>
+																				<p:calendar showOn="button" navigator="true" locale="en" 
+										binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtFechaCreacion}" >
+										<p:ajax event="dateSelect" listener="#{tecnologiaTratamientoAguaHumedalartificialView.listener_txtFechaCreacion}" />
+										</p:calendar>
+																				<h:outputText id="msgFechaModificacion" value=" FechaModificacion"/>
+																				<p:calendar showOn="button" navigator="true" locale="en" 
+										binding="#{tecnologiaTratamientoAguaHumedalartificialView.txtFechaModificacion}" >
+										<p:ajax event="dateSelect" listener="#{tecnologiaTratamientoAguaHumedalartificialView.listener_txtFechaModificacion}" />
+										</p:calendar>
+																										    </h:panelGrid>
+							</p:panel>						   
+							<p:panel id="panelBotones">
+								<div align="center">					
+									<p:commandButton id="btnSave" binding="#{tecnologiaTratamientoAguaHumedalartificialView.btnSave}" value="Save" action="#{tecnologiaTratamientoAguaHumedalartificialView.action_save()}" update=":dialogTecnologiaTratamientoAguaHumedalartificial :frm:panelDataTableTecnologiaTratamientoAguaHumedalartificial" />
+									<p:commandButton id="btnClear" value="Clear" action="#{tecnologiaTratamientoAguaHumedalartificialView.action_clear()}" update=":dialogTecnologiaTratamientoAguaHumedalartificial" />
+									<p:commandButton id="btnExit" value="Exit" action="#{tecnologiaTratamientoAguaHumedalartificialView.action_closeDialog()}" update=":dialogTecnologiaTratamientoAguaHumedalartificial" />
+								</div>
+							</p:panel>					
+						</h:form>
+					</p:dialog>
+				</f:view>
+			</ui:define>		
+		</ui:composition>	
+	</h:body>	
+</html>	

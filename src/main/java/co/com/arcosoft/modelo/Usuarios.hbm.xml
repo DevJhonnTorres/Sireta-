@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.Usuarios" table="usuarios" >
+        <id name="usuarioId" type="java.lang.Long">
+            <column name="usuario_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="compania" class="co.com.arcosoft.modelo.Compania" fetch="select">
+            <column name="compania_id" />
+        </many-to-one>
+        <property name="login" type="java.lang.String">
+            <column name="login" length="100" />
+        </property>
+        <property name="contrasena" type="java.lang.String">
+            <column name="contrasena" length="90" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="60" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="enabled" type="java.lang.String">
+            <column name="enabled" length="7" />
+        </property>
+        <property name="nivelEducacion" type="java.lang.String">
+            <column name="nivel_educacion" length="60" />
+        </property>
+        <property name="telefono" type="java.lang.String">
+            <column name="telefono" length="20" />
+        </property>
+        <property name="correoElectronico" type="java.lang.String">
+            <column name="correo_electronico" length="100" />
+        </property>
+        <property name="oficio" type="java.lang.String">
+            <column name="oficio" length="300" />
+        </property>
+        <set name="groupMemberses" table="group_members" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="usuario_id" not-null="true" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.GroupMembers" />
+        </set>
+    </class>
+</hibernate-mapping>

@@ -1,0 +1,159 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:sec="http://www.springframework.org/security/tags">
+
+<ui:composition>
+	<div class="sidebar sidebar-style-2">
+		<div class="sidebar-wrapper scrollbar scrollbar-inner">
+			<div class="sidebar-content">
+				<div class="user">
+					<div class="info">
+						<a data-toggle="collapse" href="#collapseExample"
+							aria-expanded="true"> <span> <h:panelGrid columns="2"
+									style="width:50%">
+									<h:panelGrid columns="1">
+										<span class="left-aling"><i
+											style="color: gray; font-size: 30px; margin: 8px"
+											class="fas fa-user-circle "></i></span>
+									</h:panelGrid>
+
+									<h:panelGrid columns="1">
+										<h:panelGrid columns="1">
+											#{initialMenuView.usuario}
+										</h:panelGrid>
+										<h:panelGrid columns="1">
+											<span class="user-level">#{initialMenuView.rol}</span>
+											<span class="caret"></span>
+										</h:panelGrid>
+									</h:panelGrid>
+								</h:panelGrid>
+
+						</span>
+						</a>
+
+						<div class="collapse in" id="collapseExample">
+							<ul class="nav">
+								<li><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/home.xhtml"><span
+										class="link-collapse">Salir</span></a><li><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/actualizarContrasena.xhtml">
+										<span class="sub-item">Actualizar clave</span>
+											</a></li>
+										</li>
+								
+							</ul>
+						</div>
+					</div>
+				</div>
+				<ul class="nav nav-primary">
+
+					<li class="nav-section"><span class="sidebar-mini-icon">
+							<i class="fa fa-ellipsis-h"></i>
+					</span>
+						<h4 class="text-section">Administración</h4></li>
+
+					<li class="nav-item"><a data-toggle="collapse" href="#base">
+							<i class="fas fa-cogs"></i>
+							<p>Catálogos</p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="base">
+							<ul class="nav nav-collapse">
+									<li><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Catalogos/criterioSeleccion.xhtml">
+													<span class="sub-item">Criterios de selección</span>
+											</a><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Catalogos/listaCostos.xhtml">
+													<span class="sub-item">Tipos de costos</span>
+											</a><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Catalogos/recursosTtaguaListDataTable.xhtml">
+													<span class="sub-item">Recursos Tratamiento de agua</span>
+											</a><a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Catalogos/listaBeneficios.xhtml">
+													<span class="sub-item">Tipos de beneficios</span>
+											</a>
+											
+											
+											<a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Catalogos/alternativaStaFinal2.xhtml">
+													<span class="sub-item">Alternativas de selección</span>
+											</a>
+											<a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Catalogos/proyecto.xhtml">
+													<span class="sub-item">Proyectos</span>
+											</a>
+											
+											
+											</li>
+											
+											  
+						</ul>
+						</div>
+						
+						
+						
+						</li>
+
+					<li class="nav-item"><a data-toggle="collapse" href="#base2">
+							<i class="fas fa-exchange-alt"></i>
+							<p>Análisis</p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="base2">
+							<ul class="nav nav-collapse">
+
+								<li>
+									<!-- <a href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Transacciones/analisisJerarquicoSubCriterio.xhtml">
+										<span class="sub-item">Análisis jerarquico de alternativas</span>
+								</a> --> <a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Transacciones/proyectoAnaJerSubCriterio.xhtml">
+										<span class="sub-item">Análisis jerárquico de
+											alternativas</span>
+								</a> <a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Transacciones/informeAnalisisSensibilidad.xhtml">
+										<span class="sub-item">Análisis de sensibilidad de
+											costos</span>
+								</a>
+								 
+
+								</li>
+
+							</ul>
+						</div></li>
+
+					<li class="nav-item"><a data-toggle="collapse" href="#base3">
+							<i class="far fa-chart-bar"></i>
+							<p>Reportes</p> <span class="caret"></span>
+					</a>
+						<div class="collapse" id="base3">
+							<ul class="nav nav-collapse">
+								<li>
+								<a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Reportes/informeResultadoPriorizacionAlternativas.xhtml">
+									<span class="sub-item">Priorización por análisis
+										jerárquico </span>
+								</a>
+
+								<a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Reportes/informeResumenComparativoAlternativas.xhtml">
+									<span class="sub-item">Comparativo de alternativas de
+										selección</span>
+								</a>
+								
+								<a
+									href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/XHTML/Sireta/Reportes/informeComparativaCostosTecnologia.xhtml">
+										<span class="sub-item">Costos en Tecnologías de Tratamiento de Aguas por Alternativa</span>
+								</a>
+								</li>
+
+							</ul>
+						</div></li>
+
+
+				</ul>
+			</div>
+		</div>
+	</div>
+</ui:composition>
+</html>

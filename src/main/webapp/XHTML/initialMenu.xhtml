@@ -1,0 +1,721 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui">
+
+<ui:composition template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+
+		<h:head>
+			<meta name="content-type" content="text/html; charset=UTF-8" />
+			<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+			<meta http-equiv='X-UA-Compatible' content='IE=edge' />
+			<meta name='viewport' content='width=device-width, initial-scale=1' />
+
+			<title>INSTRUCTVO</title>
+
+			<!--CSS-->
+
+			<link rel="stylesheet" type="text/css" media="screen"
+				href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/pasoapaso.css" />
+
+			<!--Scripts-->
+			<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+				integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
+				crossorigin="anonymous"></script>
+
+
+		</h:head>
+
+
+		<h:body>
+
+
+			<section class="slider">
+
+				<div id="s1" class="item_slide s">
+					<div class="text_itemP">
+						<div class="text_headerP">
+							<h2>
+								TE DAMOS LA <br></br>BIENVENIDA A
+							</h2>
+						</div>
+						<div class="text_bodyP">
+							<h1>
+								SIR<strong>ETA</strong>
+							</h1>
+							<p>
+								<span>Hemos creado una serie de pasos <br></br> para que
+									puedas comenzar con SIRETA
+								</span>
+							</p>
+							<div class="text_footerP">
+								<button onclick="plusDivs(1)">SIGUIENTE</button>
+							</div>
+						</div>
+
+					</div>
+
+
+				</div>
+
+
+				<div class="item_steps  s">
+					<div class="text_itemS">
+						<div class="itemSheader">
+							<h2>
+								Sireta cuenta con un menú de <br></br>opciones práctico y
+								sencillo.
+							</h2>
+						</div>
+						<div class="itemSbody">
+							<h1>
+								MENÚ DE <br></br>OPCIONES
+							</h1>
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+					</div>
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/menu.png"  />
+						</div>
+						<button onclick="plusDivs(1)" style="right: 20px;">SIGUIENTE</button>
+ 
+					</div>
+
+				</div>
+
+				<div class="item_steps s"  style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>1</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>
+								Crear criterios y sub-criterios <br></br>de selección.
+							</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step1.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+													ATRAS</button>
+						
+						</div>
+					</div>
+
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>2</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>
+								Crear los tipos de costos a <br></br>asociar a las alternativas
+								de <br></br>selección.
+							</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step2.png"
+								width="700" />
+						</div>
+
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+					</div>
+
+				</div>
+
+
+				<div class="item_steps s" style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>3</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>
+								Crear los tipos de beneficios a <br></br>asociar a las
+								alternativas <br></br>de selección.
+							</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step3.png"
+								width="700" />
+						</div>
+							<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+					</div>
+
+				</div>
+
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>4</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Crear y configurar las alternativas de selección</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step4.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+
+					</div>
+
+				</div>
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>4</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Crear y configurar las alternativas de selección</h1>
+						</div>
+
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step42.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+					</div>
+
+				</div>
+
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>4</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Crear y configurar las alternativas de selección</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step43.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+
+					</div>
+
+				</div>
+
+				<div class="item_steps s" style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>5</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Crear proyectos, asociar criterios y alternativas</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step5.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+					</div>
+
+				</div>
+
+				<div class="item_steps s" style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>5</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Crear proyectos, asociar criterios y alternativas</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step52.png"
+								width="700" />
+						</div>
+							<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+						</div>
+
+				</div>
+
+				<div class="item_steps s" style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>5</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Crear proyectos, asociar criterios y alternativas</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step53.png"
+								width="700" />
+						</div>
+							<button style="left: 20px;" onclick="currentDiv(1)">
+														ATRAS</button>
+
+					</div>
+
+				</div>
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>6</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Realizar análisis jerárquico de criterios y alternativas</h1>
+						</div>
+							<button onclick="plusDivs(1)">SIGUIENTE</button>
+						</div>
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step6.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+						</div>
+
+				</div>
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>6</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Realizar análisis jerárquico de criterios y alternativas</h1>
+						</div>
+
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step62.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+
+
+					</div>
+
+				</div>
+
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>6</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Realizar análisis jerárquico de criterios y alternativas</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step63.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+
+
+					</div>
+
+				</div>
+
+				<div class="item_steps s" style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>7</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Realizar análisis de sensibilidad de costos</h1>
+						</div>
+						
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step7.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+					</div>
+
+				</div>
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>8</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Reportes – Priorización por análisis jerárquico</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step8.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+					</div>
+
+				</div>
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>8</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Reportes – Comparativa de alternativas</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step82.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+					</div>
+
+				</div>
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>8</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Reportes – Comparativa de alternativas</h1>
+						</div>
+
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step83.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+
+					</div>
+
+				</div>
+
+
+				<div class="item_steps s"
+					style="flex-direction: row-reverse; background-image: url(../images/Baner4.png);">
+
+					<div class="steps_titles">
+						<div class="step_title">
+							<h1>
+								PASO
+								<div>
+									<h2>8</h2>
+								</div>
+							</h1>
+						</div>
+						<div class="step_text">
+							<h1>Reportes – Comparativa de alternativas</h1>
+						</div>
+						<button onclick="plusDivs(1)">SIGUIENTE</button>
+
+
+					</div>
+
+
+
+
+					<div class="img_itemS">
+
+						<div class="items_content_img">
+							<p:graphicImage
+								value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/step84.png"
+								width="700" />
+						</div>
+						<button style="left: 20px;" onclick="currentDiv(1)">
+							ATRAS</button>
+
+
+
+					</div>
+
+				</div>
+
+			</section>
+
+
+
+			<script
+				src="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/js/pasoapaso.js"></script>
+
+		</h:body>
+
+
+
+	</ui:define>
+
+</ui:composition>
+
+</html>
+

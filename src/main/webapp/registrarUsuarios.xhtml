@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+	<meta name="content-type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>REGISTRO</title>
+
+	<!--CSS-->
+	<link rel="stylesheet"
+		href="https://use.fontawesome.com/releases/v5.4.1/css/all.css" />
+	<link rel="stylesheet" type="text/css" media="screen"
+		href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/registro.css" />
+	<link rel="stylesheet"
+		href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+		integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+		crossorigin="anonymous" />
+	
+
+
+</h:head>
+
+<h:body>
+
+	<section class="fondo">
+		<div class="overlay-img">
+
+			<div class="cajaP">
+				<div class="cajacontent">
+
+						<div class="content_header">
+							<label>REGISTRATE</label>
+							<p>
+								¿Ya tienes una cuenta? <span>Ingresa ya</span>
+							</p>
+							<br></br>
+							<br></br>
+							<br></br>
+						</div>
+						
+						<h:form prependId="true">
+						
+											
+						<p:growl id="msgGrowl" />
+						
+						<div class="content_body">
+						  
+							<div class="body_inputs">
+								<div class="inputdatos">
+									<i class="fas fa-user"></i>
+									<p:inputText id="txtNombre" placeholder="NOMBRE COMPLETO"
+										binding="#{usuariosRegistroView.txtNombre}"
+										style=" font-size: 0.9em;" size="40" required="true"
+										requiredMessage="El nombre es obligatorio" />
+
+								</div>
+									<div class="inputdatos">
+									<i class="far fa-envelope"></i>
+									<p:inputText id="txtCorreoElectronico"
+										style="font-size: 0.9em;"
+										binding="#{usuariosRegistroView.txtCorreoElectronico}"
+										required="true" size="40" placeholder="aaaa@gmail.com"
+										requiredMessage="El email es obligatorio"
+										validatorMessage="El Email no es valido">
+											<f:validateRegex
+								pattern="^[_A-Za-z0-9-\+]+(\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\.[A-Za-z0-9]+)*(\.[A-Za-z]{2,})$" />
+									<p:ajax listener="#{usuariosRegistroView.listener_txtLogin}" update="msgGrowl"/>
+									</p:inputText>
+								</div>
+								
+
+								
+								<div class="inputdatos">
+									<i class="fas fa-key"></i>
+									<p:password id="txtContrasena" redisplay="true" size="40"
+										 
+										placeholder="CONTRASEÑA"
+										value="#{usuariosRegistroView.contrasena}" required="true" />
+								</div>
+							</div>
+							<div class="body_inputs">
+							
+								<div class="inputdatos">
+									<i class="fas fa-phone"></i>
+									<p:inputMask id="txtTelefono" size="40"
+										binding="#{usuariosRegistroView.txtTelefono}"
+										placeholder="TELÉFONO" style="font-size: 0.9em;"
+										mask="999-9999999" required="false">
+									</p:inputMask>
+								</div>
+								<div class="inputdatos">
+									<i class="fas fa-user-cog"></i>
+									<p:inputText id="txtOficio" placeholder="OCUPACIÓN LABORAL"
+										style="font-size: 0.9em;" size="40" required="true"
+										binding="#{usuariosRegistroView.txtOficio}"
+										requiredMessage="El campo es obligatorio" />
+										
+										<p:outputLabel  style="visibility:hidden"/>
+								</div>
+								
+								<div >
+									<p:outputLabel  style="visibility:hidden"/>
+								</div>
+								<div >
+									<p:outputLabel  style="visibility:hidden"/>
+								</div>
+								
+							</div>
+
+						</div>
+						<div class="content_footer">
+							<p:commandButton styleClass="btn btn-info" value="REGISTRARSE"  process="@all"
+								action="#{usuariosRegistroView.action_save}" update="msgGrowl" resetValues="true" />
+					
+						</div>
+					</h:form>	
+					
+				</div>
+
+				<img id="hoja1" src="./images/hojas.svg" /> <img  id="hoja2" src="./images/hojas.svg" />
+			
+			<div class="cajatitulo">
+				<h1>CREA UNA CUENTA GRATIS</h1>
+				<i class="fas fa-tint"></i>
+			</div>
+
+			</div>
+			
+		</div>
+
+
+
+	</section>
+
+</h:body>
+
+
+</html>

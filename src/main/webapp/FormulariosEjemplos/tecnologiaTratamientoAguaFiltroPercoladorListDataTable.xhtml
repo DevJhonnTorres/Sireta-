@@ -1,0 +1,320 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+	<h:head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+	</h:head>
+
+	<h:body>
+		  <ui:composition template="/WEB-INF/facelets/template.xhtml">	
+		 
+		 	<ui:define name="body">	
+				<f:view>
+					<p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()"/>               
+					<p:dialog modal="true" widgetVar="statusDialog" header="Loading"  draggable="false" closable="false">  
+   						<p:graphicImage value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/ajaxloadingbar.gif" />   
+					</p:dialog>
+					
+					<!-- Expired session -->
+					<p:idleMonitor onactive="PF('sessionTimeOutDialog').show();" timeout="#{session.maxInactiveInterval * 1000}" />
+					<p:dialog modal="true" widgetVar="sessionTimeOutDialog" header="Expired session"  draggable="false" closable="false">  
+	   					<h:outputText value="The session is finished" />
+	                 	<input id="confirmBackToLogin" 
+	                 		type="button" 
+	                 		value="Sign in"
+	                    	onclick="window.location='#{facesContext.externalContext.requestContextPath}/index.jsp';" />   
+					</p:dialog>
+					
+		  		 
+					<p:dialog id="dialogTecnologiaTratamientoAguaFiltroPercolador" appendTo="@(body)" draggable="true"
+						closable="false" visible="#{tecnologiaTratamientoAguaFiltroPercoladorView.showDialog}" resizable="false"
+						modal="true" width="500">
+						<h:form id="formDialog">
+							<p:messages id="msg" />
+							<p:panel id="panelTecnologiaTratamientoAguaFiltroPercolador" header="TecnologiaTratamientoAguaFiltroPercolador">							
+							    <h:panelGrid columns="2" id="panelGrid" >
+																		 <h:outputText id="msgTecnologiaTratamientoAguaId" value="TecnologiaTratamientoAguaId"/>
+									 <p:inputText id="txtTecnologiaTratamientoAguaId" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtTecnologiaTratamientoAguaId}">
+									 <p:ajax update=":dialogTecnologiaTratamientoAguaFiltroPercolador" listener="#{tecnologiaTratamientoAguaFiltroPercoladorView.listener_txtId}"/>
+									 </p:inputText>	
+																											
+																		<h:outputText id="msgAlternativaStaId" value=" AlternativaStaId"/>
+									<p:inputText id="txtAlternativaStaId" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtAlternativaStaId}"/>
+																		<h:outputText id="msgApdcColiformesFecalesPercapitaUfchabdia" value=" ApdcColiformesFecalesPercapitaUfchabdia"/>
+									<p:inputText id="txtApdcColiformesFecalesPercapitaUfchabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcColiformesFecalesPercapitaUfchabdia}"/>
+																		<h:outputText id="msgApdcDbo5PercapitaKghabdia" value=" ApdcDbo5PercapitaKghabdia"/>
+									<p:inputText id="txtApdcDbo5PercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcDbo5PercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcDqoPercapitaKghabdia" value=" ApdcDqoPercapitaKghabdia"/>
+									<p:inputText id="txtApdcDqoPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcDqoPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcEcoliPercapitaUfchabdia" value=" ApdcEcoliPercapitaUfchabdia"/>
+									<p:inputText id="txtApdcEcoliPercapitaUfchabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcEcoliPercapitaUfchabdia}"/>
+																		<h:outputText id="msgApdcHuevosHelmintosPercapitaHuevosl" value=" ApdcHuevosHelmintosPercapitaHuevosl"/>
+									<p:inputText id="txtApdcHuevosHelmintosPercapitaHuevosl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcHuevosHelmintosPercapitaHuevosl}"/>
+																		<h:outputText id="msgApdcNitrogenoTotalPercapitaKghabdia" value=" ApdcNitrogenoTotalPercapitaKghabdia"/>
+									<p:inputText id="txtApdcNitrogenoTotalPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcNitrogenoTotalPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcSstPercapitaKghabdia" value=" ApdcSstPercapitaKghabdia"/>
+									<p:inputText id="txtApdcSstPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcSstPercapitaKghabdia}"/>
+																		<h:outputText id="msgApdcSulfatosPercapitaKghabdia" value=" ApdcSulfatosPercapitaKghabdia"/>
+									<p:inputText id="txtApdcSulfatosPercapitaKghabdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtApdcSulfatosPercapitaKghabdia}"/>
+																		<h:outputText id="msgCalculoAreaFinal" value=" CalculoAreaFinal"/>
+									<p:inputText id="txtCalculoAreaFinal" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCalculoAreaFinal}"/>
+																		<h:outputText id="msgCaudalMaximoDiario" value=" CaudalMaximoDiario"/>
+									<p:inputText id="txtCaudalMaximoDiario" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCaudalMaximoDiario}"/>
+																		<h:outputText id="msgCaudalMaximoHorario" value=" CaudalMaximoHorario"/>
+									<p:inputText id="txtCaudalMaximoHorario" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCaudalMaximoHorario}"/>
+																		<h:outputText id="msgCaudalMaximoMensual" value=" CaudalMaximoMensual"/>
+									<p:inputText id="txtCaudalMaximoMensual" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCaudalMaximoMensual}"/>
+																		<h:outputText id="msgCcddDbo5AfluenteKgdia" value=" CcddDbo5AfluenteKgdia"/>
+									<p:inputText id="txtCcddDbo5AfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCcddDbo5AfluenteKgdia}"/>
+																		<h:outputText id="msgCcddDqoAfluenteKgdia" value=" CcddDqoAfluenteKgdia"/>
+									<p:inputText id="txtCcddDqoAfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCcddDqoAfluenteKgdia}"/>
+																		<h:outputText id="msgCcddSstAfluenteKgdia" value=" CcddSstAfluenteKgdia"/>
+									<p:inputText id="txtCcddSstAfluenteKgdia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCcddSstAfluenteKgdia}"/>
+																		<h:outputText id="msgCcddTaTemperaturaAmbienteoc" value=" CcddTaTemperaturaAmbienteoc"/>
+									<p:inputText id="txtCcddTaTemperaturaAmbienteoc" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCcddTaTemperaturaAmbienteoc}"/>
+																		<h:outputText id="msgCcddTitemperaturaAfluenteoc" value=" CcddTitemperaturaAfluenteoc"/>
+									<p:inputText id="txtCcddTitemperaturaAfluenteoc" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCcddTitemperaturaAfluenteoc}"/>
+																		<h:outputText id="msgCdaColiformesFecalesUfc100ml" value=" CdaColiformesFecalesUfc100ml"/>
+									<p:inputText id="txtCdaColiformesFecalesUfc100ml" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaColiformesFecalesUfc100ml}"/>
+																		<h:outputText id="msgCdaDbomgl" value=" CdaDbomgl"/>
+									<p:inputText id="txtCdaDbomgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaDbomgl}"/>
+																		<h:outputText id="msgCdaDqomlg" value=" CdaDqomlg"/>
+									<p:inputText id="txtCdaDqomlg" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaDqomlg}"/>
+																		<h:outputText id="msgCdaEcoliUfc100Ml" value=" CdaEcoliUfc100Ml"/>
+									<p:inputText id="txtCdaEcoliUfc100Ml" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaEcoliUfc100Ml}"/>
+																		<h:outputText id="msgCdaHuevosDeHelmintosHuevoslitro" value=" CdaHuevosDeHelmintosHuevoslitro"/>
+									<p:inputText id="txtCdaHuevosDeHelmintosHuevoslitro" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaHuevosDeHelmintosHuevoslitro}"/>
+																		<h:outputText id="msgCdaNitrogenoTotalmgl" value=" CdaNitrogenoTotalmgl"/>
+									<p:inputText id="txtCdaNitrogenoTotalmgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaNitrogenoTotalmgl}"/>
+																		<h:outputText id="msgCdaPh" value=" CdaPh"/>
+									<p:inputText id="txtCdaPh" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaPh}"/>
+																		<h:outputText id="msgCdaSstmgl" value=" CdaSstmgl"/>
+									<p:inputText id="txtCdaSstmgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaSstmgl}"/>
+																		<h:outputText id="msgCdaSulfatosmgl" value=" CdaSulfatosmgl"/>
+									<p:inputText id="txtCdaSulfatosmgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaSulfatosmgl}"/>
+																		<h:outputText id="msgCdaTemperatura" value=" CdaTemperatura"/>
+									<p:inputText id="txtCdaTemperatura" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCdaTemperatura}"/>
+																		<h:outputText id="msgCompania" value=" Compania"/>
+									<p:inputText id="txtCompania" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtCompania}"/>
+																		<h:outputText id="msgDdAniocenso" value=" DdAniocenso"/>
+									<p:inputText id="txtDdAniocenso" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdAniocenso}"/>
+																		<h:outputText id="msgDdAreaComercial" value=" DdAreaComercial"/>
+									<p:inputText id="txtDdAreaComercial" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdAreaComercial}"/>
+																		<h:outputText id="msgDdAreaIndustrial" value=" DdAreaIndustrial"/>
+									<p:inputText id="txtDdAreaIndustrial" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdAreaIndustrial}"/>
+																		<h:outputText id="msgDdAreaInfiltracionHas" value=" DdAreaInfiltracionHas"/>
+									<p:inputText id="txtDdAreaInfiltracionHas" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdAreaInfiltracionHas}"/>
+																		<h:outputText id="msgDdAreaInstitucionales" value=" DdAreaInstitucionales"/>
+									<p:inputText id="txtDdAreaInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdAreaInstitucionales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesComerciales" value=" DdCaudalDeAguasResidualesComerciales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesComerciales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCaudalDeAguasResidualesComerciales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesDomesticas" value=" DdCaudalDeAguasResidualesDomesticas"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesDomesticas" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCaudalDeAguasResidualesDomesticas}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesIndustriales" value=" DdCaudalDeAguasResidualesIndustriales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesIndustriales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCaudalDeAguasResidualesIndustriales}"/>
+																		<h:outputText id="msgDdCaudalDeAguasResidualesInstitucionales" value=" DdCaudalDeAguasResidualesInstitucionales"/>
+									<p:inputText id="txtDdCaudalDeAguasResidualesInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCaudalDeAguasResidualesInstitucionales}"/>
+																		<h:outputText id="msgDdCaudalDeInfiltracionLs" value=" DdCaudalDeInfiltracionLs"/>
+									<p:inputText id="txtDdCaudalDeInfiltracionLs" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCaudalDeInfiltracionLs}"/>
+																		<h:outputText id="msgDdCaudalTotalDeAguasResiduales" value=" DdCaudalTotalDeAguasResiduales"/>
+									<p:inputText id="txtDdCaudalTotalDeAguasResiduales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCaudalTotalDeAguasResiduales}"/>
+																		<h:outputText id="msgDdCenso2018" value=" DdCenso2018"/>
+									<p:inputText id="txtDdCenso2018" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCenso2018}"/>
+																		<h:outputText id="msgDdCoberturaDeAlcantarillado" value=" DdCoberturaDeAlcantarillado"/>
+									<p:inputText id="txtDdCoberturaDeAlcantarillado" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdCoberturaDeAlcantarillado}"/>
+																		<h:outputText id="msgDdDotacionNeta" value=" DdDotacionNeta"/>
+									<p:inputText id="txtDdDotacionNeta" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdDotacionNeta}"/>
+																		<h:outputText id="msgDdFactorDeRetorno" value=" DdFactorDeRetorno"/>
+									<p:inputText id="txtDdFactorDeRetorno" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdFactorDeRetorno}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesComerciales" value=" DdFactorProduccionDeAguasResidualesComerciales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesComerciales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdFactorProduccionDeAguasResidualesComerciales}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesIndustriales" value=" DdFactorProduccionDeAguasResidualesIndustriales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesIndustriales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdFactorProduccionDeAguasResidualesIndustriales}"/>
+																		<h:outputText id="msgDdFactorProduccionDeAguasResidualesInstitucionales" value=" DdFactorProduccionDeAguasResidualesInstitucionales"/>
+									<p:inputText id="txtDdFactorProduccionDeAguasResidualesInstitucionales" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdFactorProduccionDeAguasResidualesInstitucionales}"/>
+																		<h:outputText id="msgDdInfiltracionLshas" value=" DdInfiltracionLshas"/>
+									<p:inputText id="txtDdInfiltracionLshas" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdInfiltracionLshas}"/>
+																		<h:outputText id="msgDdMunicipio" value=" DdMunicipio"/>
+									<p:inputText id="txtDdMunicipio" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdMunicipio}"/>
+																		<h:outputText id="msgDdNumeroDeHabitantesPorVivienda" value=" DdNumeroDeHabitantesPorVivienda"/>
+									<p:inputText id="txtDdNumeroDeHabitantesPorVivienda" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdNumeroDeHabitantesPorVivienda}"/>
+																		<h:outputText id="msgDdNumeroDeUsuarios" value=" DdNumeroDeUsuarios"/>
+									<p:inputText id="txtDdNumeroDeUsuarios" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdNumeroDeUsuarios}"/>
+																		<h:outputText id="msgDdPeriodoDeDisenio" value=" DdPeriodoDeDisenio"/>
+									<p:inputText id="txtDdPeriodoDeDisenio" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdPeriodoDeDisenio}"/>
+																		<h:outputText id="msgDdPlanta" value=" DdPlanta"/>
+									<p:inputText id="txtDdPlanta" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdPlanta}"/>
+																		<h:outputText id="msgDdPoblacionActual" value=" DdPoblacionActual"/>
+									<p:inputText id="txtDdPoblacionActual" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdPoblacionActual}"/>
+																		<h:outputText id="msgDdPoblacionEsperada" value=" DdPoblacionEsperada"/>
+									<p:inputText id="txtDdPoblacionEsperada" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdPoblacionEsperada}"/>
+																		<h:outputText id="msgDdQmedioLs" value=" DdQmedioLs"/>
+									<p:inputText id="txtDdQmedioLs" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdQmedioLs}"/>
+																		<h:outputText id="msgDdTasaGeometrica" value=" DdTasaGeometrica"/>
+									<p:inputText id="txtDdTasaGeometrica" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdTasaGeometrica}"/>
+																		<h:outputText id="msgDdcCaudalDeCadaReactor" value=" DdcCaudalDeCadaReactor"/>
+									<p:inputText id="txtDdcCaudalDeCadaReactor" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcCaudalDeCadaReactor}"/>
+																		<h:outputText id="msgDdcCaudalDeDiseniols" value=" DdcCaudalDeDiseniols"/>
+									<p:inputText id="txtDdcCaudalDeDiseniols" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcCaudalDeDiseniols}"/>
+																		<h:outputText id="msgDdcCaudalMaximols" value=" DdcCaudalMaximols"/>
+									<p:inputText id="txtDdcCaudalMaximols" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcCaudalMaximols}"/>
+																		<h:outputText id="msgDdcCaudalMediols" value=" DdcCaudalMediols"/>
+									<p:inputText id="txtDdcCaudalMediols" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcCaudalMediols}"/>
+																		<h:outputText id="msgDdcDboMgl" value=" DdcDboMgl"/>
+									<p:inputText id="txtDdcDboMgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcDboMgl}"/>
+																		<h:outputText id="msgDdcDqoMgl" value=" DdcDqoMgl"/>
+									<p:inputText id="txtDdcDqoMgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcDqoMgl}"/>
+																		<h:outputText id="msgDdcNumeroDeUnidades" value=" DdcNumeroDeUnidades"/>
+									<p:inputText id="txtDdcNumeroDeUnidades" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcNumeroDeUnidades}"/>
+																		<h:outputText id="msgDdcSstMgl" value=" DdcSstMgl"/>
+									<p:inputText id="txtDdcSstMgl" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDdcSstMgl}"/>
+																		<h:outputText id="msgDistanciaLinderosParaarea" value=" DistanciaLinderosParaarea"/>
+									<p:inputText id="txtDistanciaLinderosParaarea" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtDistanciaLinderosParaarea}"/>
+																		<h:outputText id="msgEstado" value=" Estado"/>
+									<p:inputText id="txtEstado" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtEstado}"/>
+																		<h:outputText id="msgFmd" value=" Fmd"/>
+									<p:inputText id="txtFmd" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFmd}"/>
+																		<h:outputText id="msgFmdCalcu" value=" FmdCalcu"/>
+									<p:inputText id="txtFmdCalcu" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFmdCalcu}"/>
+																		<h:outputText id="msgFmh" value=" Fmh"/>
+									<p:inputText id="txtFmh" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFmh}"/>
+																		<h:outputText id="msgFmhCalcu" value=" FmhCalcu"/>
+									<p:inputText id="txtFmhCalcu" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFmhCalcu}"/>
+																		<h:outputText id="msgFmm" value=" Fmm"/>
+									<p:inputText id="txtFmm" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFmm}"/>
+																		<h:outputText id="msgFmmCalcu" value=" FmmCalcu"/>
+									<p:inputText id="txtFmmCalcu" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFmmCalcu}"/>
+																		<h:outputText id="msgFpercoladorAlturaFalsoFondo" value=" FpercoladorAlturaFalsoFondo"/>
+									<p:inputText id="txtFpercoladorAlturaFalsoFondo" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorAlturaFalsoFondo}"/>
+																		<h:outputText id="msgFpercoladorAreaRequeridaParaRemocionDeseadaEnElFiltro" value=" FpercoladorAreaRequeridaParaRemocionDeseadaEnElFiltro"/>
+									<p:inputText id="txtFpercoladorAreaRequeridaParaRemocionDeseadaEnElFiltro" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorAreaRequeridaParaRemocionDeseadaEnElFiltro}"/>
+																		<h:outputText id="msgFpercoladorCargaHidraulicaAplicadaLM2Min" value=" FpercoladorCargaHidraulicaAplicadaLM2Min"/>
+									<p:inputText id="txtFpercoladorCargaHidraulicaAplicadaLM2Min" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorCargaHidraulicaAplicadaLM2Min}"/>
+																		<h:outputText id="msgFpercoladorCargaOrganicaAplicadaKgdbo5M3" value=" FpercoladorCargaOrganicaAplicadaKgdbo5M3"/>
+									<p:inputText id="txtFpercoladorCargaOrganicaAplicadaKgdbo5M3" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorCargaOrganicaAplicadaKgdbo5M3}"/>
+																		<h:outputText id="msgFpercoladorCargaOrganicaUnidadKgdbo5M3Dia" value=" FpercoladorCargaOrganicaUnidadKgdbo5M3Dia"/>
+									<p:inputText id="txtFpercoladorCargaOrganicaUnidadKgdbo5M3Dia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorCargaOrganicaUnidadKgdbo5M3Dia}"/>
+																		<h:outputText id="msgFpercoladorCaudalPorUnidadDeTratamiento" value=" FpercoladorCaudalPorUnidadDeTratamiento"/>
+									<p:inputText id="txtFpercoladorCaudalPorUnidadDeTratamiento" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorCaudalPorUnidadDeTratamiento}"/>
+																		<h:outputText id="msgFpercoladorColiformesFecalesUfc100Ml" value=" FpercoladorColiformesFecalesUfc100Ml"/>
+									<p:inputText id="txtFpercoladorColiformesFecalesUfc100Ml" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorColiformesFecalesUfc100Ml}"/>
+																		<h:outputText id="msgFpercoladorDbo5AfluenteKgDia" value=" FpercoladorDbo5AfluenteKgDia"/>
+									<p:inputText id="txtFpercoladorDbo5AfluenteKgDia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDbo5AfluenteKgDia}"/>
+																		<h:outputText id="msgFpercoladorDbo5EfluenteMgL" value=" FpercoladorDbo5EfluenteMgL"/>
+									<p:inputText id="txtFpercoladorDbo5EfluenteMgL" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDbo5EfluenteMgL}"/>
+																		<h:outputText id="msgFpercoladorDboMgL" value=" FpercoladorDboMgL"/>
+									<p:inputText id="txtFpercoladorDboMgL" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDboMgL}"/>
+																		<h:outputText id="msgFpercoladorDiametroM" value=" FpercoladorDiametroM"/>
+									<p:inputText id="txtFpercoladorDiametroM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDiametroM}"/>
+																		<h:outputText id="msgFpercoladorDimensionAlturaUtilM" value=" FpercoladorDimensionAlturaUtilM"/>
+									<p:inputText id="txtFpercoladorDimensionAlturaUtilM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDimensionAlturaUtilM}"/>
+																		<h:outputText id="msgFpercoladorDqoAfluenteKgDia" value=" FpercoladorDqoAfluenteKgDia"/>
+									<p:inputText id="txtFpercoladorDqoAfluenteKgDia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDqoAfluenteKgDia}"/>
+																		<h:outputText id="msgFpercoladorDqoMgL" value=" FpercoladorDqoMgL"/>
+									<p:inputText id="txtFpercoladorDqoMgL" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorDqoMgL}"/>
+																		<h:outputText id="msgFpercoladorEColiUfc100Ml" value=" FpercoladorEColiUfc100Ml"/>
+									<p:inputText id="txtFpercoladorEColiUfc100Ml" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorEColiUfc100Ml}"/>
+																		<h:outputText id="msgFpercoladorEspesorDeLosaIntermediaM" value=" FpercoladorEspesorDeLosaIntermediaM"/>
+									<p:inputText id="txtFpercoladorEspesorDeLosaIntermediaM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorEspesorDeLosaIntermediaM}"/>
+																		<h:outputText id="msgFpercoladorEspesorDeLosaM" value=" FpercoladorEspesorDeLosaM"/>
+									<p:inputText id="txtFpercoladorEspesorDeLosaM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorEspesorDeLosaM}"/>
+																		<h:outputText id="msgFpercoladorEspesorDeMurosM" value=" FpercoladorEspesorDeMurosM"/>
+									<p:inputText id="txtFpercoladorEspesorDeMurosM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorEspesorDeMurosM}"/>
+																		<h:outputText id="msgFpercoladorFactorDeRecirculacion" value=" FpercoladorFactorDeRecirculacion"/>
+									<p:inputText id="txtFpercoladorFactorDeRecirculacion" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorFactorDeRecirculacion}"/>
+																		<h:outputText id="msgFpercoladorFiltroAlturaDeExcavacionM" value=" FpercoladorFiltroAlturaDeExcavacionM"/>
+									<p:inputText id="txtFpercoladorFiltroAlturaDeExcavacionM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorFiltroAlturaDeExcavacionM}"/>
+																		<h:outputText id="msgFpercoladorFiltroAlturaDeLechoM" value=" FpercoladorFiltroAlturaDeLechoM"/>
+									<p:inputText id="txtFpercoladorFiltroAlturaDeLechoM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorFiltroAlturaDeLechoM}"/>
+																		<h:outputText id="msgFpercoladorFiltroAlturaTotalM" value=" FpercoladorFiltroAlturaTotalM"/>
+									<p:inputText id="txtFpercoladorFiltroAlturaTotalM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorFiltroAlturaTotalM}"/>
+																		<h:outputText id="msgFpercoladorFiltroDiametroM" value=" FpercoladorFiltroDiametroM"/>
+									<p:inputText id="txtFpercoladorFiltroDiametroM" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorFiltroDiametroM}"/>
+																		<h:outputText id="msgFpercoladorHuevosDeHelmintosHuevosLitro" value=" FpercoladorHuevosDeHelmintosHuevosLitro"/>
+									<p:inputText id="txtFpercoladorHuevosDeHelmintosHuevosLitro" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorHuevosDeHelmintosHuevosLitro}"/>
+																		<h:outputText id="msgFpercoladorKA20EnFuncionDeLaAlturaAdoptada" value=" FpercoladorKA20EnFuncionDeLaAlturaAdoptada"/>
+									<p:inputText id="txtFpercoladorKA20EnFuncionDeLaAlturaAdoptada" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorKA20EnFuncionDeLaAlturaAdoptada}"/>
+																		<h:outputText id="msgFpercoladorKATemperaturaDeDiseno" value=" FpercoladorKATemperaturaDeDiseno"/>
+									<p:inputText id="txtFpercoladorKATemperaturaDeDiseno" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorKATemperaturaDeDiseno}"/>
+																		<h:outputText id="msgFpercoladorNitogenoTotalMgL" value=" FpercoladorNitogenoTotalMgL"/>
+									<p:inputText id="txtFpercoladorNitogenoTotalMgL" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorNitogenoTotalMgL}"/>
+																		<h:outputText id="msgFpercoladorNumeroDeUnidades" value=" FpercoladorNumeroDeUnidades"/>
+									<p:inputText id="txtFpercoladorNumeroDeUnidades" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorNumeroDeUnidades}"/>
+																		<h:outputText id="msgFpercoladorPorcRemocionReqFiltroPercolador" value=" FpercoladorPorcRemocionReqFiltroPercolador"/>
+									<p:inputText id="txtFpercoladorPorcRemocionReqFiltroPercolador" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorPorcRemocionReqFiltroPercolador}"/>
+																		<h:outputText id="msgFpercoladorProduccionDeLodosKgDia" value=" FpercoladorProduccionDeLodosKgDia"/>
+									<p:inputText id="txtFpercoladorProduccionDeLodosKgDia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorProduccionDeLodosKgDia}"/>
+																		<h:outputText id="msgFpercoladorProfundidad" value=" FpercoladorProfundidad"/>
+									<p:inputText id="txtFpercoladorProfundidad" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorProfundidad}"/>
+																		<h:outputText id="msgFpercoladorQLS" value=" FpercoladorQLS"/>
+									<p:inputText id="txtFpercoladorQLS" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorQLS}"/>
+																		<h:outputText id="msgFpercoladorSstAfluenteKgDia" value=" FpercoladorSstAfluenteKgDia"/>
+									<p:inputText id="txtFpercoladorSstAfluenteKgDia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorSstAfluenteKgDia}"/>
+																		<h:outputText id="msgFpercoladorSstMgL" value=" FpercoladorSstMgL"/>
+									<p:inputText id="txtFpercoladorSstMgL" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorSstMgL}"/>
+																		<h:outputText id="msgFpercoladorSulfatosMgL" value=" FpercoladorSulfatosMgL"/>
+									<p:inputText id="txtFpercoladorSulfatosMgL" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorSulfatosMgL}"/>
+																		<h:outputText id="msgFpercoladorTemperaturaC" value=" FpercoladorTemperaturaC"/>
+									<p:inputText id="txtFpercoladorTemperaturaC" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorTemperaturaC}"/>
+																		<h:outputText id="msgFpercoladorVolumenRequeridoDeMedioFiltranteM3" value=" FpercoladorVolumenRequeridoDeMedioFiltranteM3"/>
+									<p:inputText id="txtFpercoladorVolumenRequeridoDeMedioFiltranteM3" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFpercoladorVolumenRequeridoDeMedioFiltranteM3}"/>
+																		<h:outputText id="msgPorcenAdministracion" value=" PorcenAdministracion"/>
+									<p:inputText id="txtPorcenAdministracion" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtPorcenAdministracion}"/>
+																		<h:outputText id="msgPorcenImprevistos" value=" PorcenImprevistos"/>
+									<p:inputText id="txtPorcenImprevistos" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtPorcenImprevistos}"/>
+																		<h:outputText id="msgPorcenIvaSobreUtilidad" value=" PorcenIvaSobreUtilidad"/>
+									<p:inputText id="txtPorcenIvaSobreUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtPorcenIvaSobreUtilidad}"/>
+																		<h:outputText id="msgPorcenUtilidad" value=" PorcenUtilidad"/>
+									<p:inputText id="txtPorcenUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtPorcenUtilidad}"/>
+																		<h:outputText id="msgSubtotalCostoOcv" value=" SubtotalCostoOcv"/>
+									<p:inputText id="txtSubtotalCostoOcv" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalCostoOcv}"/>
+																		<h:outputText id="msgSubtotalCostoOcvAdministracion" value=" SubtotalCostoOcvAdministracion"/>
+									<p:inputText id="txtSubtotalCostoOcvAdministracion" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalCostoOcvAdministracion}"/>
+																		<h:outputText id="msgSubtotalCostoOcvImprevistos" value=" SubtotalCostoOcvImprevistos"/>
+									<p:inputText id="txtSubtotalCostoOcvImprevistos" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalCostoOcvImprevistos}"/>
+																		<h:outputText id="msgSubtotalCostoOcvIvaEquipos" value=" SubtotalCostoOcvIvaEquipos"/>
+									<p:inputText id="txtSubtotalCostoOcvIvaEquipos" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalCostoOcvIvaEquipos}"/>
+																		<h:outputText id="msgSubtotalCostoOcvIvaSobreUtilidad" value=" SubtotalCostoOcvIvaSobreUtilidad"/>
+									<p:inputText id="txtSubtotalCostoOcvIvaSobreUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalCostoOcvIvaSobreUtilidad}"/>
+																		<h:outputText id="msgSubtotalCostoOcvUtilidad" value=" SubtotalCostoOcvUtilidad"/>
+									<p:inputText id="txtSubtotalCostoOcvUtilidad" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalCostoOcvUtilidad}"/>
+																		<h:outputText id="msgSubtotalRecursos" value=" SubtotalRecursos"/>
+									<p:inputText id="txtSubtotalRecursos" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtSubtotalRecursos}"/>
+																		<h:outputText id="msgTipoTecnologia" value=" TipoTecnologia"/>
+									<p:inputText id="txtTipoTecnologia" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtTipoTecnologia}"/>
+																		<h:outputText id="msgTotalCostoOcvPrimerAnio" value=" TotalCostoOcvPrimerAnio"/>
+									<p:inputText id="txtTotalCostoOcvPrimerAnio" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtTotalCostoOcvPrimerAnio}"/>
+																		<h:outputText id="msgTotalCostoOcvPrimerProyectado" value=" TotalCostoOcvPrimerProyectado"/>
+									<p:inputText id="txtTotalCostoOcvPrimerProyectado" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtTotalCostoOcvPrimerProyectado}"/>
+																		<h:outputText id="msgUsuarioDigitacion" value=" UsuarioDigitacion"/>
+									<p:inputText id="txtUsuarioDigitacion" disabled="true" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtUsuarioDigitacion}"/>
+																		
+																													<h:outputText id="msgFechaCreacion" value=" FechaCreacion"/>
+																				<p:calendar showOn="button" navigator="true" locale="en" 
+										binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFechaCreacion}" >
+										<p:ajax event="dateSelect" listener="#{tecnologiaTratamientoAguaFiltroPercoladorView.listener_txtFechaCreacion}" />
+										</p:calendar>
+																				<h:outputText id="msgFechaModificacion" value=" FechaModificacion"/>
+																				<p:calendar showOn="button" navigator="true" locale="en" 
+										binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.txtFechaModificacion}" >
+										<p:ajax event="dateSelect" listener="#{tecnologiaTratamientoAguaFiltroPercoladorView.listener_txtFechaModificacion}" />
+										</p:calendar>
+																										    </h:panelGrid>
+							</p:panel>						   
+							<p:panel id="panelBotones">
+								<div align="center">					
+									<p:commandButton id="btnSave" binding="#{tecnologiaTratamientoAguaFiltroPercoladorView.btnSave}" value="Save" action="#{tecnologiaTratamientoAguaFiltroPercoladorView.action_save()}" update=":dialogTecnologiaTratamientoAguaFiltroPercolador :frm:panelDataTableTecnologiaTratamientoAguaFiltroPercolador" />
+									<p:commandButton id="btnClear" value="Clear" action="#{tecnologiaTratamientoAguaFiltroPercoladorView.action_clear()}" update=":dialogTecnologiaTratamientoAguaFiltroPercolador" />
+									<p:commandButton id="btnExit" value="Exit" action="#{tecnologiaTratamientoAguaFiltroPercoladorView.action_closeDialog()}" update=":dialogTecnologiaTratamientoAguaFiltroPercolador" />
+								</div>
+							</p:panel>					
+						</h:form>
+					</p:dialog>
+				</f:view>
+			</ui:define>		
+		</ui:composition>	
+	</h:body>	
+</html>	

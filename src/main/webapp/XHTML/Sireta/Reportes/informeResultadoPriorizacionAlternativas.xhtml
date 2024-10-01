@@ -1,0 +1,125 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Reportes" url="#" />
+			    <p:menuitem value="Priorización por análisis jerárquico" url="#" />
+			</p:breadCrumb>
+		<h:form id="frm">
+
+			<p:panel id="panelDataTable"
+				header="Informe: Resultado de priorización Alternativas">
+				<p:growl id="growl" showDetail="true" sticky="true" />
+
+				<p:panelGrid>
+					<p:row>
+						
+
+
+						<p:column>
+							<h:panelGrid columns="1">
+
+								<p:outputLabel for="txtProyectoId"
+									value="Proyecto:" style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtProyectoId" effect="fade"
+									style="font-size: 0.9em; " filter="true"
+									filterMatchMode="contains"
+									binding="#{informeResultadoEvalAlternativasView.txtProyectoId}"
+									required="false" requiredMessage="Seleccione una ciudad">
+									
+									<f:selectItems value="#{informeResultadoEvalAlternativasView.selectItemProyecto}" />
+								</p:selectOneMenu>
+
+							</h:panelGrid>
+						</p:column>
+
+						
+
+						<p:column>
+							<h:panelGrid columns="2">
+
+
+								<p:commandButton id="btnConsultar" value="Generar reporte" 
+									icon="ui-icon-newwin"
+									action="#{informeResultadoEvalAlternativasView.pr_consulta_priorizacion_alternativa_resumen}"
+									update="growl, frm, txtTotalAlternativas" process="@all" partialSubmit="true" />
+							</h:panelGrid>
+						</p:column>
+					</p:row>
+				</p:panelGrid>
+			</p:panel>
+
+
+			<p:panel id="panelDataTablereporte" header="Alternativas">
+				<p:growl id="men" />
+				<p:dataTable value="#{informeResultadoEvalAlternativasView.data}" 
+					var="reporte" id="tbl" paginator="true" rows="5">
+					
+					<p:column headerText="Alternativa" width="200" 
+						style=" font-size: 1em; background-color:#{reporte.color}; font-weight:bold">
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.nom_alternativa}"  />
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.nom_alternativa}" readonly="true" />
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+					
+					<p:column headerText="Priorización" width="120"
+						style=" font-size: 1em; background-color:#{reporte.color}; font-weight:bold"  >
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.priorizacionAlternativa}"  >
+									<f:convertNumber pattern="#0.00"></f:convertNumber>
+									</h:outputText>
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.priorizacionAlternativa}" readonly="true" >
+									<f:convertNumber pattern="#0.00"></f:convertNumber>
+								 </h:inputText>
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+					
+					<p:column headerText="Preferencia" width="120"
+						style=" font-size: 1em; background-color:#{reporte.color}; font-weight:bold"  >
+						<p:cellEditor>
+							<f:facet name="output">
+								<h:outputText value="#{reporte.valoracion}"  >
+									<f:convertNumber pattern="#0.00"></f:convertNumber>
+									</h:outputText>
+							</f:facet>
+							<f:facet name="input">
+								<h:inputText value="#{reporte.valoracion}" readonly="true" >
+									<f:convertNumber pattern="#0.00"></f:convertNumber>
+								 </h:inputText>
+							</f:facet>
+						</p:cellEditor>
+					</p:column>
+					
+					
+					
+
+
+				</p:dataTable>
+			</p:panel>
+
+			<p:panel id="panelBoton">
+				<p:panelGrid columns="2">
+					<h:outputText for="txtTotalAlternativas" value=" Total alternativas evaluadas" />
+					<p:inputText id="txtTotalAlternativas" readonly="true"
+						binding="#{informeResultadoEvalAlternativasView.txtTotalAlternativas}" />
+
+				</p:panelGrid>
+			</p:panel>
+		</h:form>
+	</ui:define>
+</ui:composition>

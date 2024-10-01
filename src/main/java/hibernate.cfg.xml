@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+"-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+	<session-factory>
+
+		<!-- SQL dialect -->
+
+		<property name='hibernate.dialect'>org.hibernate.dialect.MySQLDialect</property>
+		<property name="hibernate.connection.driver_class">org.mariadb.jdbc.Driver</property>
+		<property name='connection.url'>jdbc:mariadb://localhost:3306/bdsireta</property>
+		<property name='connection.username'>arcosoft</property>
+		<property name='connection.password'>arcosoft</property>
+		<property name="hibernate.show_sql">false</property>
+		<property name="hibernate.generate_statistics">false</property>
+		<property name="hibernate.bytecode.use_reflection_optimizer">false</property>
+
+		<!-- enable second level cache and query cache <property name="hibernate.cache.use_second_level_cache">false</property> 
+			<property name="hibernate.cache.region.factory_class">org.hibernate.cache.ehcache.SingletonEhCacheRegionFactory</property> -->
+		<!-- <property name="hibernate.cache.region.factory_class">net.sf.ehcache.hibernate.EhCacheRegionFactory</property> -->
+
+		<!-- <property name="hibernate.cache.use_query_cache">false</property> 
+			<property name="net.sf.ehcache.configurationResourceName">/myehcache.xml</property> -->
+
+
+		<!-- Mejorando la carga de consultas a la BD -->
+
+		<mapping resource="co/com/arcosoft/modelo/ItemsMenu.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/GroupAuthorities.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/GroupMembers.hbm.xml" />
+		<mapping resource="co/com/arcosoft/modelo/Usuarios.hbm.xml" />
+
+		<mapping resource="co/com/arcosoft/modelo/Groups.hbm.xml" />
+
+		<mapping resource="co/com/arcosoft/modelo/Compania.hbm.xml" />
+		<mapping resource="co/com/arcosoft/modelo/AnioFiscal.hbm.xml" />
+
+		<mapping resource="co/com/arcosoft/modelo/Ciudad.hbm.xml" />
+
+		<mapping resource="co/com/arcosoft/modelo/VariableLab.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/AnaLaboratorio.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/AnaLaboratorioVariable.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/DatAnaLaboratorio.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/DatAnaLaboratorioDet.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/TablaAnalitica.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TablaAnaliticaDetalle.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/DatAnalisisJerarquicoEvalCriterio.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/DatAnalisisJerarquicoSubcriterio.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/ListaBeneficios.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/SubAlternativaSta.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/DatAnalisisCostos.hbm.xml" />
+		<mapping resource="co/com/arcosoft/modelo/ListaCostos.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/DatAnalisisBeneficios.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/AlternativaSta.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/SubCriterioSeleccion.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/ProyectoAlternativaSta.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/CriterioSeleccion.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/AlternativaBeneficios.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/SubAlternativaBeneficios.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/DatMatrizComparacionPares.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/SubAlternativaCostos.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/ProyectoCriteriosSeleccion.hbm.xml" />
+
+
+		<mapping
+			resource="co/com/arcosoft/modelo/AlternativaCostos.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAgua.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaDetalle.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/RecursosTtagua.hbm.xml" />
+
+		<mapping resource="co/com/arcosoft/modelo/Proyecto.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaSediprima.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaUasbcircu.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaFacultiva.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaAnaerobios.hbm.xml" />
+		<mapping resource="co/com/arcosoft/modelo/Estado.hbm.xml" />
+		<mapping resource="co/com/arcosoft/modelo/Pais.hbm.xml" />
+
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaHumedalartificial.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaTbiodigestor.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaColectores.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaSediSecundario.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaFiltroPercolador.hbm.xml" />
+		<mapping
+			resource="co/com/arcosoft/modelo/TecnologiaTratamientoAguaLodosActivados.hbm.xml" />
+	</session-factory>
+</hibernate-configuration>

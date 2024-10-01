@@ -1,0 +1,293 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template/template.xhtml">
+ 
+
+		<ui:define name="content">
+		 
+				 <p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Recursos" url="#" />
+			</p:breadCrumb>
+			
+
+				<h:form id="frm">
+
+
+
+					<p:panel id="panelDataTableRecursosTtagua"
+						header="RecursosTtaguaData">
+						<p:growl id="men" />
+						<p:dataTable value="#{recursosTtaguaView.data}"
+							var="recursosTtagua" paginator="true" rows="5">
+
+
+							<p:column width="100">
+								<f:facet name="header">
+									<h:outputText value="Clasificacion" />
+								</f:facet>
+								<h:outputText value="#{recursosTtagua.clasificacion}" />
+							</p:column>
+							<p:column width="100" >
+								<f:facet name="header">
+									<h:outputText value="Codigo" />
+								</f:facet>
+								<h:outputText value="#{recursosTtagua.codigo}" />
+							</p:column>
+
+
+							<p:column width="250">
+								<f:facet name="header">
+									<h:outputText value="Descripción De Formula" />
+								</f:facet>
+								<h:inputTextarea value="#{recursosTtagua.descFormula}" cols="30" rows="2"/>
+							</p:column>
+
+							<p:column width="100">
+								<f:facet name="header">
+									<h:outputText value="Unidad de medida" />
+								</f:facet>
+								<h:outputText value="#{recursosTtagua.descUnidadMedida}" />
+							</p:column>
+
+							<p:column width="50">
+								<f:facet name="header">
+									<h:outputText value="Estado" />
+								</f:facet>
+								<h:outputText value="#{recursosTtagua.estado}" />
+							</p:column>
+
+							
+
+							<p:column width="150">
+								<f:facet name="header">
+									<h:outputText value="Nombre" />
+								</f:facet>
+								<h:outputText value="#{recursosTtagua.nombre}" />
+							</p:column>
+
+							<p:column width="100">
+								<f:facet name="header">
+									<h:outputText value="Valor Unitario" />
+								</f:facet>
+								<h:outputText value="#{recursosTtagua.valorUnitario}" />
+							</p:column>
+
+
+							<p:column headerText="Options" width="100">
+								<p:commandButton id="btnEdit" icon="ui-icon-pencil"
+									value="Editar" update=":dialogRecursosTtagua"
+									actionListener="#{recursosTtaguaView.action_edit}">
+									<f:attribute name="selectedRecursosTtagua"
+										value="#{recursosTtagua}" />
+								</p:commandButton>
+								<p:commandButton id="btnDelete" value="Borrar" title="Delete"
+									actionListener="#{recursosTtaguaView.action_delete_datatable}"
+									onclick="if(!confirm('Do you really want to delete this Entry?')){return false;}"
+									icon="ui-icon-trash" update="@form">
+									<f:attribute name="selectedRecursosTtagua"
+										value="#{recursosTtagua}" />
+								</p:commandButton>
+							</p:column>
+						</p:dataTable>
+					</p:panel>
+					<p:panel id="panelBoton">
+						<div align="center">
+							<p:commandButton id="btnNew" value="Nuevo"
+								action="#{recursosTtaguaView.action_new()}"
+								update=":dialogRecursosTtagua" />
+						</div>
+					</p:panel>
+				</h:form>
+				
+				<p:dialog id="dialogRecursosTtagua" appendTo="@(body)"
+					draggable="true" closable="true"
+					visible="#{recursosTtaguaView.showDialog}" resizable="false"
+					modal="true" width="900">
+					<h:form id="formDialog">
+						<p:messages id="msg" />
+						<p:panel id="panelRecursosTtagua" header="Recurso tratamiento de agua">
+							<h:panelGrid columns="4" id="panelGrid">
+							
+								<p:outputLabel for="txtEstado" value="Estado: " />
+								<p:selectOneRadio id="txtEstado"
+									binding="#{recursosTtaguaView.txtEstado}" required="false"
+									requiredMessage="Seleccione un estado">
+									<f:selectItem itemLabel="Activo" itemValue="A" />
+									<f:selectItem itemLabel="Inactivo" itemValue="I" />
+								</p:selectOneRadio>
+								<p:outputLabel />
+								<p:outputLabel />
+								
+								<p:outputLabel value="Codigo: " style="font-size: 0.9em;" />
+								<p:inputText id="txtCodigo" disabled="false"
+									style="font-size: 0.9em; " required="false"
+									binding="#{recursosTtaguaView.txtCodigo}" size="14">
+								</p:inputText>
+								<p:outputLabel />
+								<p:outputLabel />
+								
+								<p:outputLabel value="Nombre: " style="font-size: 0.9em;" />
+								<p:inputTextarea id="txtNombre" disabled="false"
+									style="font-size: 0.9em; " required="false"
+									binding="#{recursosTtaguaView.txtNombre}" size="14">
+								</p:inputTextarea>
+								<p:outputLabel />
+								<p:outputLabel />
+								
+								
+								<p:outputLabel value="TIPO DE RECURSOS " style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtInfoAdicional" effect="fade"
+									filter="true" filterMatchMode="contains"
+									binding="#{recursosTtaguaView.txtInfoAdicional}"
+									autoWidth="false" style="width: 160; font-size: 0.9em;"
+									required="true"
+									requiredMessage="Seleccione que tipo de recursos es">
+									<f:selectItem itemLabel="Seleccione un tipo de recursos"
+										itemValue="" noSelectionOption="true" />
+										<f:selectItem itemLabel="RECURSOS DE INVERSION" itemValue="INVERSION" />
+										<f:selectItem itemLabel="RECURSOS DE OPERACIÓN Y MANTENIMIENTO" itemValue="MANTENIMIENTO - OPERACION" />
+									
+								</p:selectOneMenu>
+								<p:outputLabel />
+								<p:outputLabel />
+								
+								
+								
+								<p:outputLabel value="TIPOS DE TECNOLOGIAS " style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtInfoAdicional2" effect="fade"
+									filter="true" filterMatchMode="contains"
+									binding="#{recursosTtaguaView.txtInfoAdicional2}"
+									autoWidth="false" style="width: 160; font-size: 0.9em;"
+									required="true"
+									requiredMessage="Seleccione que tipo de tecnologia usar">
+									<f:selectItem itemLabel="Seleccione un tipo de recursos"
+										itemValue="" noSelectionOption="true" />
+
+									<f:selectItem itemLabel="LODOS ACTIVDOS" itemValue="1" />
+									<f:selectItem itemLabel="SEDI SECUNDARIO" itemValue="2" />
+									<f:selectItem itemLabel="BIODIGESTOR" itemValue="3" />
+									<f:selectItem itemLabel="FILTRO PERCOLADOR" itemValue="4" />
+									<f:selectItem itemLabel="COLECTORES" itemValue="5" />
+									<f:selectItem itemLabel=" LAGUNA DE ALTA TASA" itemValue="6" />
+									<f:selectItem itemLabel="  TANQUE SEPTICO " itemValue="7" />
+									<f:selectItem itemLabel=" UASB  " itemValue="8" />
+									
+								</p:selectOneMenu>
+								<p:outputLabel />
+								<p:outputLabel />
+								
+								
+								
+								
+								<p:outputLabel value="Clasificación: " style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtClasificacion" effect="fade"
+									filter="true" filterMatchMode="contains"
+									binding="#{recursosTtaguaView.txtClasificacion}"
+									autoWidth="false" style="width: 160; font-size: 0.9em;"
+									required="true"
+									requiredMessage="Seleccione el tipo de clasificación">
+									<f:selectItem itemLabel="Seleccione un tipo de tecnología"
+										itemValue="" noSelectionOption="true" />
+
+									<f:selectItem itemLabel="Obra civil" itemValue="1" />
+									<f:selectItem itemLabel="Equipos" itemValue="2" />
+									<f:selectItem itemLabel="OBRA ARQUITECTÓNICA" itemValue="3" />
+									<f:selectItem itemLabel="OBRA ELÉCTRICA Y DATOS" itemValue="4" />
+									<f:selectItem itemLabel="OBRA HIDROSANITARIA" itemValue="5" />
+									<f:selectItem itemLabel="Costos de Personal" itemValue="6" />
+									<f:selectItem itemLabel="Costos operación y mantenimiento" itemValue="7" />
+									<f:selectItem itemLabel="Especificaciones bombeo" itemValue="8" />
+									<f:selectItem itemLabel="ADMINISTRATIVOS" itemValue="9"/>
+									<f:selectItem itemLabel="OPERATIVOS" itemValue="10"/>
+								</p:selectOneMenu>
+								<p:outputLabel />
+								<p:outputLabel />
+
+								<p:outputLabel value="Unidad Medida: " style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
+									filter="true" filterMatchMode="contains"
+									binding="#{recursosTtaguaView.txtDescUnidadMedida}"
+									autoWidth="false" style="width: 160; font-size: 0.9em;"
+									required="false"
+									requiredMessage="Seleccione el tipo de unidad de medida">
+									<f:selectItem itemLabel="Seleccione el tipo de unidad de medida"
+										itemValue="" noSelectionOption="true" />
+
+									<f:selectItem itemLabel="kg" itemValue="kg" />
+									<f:selectItem itemLabel="m3" itemValue="m3" />
+									<f:selectItem itemLabel="m2" itemValue="m2" />
+									<f:selectItem itemLabel="ml" itemValue="ml" />
+									<f:selectItem itemLabel="un" itemValue="un" />
+									<f:selectItem itemLabel="GL" itemValue="GL" />
+									<f:selectItem itemLabel="km" itemValue="km" />
+									<f:selectItem itemLabel="Factor" itemValue="Factor" />
+									<f:selectItem itemLabel="m3/hora" itemValue="m3/hora" />
+									<f:selectItem itemLabel="Costo kw-hora" itemValue="Costo kw-hora" />
+									<f:selectItem itemLabel="Viaje de 5 m3" itemValue="Viaje de 5 m3" />
+									<f:selectItem itemLabel="%" itemValue="%" />
+									<f:selectItem itemLabel="Knewtom/m3" itemValue="Knewtom/m3" />
+									<f:selectItem itemLabel="horas" itemValue="horas" />
+									<f:selectItem itemLabel="m3/s" itemValue="m3/s" />
+									<f:selectItem itemLabel="Costo hora" itemValue="Costo hora" />
+									<f:selectItem itemLabel="Costo m3" itemValue="Costo m3" />
+									<f:selectItem itemLabel="m" itemValue="m" />
+									<f:selectItem itemLabel="d" itemValue="d" />
+									<f:selectItem itemLabel="usuario" itemValue="usuario" />
+									<f:selectItem itemLabel="Fijo" itemValue="Fijo" />
+									<f:selectItem itemLabel="vj" itemValue="vj" />
+										<f:selectItem itemLabel="kw/hora" itemValue="kw/hora" />
+								</p:selectOneMenu>
+								<p:outputLabel />
+								<p:outputLabel />
+								
+								<p:outputLabel value="Valor Unitario " style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario" disabled="false"
+									style="font-size: 0.9em; " required="false"
+									binding="#{recursosTtaguaView.txtValorUnitario}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+								<p:outputLabel />
+
+								<p:outputLabel value="Descripción de formula "
+									style="font-size: 0.9em;" />
+								<p:inputTextarea id="txtDescFormula" disabled="false"
+									style="font-size: 0.9em; " required="false"
+									binding="#{recursosTtaguaView.txtDescFormula}" size="14" cols="30" rows="2">
+								</p:inputTextarea >
+								<p:outputLabel />
+								<p:outputLabel />
+																																
+								
+								
+								<p:inputText id="txtRecursosTtaguaId"
+									style="visibility:hidden"
+									binding="#{recursosTtaguaView.txtRecursosTtaguaId}">
+								</p:inputText>
+
+							</h:panelGrid>
+						</p:panel>
+						<p:panel id="panelBotones">
+							<div align="center">
+								<p:commandButton id="btnSave"
+									binding="#{recursosTtaguaView.btnSave}" value="Guardar"
+									action="#{recursosTtaguaView.action_save()}"
+									update=":dialogRecursosTtagua :frm:panelDataTableRecursosTtagua" />
+								<p:commandButton id="btnClear" value="Limpiar"
+									action="#{recursosTtaguaView.action_clear()}"
+									update=":dialogRecursosTtagua" />
+
+							</div>
+						</p:panel>
+					</h:form>
+				</p:dialog>
+		 
+		 
+		 
+		</ui:define>
+	</ui:composition>
+ 

@@ -1,0 +1,707 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui" template="/WEB-INF/template/template.xhtml">
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			    <p:menuitem value="Categories" url="#" />
+			    <p:menuitem value="Catálogos" url="#" />
+			    <p:menuitem value="Proyectos" url="#" />
+			</p:breadCrumb>
+		<h:form id="frm">
+
+
+					<p:panel id="panelDataTableproyectos" header="Proyectos">
+						<!-- <p:growl id="men"/>	 -->
+						<p:dataTable id="tbl" value="#{proyectoView.data}" var="proyectos"
+							paginator="true" rows="5" rowsPerPageTemplate="5,10,15"
+							reflow="true">
+							
+								<p:column width="140">
+							 			<p:graphicImage
+											value="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/images/plantatratamiento.jpg"
+											width="150" />
+                           
+                                          </p:column>  
+
+							<p:column filterBy="#{proyectos.estado}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+								sortBy="#{proyectos.estado}">
+								<f:facet name="header">
+									<h:outputText value="Estado" />
+								</f:facet>
+								<h:outputText value="#{proyectos.estado}" />
+							</p:column>
+
+
+							<p:column filterBy="#{proyectos.nombre}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+								sortBy="#{proyectos.nombre}">
+								<f:facet name="header">
+									<h:outputText value="Proyectos" />
+								</f:facet>
+								<h:outputText value="#{proyectos.nombre}" />
+							</p:column>
+							
+							 
+							
+							
+							<p:column filterBy="#{proyectos.descripcion}" style=" font-size: 1em; background-color:#{proyectos.color}; font-weight:bold"
+								sortBy="#{proyectos.descripcion}">
+								<f:facet name="header">
+									<h:outputText value="Descripción" />
+								</f:facet>
+								<h:outputText value="#{proyectos.descripcion}" />
+							</p:column>
+							
+							
+							
+							<p:column headerText="Opciones" exportable="false">
+								<div align="center">
+									<p:commandButton id="btnEdit"  
+										update=":dialogProyecto" title ="Proyección poblacional" value="Proyección poblacional"
+										actionListener="#{proyectoView.action_editProyeccionPoblacional}">
+										<f:attribute name="selectedProyecto" value="#{proyectos}" />
+									</p:commandButton>
+									
+								</div>
+							</p:column>
+
+						</p:dataTable>
+					</p:panel>
+					
+				</h:form>
+				<p:dialog id="dialogProyecto" appendTo="@(body)" draggable="true"
+					closable="true" visible="#{proyectoView.showDialog}"
+					resizable="false" modal="true" width="1150" showEffect="fade"
+					styleClass="dialogFix" responsive="true">
+					
+					<h:form id="formDialog">
+						<p:messages id="msg" closable="true" />
+					
+				<p:panel id="panelDataTableDatosEntradaPtar"
+							header="Proyección poblacional">
+						</p:panel>
+						
+					<p:scrollPanel id="panelDatosPtar"
+							header="Dtaos de entrada" mode="native"
+							style="width:1100px; height: 450px">
+						
+						<p:accordionPanel id="idAcordeonPanel">
+
+							<p:tab id="panelDatosEntrada" title="Proyección poblacional">
+							
+							<p:panel header="Tipo de proyecto seleccionado:">
+							<h:panelGrid columns="4">
+							
+							<p:outputLabel value="Tipo de proyecto seleccionado" style="font-size: 0.9em;" />
+								<p:selectOneMenu id="txtDeTipoProyecto" effect="fade"
+									filter="true" filterMatchMode="contains"
+									binding="#{proyectoView.txtDeTipoProyecto}"
+									autoWidth="false" style="width: 160; font-size: 0.9em;"
+									required="true"
+									requiredMessage="Seleccione el tipo de clasificación">
+									<f:selectItem itemLabel="Selección el tipo de proyecto"
+										itemValue="" noSelectionOption="true" />
+
+									<f:selectItem itemLabel="Tratamiento in situ (Solución individual)" itemValue="Tratamiento in situ" />}
+									<f:selectItem itemLabel="Descentralizado/Centralizado (Solución colectiva) " itemValue="Descentralizado/Centralizado" />
+								</p:selectOneMenu>
+								<p:outputLabel />
+								<p:outputLabel />
+							
+							
+							<p:outputLabel value="Período de diseño (n) años"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDePeriodoDisenoAnios" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtDePeriodoDisenoAnios}"
+											size="14">
+											<f:convertNumber />
+											<p:ajax process="@this"
+												update=":formDialog:msg,:formDialog:msg,
+												:formDialog:panelBotones,:formDialog:idAcordeonPanel:txtMensaje12"
+												listener="#{proyectoView.rangoPeriododedisenioanios}"  />
+										</p:inputText>
+										<p:outputLabel id="txtMensaje12" binding="#{proyectoView.txtMensaje12}" />
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Fecha (Año actual)" style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtAnioFiscal" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{proyectoView.txtAnioFiscal}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="true"
+											requiredMessage="Seleccione un año">
+											<f:selectItem itemLabel="Seleccione un año" itemValue="" />
+											<f:selectItems value="#{proyectoView.selectAnioFiscal}" />
+										</p:selectOneMenu>
+										<p:outputLabel />
+										<p:outputLabel />
+								
+								</h:panelGrid>
+										
+						</p:panel>
+
+								<p:panel header="Proyección poblacional del tratamiento in situ:">
+
+									<h:panelGrid columns="4">
+									
+									<p:outputLabel value="Número de ocupantes o habitantes permanentes"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDeNumeroOcupantesPermanentes" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtDeNumeroOcupantesPermanentes}"
+											size="14">
+											<f:convertNumber />
+											<p:ajax process="@this"
+												update=":formDialog:msg,:formDialog:msg,
+												:formDialog:panelBotones,:formDialog:idAcordeonPanel:txtMensaje3"
+												listener="#{proyectoView.rangoHabitantesPermanentes}"  />
+										</p:inputText>
+										<p:outputLabel id="txtMensaje3" binding="#{proyectoView.txtMensaje3}" />
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Número de ocupantes o habitantes temporales"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDeNumeroOcupantesTemporales" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtDeNumeroOcupantesTemporales}"
+											size="14">
+											<f:convertNumber />
+											<p:ajax process="@this"
+												update=":formDialog:msg,:formDialog:msg,
+												:formDialog:panelBotones,:formDialog:idAcordeonPanel:txtMensaje4"
+												listener="#{proyectoView.rangoHabitantesTemporales}" />
+										</p:inputText>
+										<p:outputLabel id="txtMensaje4" binding="#{proyectoView.txtMensaje4}"/>
+										<p:outputLabel/>	
+										
+										
+																				
+									</h:panelGrid>
+										
+									</p:panel>
+																
+									<p:panel header="Proyección poblacional DESCENTRALIZADO/CENTRALIZADO:">
+
+									<h:panelGrid columns="4">
+									
+										<p:outputLabel value="Seleccione el método de proyección poblacional"
+											style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtPpTipoMetodoCalculoPoblacionFutura" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{proyectoView.txtPpTipoMetodoCalculoPoblacionFutura}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="true"
+											requiredMessage="Seleccione el método de proyección poblacional">
+											<f:selectItem itemLabel="Selección una opción" itemValue="" />
+											<f:selectItem itemLabel="Método Aritmético" itemValue="Metodo Aritmetico" />
+											<f:selectItem itemLabel="Método Geométrico" itemValue="Metodo Geometrico" />
+											<f:selectItem itemLabel="Método Exponencial/logarítmico" itemValue="Metodo Exponencial/logaritmico" />
+											
+											
+											
+												<p:ajax listener="#{proyectoView.metodoProyectoProyeccionPoblaDesbloqueo}" 
+											process="@this,txtPpTipoMetodoCalculoPoblacionFutura"
+											update="txtCensoAdicionales"></p:ajax>
+											
+											<p:ajax listener="#{proyectoView.metodoProyectoProyeccionPobla}" 
+											process="@this,txtPpTipoMetodoCalculoPoblacionFutura,txtAnioFiscal,txtDePeriodoDisenoAnios"
+											update="txtPpPoblacionProyectadaFuturaMetodoAritmetico,txtPpPoblacionProyectadaFuturaMetodoGeometrico,txtPpPoblacionProyectadaFuturaPf"></p:ajax>
+										</p:selectOneMenu>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+									</h:panelGrid>
+										
+									</p:panel>
+							
+										
+									<p:panel header="Método aritmético:">										
+									<h:panelGrid columns="4">
+										
+										<p:outputLabel value="Población proyectada o futura (Pf)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionProyectadaFuturaMetodoAritmetico" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionProyectadaFuturaMetodoAritmetico}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+																																										
+									</h:panelGrid>										
+									</p:panel>
+									
+									<p:panel header="Método geométrico">
+									<h:panelGrid columns="4">
+										
+										<p:outputLabel value="Tasa de crecimiento poblacional (r)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionProyectadaFuturaPf" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionProyectadaFuturaPf}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población proyectada o futura (pf)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionProyectadaFuturaMetodoGeometrico" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionProyectadaFuturaMetodoGeometrico}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+											
+									</h:panelGrid>										
+									</p:panel>
+									
+									<p:panel header="Método Exponencial/logarítmico">
+									<h:panelGrid columns="4">
+										
+										
+										<p:outputLabel value="Población del censo más antiguo (Pci)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDePoblacionCensoMasAntiguo" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtDePoblacionCensoMasAntiguo}"
+											size="14">
+											<f:convertNumber />
+											<p:ajax process="@this"
+												update=":formDialog:msg,:formDialog:msg,
+												:formDialog:panelBotones,:formDialog:idAcordeonPanel:txtMensaje10"
+												listener="#{proyectoView.rangooblaciondelcensomasantiguoPci}"  />
+										</p:inputText>
+										<p:outputLabel id="txtMensaje10" binding="#{proyectoView.txtMensaje10}" />
+										<p:outputLabel/>
+										
+										<p:outputLabel value="hab. Año del censo más antiguo (Tci)"
+											style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtDeAnioCensoMasAntiguo" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{proyectoView.txtDeAnioCensoMasAntiguo}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="true"
+											requiredMessage="Seleccione un año">
+											<f:selectItem itemLabel="Selección una opción" itemValue="" />
+											<f:selectItem itemLabel="2000" itemValue="2000" />
+											<f:selectItem itemLabel="2001" itemValue="2001" />
+											<f:selectItem itemLabel="2002" itemValue="2002" />
+											<f:selectItem itemLabel="2003" itemValue="2003" />
+											<f:selectItem itemLabel="2004" itemValue="2004" />
+											<f:selectItem itemLabel="2005" itemValue="2005" />
+											<f:selectItem itemLabel="2006" itemValue="2006" />
+											<f:selectItem itemLabel="2007" itemValue="2007" />
+											<f:selectItem itemLabel="2008" itemValue="2008" />
+											<f:selectItem itemLabel="2009" itemValue="2009" />
+											<f:selectItem itemLabel="2010" itemValue="2010" />
+											<f:selectItem itemLabel="2011" itemValue="2011" />
+											<f:selectItem itemLabel="2012" itemValue="2012" />
+											<f:selectItem itemLabel="2013" itemValue="2013" />
+											<f:selectItem itemLabel="2014" itemValue="2014" />
+											<f:selectItem itemLabel="2015" itemValue="2015" />
+											<f:selectItem itemLabel="2016" itemValue="2016" />
+											<f:selectItem itemLabel="2017" itemValue="2017" />
+											<f:selectItem itemLabel="2018" itemValue="2018" />
+											<f:selectItem itemLabel="2019" itemValue="2019" />
+											<f:selectItem itemLabel="2020" itemValue="2020" />
+											<f:convertNumber />
+										</p:selectOneMenu>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población del censo más reciente (Puc)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtDePoblacionCensoMasReciente" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtDePoblacionCensoMasReciente}"
+											size="14">
+											<f:convertNumber />
+											<p:ajax process="@this"
+												update=":formDialog:msg,:formDialog:msg,
+												:formDialog:panelBotones,:formDialog:idAcordeonPanel:txtMensaje11"
+												listener="#{proyectoView.rangoPoblaciondelcensomasrecientePuc}"  />
+										</p:inputText>
+										<p:outputLabel id="txtMensaje11" binding="#{proyectoView.txtMensaje11}" />
+										<p:outputLabel/>
+										
+										<p:outputLabel value="hab. Año del censo más reciente (Tuc)"
+											style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtDeAnioCensoMasReciente" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{proyectoView.txtDeAnioCensoMasReciente}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="true"
+											requiredMessage="Seleccione un año">
+											<f:selectItem itemLabel="Selección una opción" itemValue="" />
+											<f:selectItem itemLabel="2015" itemValue="2015" />
+											<f:selectItem itemLabel="2016" itemValue="2016" />
+											<f:selectItem itemLabel="2017" itemValue="2017" />
+											<f:selectItem itemLabel="2018" itemValue="2018" />
+											<f:selectItem itemLabel="2019" itemValue="2019" />
+											<f:selectItem itemLabel="2020" itemValue="2020" />
+											<f:selectItem itemLabel="2021" itemValue="2021" />
+											<f:selectItem itemLabel="2022" itemValue="2022" />
+											<f:selectItem itemLabel="2023" itemValue="2023" />
+											<f:convertNumber />
+											<p:ajax process="@this,txtDeAnioCensoMasAntiguo,txtDeAnioCensoMasReciente"
+												update=":formDialog:msg,:formDialog:msg,:formDialog:panelBotones,:formDialog:idAcordeonPanel:txtMensaje15"
+												listener="#{proyectoView.rangoAniodelcensomasreciente}"  />
+										</p:selectOneMenu>
+										<p:outputLabel id="txtMensaje15" binding="#{proyectoView.txtMensaje15}" />
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Quieres agregar censos adicionales?"
+											style="font-size: 0.9em;" />
+										<p:selectOneMenu id="txtCensoAdicionales" effect="fade"
+											filter="true" filterMatchMode="contains"
+											binding="#{proyectoView.txtCensoAdicionales}"
+											autoWidth="false" style="width: 160; font-size: 0.9em;"
+											required="true"
+											requiredMessage="Cunatos censo desea agregar?">
+											<f:selectItem itemLabel="Cunatos censo desea agregar?" itemValue="" />
+											<f:selectItem itemLabel="1" itemValue="1" />
+											<f:selectItem itemLabel="2" itemValue="2" />
+											<f:selectItem itemLabel="3" itemValue="3" />
+											<f:selectItem itemLabel="4" itemValue="4" />
+											<f:selectItem itemLabel="5" itemValue="5" />
+											<f:selectItem itemLabel="6" itemValue="6" />
+											<f:selectItem itemLabel="7" itemValue="7" />
+											<f:selectItem itemLabel="8" itemValue="8" />
+											<f:selectItem itemLabel="9" itemValue="9" />
+											<f:selectItem itemLabel="10" itemValue="10" />
+											<f:convertNumber />
+											<p:ajax listener="#{proyectoView.cuantosCensosAdicionales}" 
+											process="@this,txtCensoAdicionales"
+											update="txtPpAnioCensoAdicional1,txtPpPoblacionCensoAdicional1,txtPpAnioCensoAdicional2,txtPpPoblacionCensoAdicional2,txtPpAnioCensoAdicional3, txtPpPoblacionCensoAdicional3, txtPpAnioCensoAdicional4, txtPpPoblacionCensoAdicional4, txtPpAnioCensoAdicional5, txtPpPoblacionCensoAdicional5, txtPpAnioCensoAdicional6, txtPpPoblacionCensoAdicional6, txtPpAnioCensoAdicional7, txtPpPoblacionCensoAdicional7, txtPpAnioCensoAdicional8, txtPpPoblacionCensoAdicional8, txtPpAnioCensoAdicional9, txtPpPoblacionCensoAdicional9, txtPpAnioCensoAdicional10, txtPpPoblacionCensoAdicional10"></p:ajax>
+										</p:selectOneMenu>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 1"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional1" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional1}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 1"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional1" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional1}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 2"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional2" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional2}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 2"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional2" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional2}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 3"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional3" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional3}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 3"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional3" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional3}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 4"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional4" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional4}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 4"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional4" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional4}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 5"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional5" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional5}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 5"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional5" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional5}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 6"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional6" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional6}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 6"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional6" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional6}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 7"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional7" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional7}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 7"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional7" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional7}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 8"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional8" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional8}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 8"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional8" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional8}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 9"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional9" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional9}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 9"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional9" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional9}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Año censo adicional 10"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpAnioCensoAdicional10" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpAnioCensoAdicional10}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población censo adicional 10"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionCensoAdicional10" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionCensoAdicional10}"
+											size="14">
+											<f:convertNumber />
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Tasa de crecimiento poblacional (r)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpTasaCrecimientoPoblacionalR" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpTasaCrecimientoPoblacionalR}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Tasa de crecimiento poblacional (k1)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpTasaCrecimientoPoblacionalK1" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpTasaCrecimientoPoblacionalK1}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Tasa de crecimiento poblacional (k2)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpTasaCrecimientoPoblacionalK2" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpTasaCrecimientoPoblacionalK2}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Tasa de crecimiento poblacional (k3)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpTasaCrecimientoPoblacionalK3" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpTasaCrecimientoPoblacionalK3}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Tasa de crecimiento poblacional (K)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpTasaCrecimientoPoblacionalK" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpTasaCrecimientoPoblacionalK}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										<p:outputLabel value="Población proyectada o futura (pf)"
+											style="font-size: 0.9em;" />
+										<p:inputText id="txtPpPoblacionProyectadaFuturaMetodoLogaritmico" disabled="false"
+											style="font-size: 0.9em; " required="false"
+											binding="#{proyectoView.txtPpPoblacionProyectadaFuturaMetodoLogaritmico}"
+											size="14">
+											<f:convertNumber />
+											
+										</p:inputText>
+										<p:outputLabel/>
+										<p:outputLabel/>
+										
+										
+									</h:panelGrid>										
+									</p:panel>
+									
+								</p:tab>
+							</p:accordionPanel>
+						</p:scrollPanel>
+
+						<p:panel id="panelBotones">
+							<div align="center">
+								<p:commandButton id="btnSave" icon="ui-icon-disk"
+									binding="#{proyectoView.btnSave}" value="Guardar"
+									action="#{proyectoView.action_modify_proyeccion()}"
+									update=":dialogProyecto :frm:panelDataTableproyectos" />
+								<p:commandButton id="btnClear" icon="ui-icon-trash"
+									value="Limpiar" action="#{proyectoView.action_clear()}"
+									process="@this" update=":dialogProyecto" />
+							</div>
+						</p:panel>
+					</h:form>
+			
+				</p:dialog>
+	
+		</ui:define>
+	</ui:composition>

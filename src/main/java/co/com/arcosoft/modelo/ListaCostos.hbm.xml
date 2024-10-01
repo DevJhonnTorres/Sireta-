@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.ListaCostos" table="lista_costos" >
+        <id name="listaCostosId" type="java.lang.Long">
+            <column name="lista_costos_id" />
+            <generator class="identity" />
+        </id>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="3900" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="tipoTecnologia" type="java.lang.String">
+            <column name="tipo_tecnologia" length="100" />
+        </property>
+        <set name="alternativaCostoses" table="alternativa_costos" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="lista_costos_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.AlternativaCostos" />
+        </set>
+        <set name="subAlternativaCostoses" table="sub_alternativa_costos" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="lista_costos_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.SubAlternativaCostos" />
+        </set>
+        <set name="datAnalisisCostoses" table="dat_analisis_costos" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="lista_costos_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.DatAnalisisCostos" />
+        </set>
+    </class>
+</hibernate-mapping>

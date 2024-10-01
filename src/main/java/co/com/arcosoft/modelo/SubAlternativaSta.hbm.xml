@@ -1,0 +1,180 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.SubAlternativaSta" table="sub_alternativa_sta" >
+        <id name="subAlternativaStaId" type="java.lang.Long">
+            <column name="sub_alternativa_sta_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="alternativaSta" class="co.com.arcosoft.modelo.AlternativaSta" fetch="select">
+            <column name="alternativa_sta_id" />
+        </many-to-one>
+        <property name="codigo" type="java.lang.String">
+            <column name="codigo" length="20" />
+        </property>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="300" />
+        </property>
+        <property name="descripcion" type="java.lang.String">
+            <column name="descripcion" length="3900" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="usuarioCreacion" type="java.lang.Long">
+            <column name="usuario_creacion" />
+        </property>
+        <property name="usuarioModificacion" type="java.lang.Long">
+            <column name="usuario_modificacion" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="costoInversionAlcantarillado" type="java.lang.Double">
+            <column name="costo_inversion_alcantarillado" precision="16" scale="4" />
+        </property>
+        <property name="costoInversionPtar" type="java.lang.Double">
+            <column name="costo_inversion_ptar" precision="16" scale="4" />
+        </property>
+        <property name="totalCostoInversion" type="java.lang.Double">
+            <column name="total_costo_inversion" precision="16" scale="4" />
+        </property>
+        <property name="costoOM" type="java.lang.Double">
+            <column name="costo_o_m" precision="16" scale="4" />
+        </property>
+        <property name="dotacionNeta" type="java.lang.Double">
+            <column name="dotacion_neta" precision="16" scale="4" />
+        </property>
+        <property name="coeficonDeRetorno" type="java.lang.Double">
+            <column name="coeficon_de_retorno" precision="16" scale="4" />
+        </property>
+        <property name="caudalonDeAguaResidencialDomestica" type="java.lang.Double">
+            <column name="caudalon_de_agua_residencial_domestica" precision="16" scale="4" />
+        </property>
+        <property name="areaDeInfiltracion" type="java.lang.Double">
+            <column name="area_de_infiltracion" precision="16" scale="4" />
+        </property>
+        <property name="coeficienteDeInfiltracion" type="java.lang.Double">
+            <column name="coeficiente_de_infiltracion" precision="16" scale="4" />
+        </property>
+        <property name="caudalDeInfiltracion" type="java.lang.Double">
+            <column name="caudal_de_infiltracion" precision="16" scale="4" />
+        </property>
+        <property name="caudalNoResidencial" type="java.lang.Double">
+            <column name="caudal_no_residencial" precision="16" scale="4" />
+        </property>
+        <property name="caudalMedioDiario" type="java.lang.Double">
+            <column name="caudal_medio_diario" precision="16" scale="4" />
+        </property>
+        <property name="factorMayoracionDiario" type="java.lang.Double">
+            <column name="factor_mayoracion_diario" precision="16" scale="4" />
+        </property>
+        <property name="caudalMaximo" type="java.lang.Double">
+            <column name="caudal_maximo" precision="16" scale="4" />
+        </property>
+        <property name="dqo" type="java.lang.Double">
+            <column name="dqo" precision="16" scale="4" />
+        </property>
+        <property name="dbo" type="java.lang.Double">
+            <column name="dbo" precision="16" scale="4" />
+        </property>
+        <property name="sst" type="java.lang.Double">
+            <column name="sst" precision="16" scale="4" />
+        </property>
+        <property name="cargaDqo" type="java.lang.Double">
+            <column name="carga_dqo" precision="16" scale="4" />
+        </property>
+        <property name="cargaDbo5" type="java.lang.Double">
+            <column name="carga_dbo5" precision="16" scale="4" />
+        </property>
+        <property name="cargaSst" type="java.lang.Double">
+            <column name="carga_sst" precision="16" scale="4" />
+        </property>
+        <property name="poblacionProy" type="java.lang.Double">
+            <column name="poblacion_proy" precision="16" scale="4" />
+        </property>
+        <property name="dotacionNetaProy" type="java.lang.Double">
+            <column name="dotacion_neta_proy" precision="16" scale="4" />
+        </property>
+        <property name="coeficonDeRetornoProy" type="java.lang.Double">
+            <column name="coeficon_de_retorno_proy" precision="16" scale="4" />
+        </property>
+        <property name="caudalonDeAguaResidencialDomesticaProy" type="java.lang.Double">
+            <column name="caudalon_de_agua_residencial_domestica_proy" precision="16" scale="4" />
+        </property>
+        <property name="areaDeInfiltracionProy" type="java.lang.Double">
+            <column name="area_de_infiltracion_proy" precision="16" scale="4" />
+        </property>
+        <property name="coeficienteDeInfiltracionProy" type="java.lang.Double">
+            <column name="coeficiente_de_infiltracion_proy" precision="16" scale="4" />
+        </property>
+        <property name="caudalDeInfiltracionProy" type="java.lang.Double">
+            <column name="caudal_de_infiltracion_proy" precision="16" scale="4" />
+        </property>
+        <property name="caudalNoResidencialProy" type="java.lang.Double">
+            <column name="caudal_no_residencial_proy" precision="16" scale="4" />
+        </property>
+        <property name="caudalMedioDiarioProy" type="java.lang.Double">
+            <column name="caudal_medio_diario_proy" precision="16" scale="4" />
+        </property>
+        <property name="factorMayoracionDiarioProy" type="java.lang.Double">
+            <column name="factor_mayoracion_diario_proy" precision="16" scale="4" />
+        </property>
+        <property name="caudalMaximoProy" type="java.lang.Double">
+            <column name="caudal_maximo_proy" precision="16" scale="4" />
+        </property>
+        <property name="dqoProy" type="java.lang.Double">
+            <column name="dqo_proy" precision="16" scale="4" />
+        </property>
+        <property name="dboProy" type="java.lang.Double">
+            <column name="dbo_proy" precision="16" scale="4" />
+        </property>
+        <property name="sstProy" type="java.lang.Double">
+            <column name="sst_proy" precision="16" scale="4" />
+        </property>
+        <property name="cargaDqoProy" type="java.lang.Double">
+            <column name="carga_dqo_proy" precision="16" scale="4" />
+        </property>
+        <property name="cargaDbo5Proy" type="java.lang.Double">
+            <column name="carga_dbo5_proy" precision="16" scale="4" />
+        </property>
+        <property name="cargaSstProy" type="java.lang.Double">
+            <column name="carga_sst_proy" precision="16" scale="4" />
+        </property>
+        <property name="anioBase" type="java.lang.Double">
+            <column name="anio_base" precision="16" scale="4" />
+        </property>
+        <property name="anioProyeccion" type="java.lang.Double">
+            <column name="anio_proyeccion" precision="16" scale="4" />
+        </property>
+        <property name="tipoTecnologia" type="java.lang.String">
+            <column name="tipo_tecnologia" length="100" />
+        </property>
+        <property name="costoOm" type="java.lang.Double">
+            <column name="costo_om" precision="12" scale="4" />
+        </property>
+        <set name="subAlternativaCostoses" table="sub_alternativa_costos" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="sub_alternativa_sta_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.SubAlternativaCostos" />
+        </set>
+        <set name="subAlternativaBeneficioses" table="sub_alternativa_beneficios" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="sub_alternativa_sta_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.SubAlternativaBeneficios" />
+        </set>
+    </class>
+</hibernate-mapping>

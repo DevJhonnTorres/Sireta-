@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.ProyectoAlternativaSta" table="proyecto_alternativa_sta" >
+        <id name="proyectoAlternativaStaId" type="java.lang.Long">
+            <column name="proyecto_alternativa_sta_id" />
+            <generator class="identity" />
+        </id>
+           <property name="alternativaSta" type="java.lang.Long">
+            <column name="alternativa_sta_id" />
+        </property>
+  
+        <many-to-one name="proyecto" class="co.com.arcosoft.modelo.Proyecto" fetch="select">
+            <column name="proyecto_id" />
+        </many-to-one>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="usuarioCreacion" type="java.lang.Long">
+            <column name="usuario_creacion" />
+        </property>
+        <property name="usuarioModificacion" type="java.lang.Long">
+            <column name="usuario_modificacion" />
+        </property>
+        <property name="secuencia" type="java.lang.Long">
+            <column name="secuencia" />
+        </property>
+    </class>
+</hibernate-mapping>

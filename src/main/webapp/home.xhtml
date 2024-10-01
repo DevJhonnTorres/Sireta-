@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+
+<h:head>
+	<meta name="content-type" content="text/html; charset=UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>SIRETA</title>
+
+<!--CSS-->
+<link rel="stylesheet"
+	href="https://use.fontawesome.com/releases/v5.4.1/css/all.css"/>
+<link rel="stylesheet" type="text/css" media="screen"
+	href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/css/index.css"/>
+<link rel="stylesheet"
+	href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css"
+	integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh"
+	crossorigin="anonymous"/>
+	<!--Scripts-->
+<script src="https://code.jquery.com/jquery-3.4.1.slim.min.js"
+	integrity="sha384-J6qa4849blE2+poT4WnyKhv5vZF5SrPo0iEjwBvKU7imGFAV0wwj1yYfoRSJoZ+n"
+	crossorigin="anonymous"></script>
+<script
+	src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"
+	integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo"
+	crossorigin="anonymous"></script>
+<script
+	src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"
+	integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6"
+	crossorigin="anonymous"></script>
+<script src="https://unpkg.com/scrollreveal"></script>
+
+
+</h:head>
+
+
+
+<h:body>
+	<header class="navbar-sireta" id="navbar-js">
+		<nav class="container2 navbar navbar-expand-lg navbar-light bg-light">
+			<a class="navbar-brand" href="#">SIR<strong>ETA</strong></a>
+			<button class="navbar-toggler" type="button" data-toggle="collapse"
+				data-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup"
+				aria-expanded="false" aria-label="Toggle navigation">
+				<span class="navbar-toggler-icon"></span>
+			</button>
+			<div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+				<ul class="navbar-nav left">
+					<li><a class="nav-item nav-link" href="#first">Home <span
+							class="sr-only">(current)</span></a></li>
+					<li><a class="nav-item nav-link" href="#second">FUNCIÓN</a></li>
+					<li><a class="nav-item nav-link" href="#third">BENEFICIOS</a></li>
+					<li><a class="nav-item nav-link" href="#four">INSTRUCTIVO</a></li>
+				</ul>
+				<div class="navbar-nav right">
+					<a class="nav-item nav-link" href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/login.xhtml" target="_blank">INGRESAR</a> <a
+						class="nav-item nav-link" href="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/registrarUsuarios.xhtml" target="_blank">REGISTRARSE</a>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<div class="blocks">
+		<div class="block" id="first">
+			<section class="content-img-principal">
+				<div class="overlay-img"></div>
+				<div class="banner-principal">
+					<div class="container banner-principal-sect">
+						<div class="texts-banner">
+							<div class="sireta-animation sireta-title">
+								<label for="">SIRETA</label>
+							</div>
+							<div class="text-principal">
+								<p>Sireta es un sistema de información para la selección del nivel de centralización en esquemas de manejo de aguas residuales municipales.</p>
+							</div>
+							<div class="button-banner">
+								<button type="button" class="btn btn-dark">COMIENZA</button>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="texts2-banner">
+					<h2>
+						MEJORA LA PLANIFICACIÓN 
+						<br></br> Y FACILITA EL MANEJO
+						<br></br>DE LAS AGUAS RESIDUALES
+					</h2>
+				</div>
+			</section>
+		</div>
+		<div class="block" id="second">
+			<section class="about-us">
+
+
+				<div class="content_about-us">
+					<div class="about-us_titlte">
+						<h1 class="tagline" id="animado">FUNCIÓN</h1>
+						<p class="tagline">El sistema funciona mediante un modelo
+							conceptual de análisis jerárquico de alternativas y
+							costo-beneficio...</p>
+						<button type="button" data-toggle="modal"
+							data-target="#exampleModal">LEER MAS</button>
+						<div class="about-us_circlesimg">
+
+							<div class="circleimg">
+								<div class="circleimg_img">
+									<img src="./images/undraw_predictive_analytics_kf9n.svg"/>
+								</div>
+								<label>Análisis</label>
+							</div>
+
+							<div class="circleimg">
+								<div class="circleimg_img">
+									<img src="./images/undraw_personal_finance_tqcd.svg"/>
+								</div>
+								<label>Costo-Beneficio</label>
+							</div>
+
+							<div class="circleimg">
+								<div class="circleimg_img">
+									<img src="./images/undraw_code_review_l1q9.svg"/>
+								</div>
+								<label>Tecnología</label>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<div class="content_about-img">
+
+					<div class="tagline text-about-us">
+						<h1>
+							HERRAMIENTA DE APOYO<br></br>PARA  
+							<span id="lideres">LA TOMA DE DECISIONES</span><br></br>
+						</h1>
+					</div>
+
+
+				</div>
+
+			</section>
+		</div>
+		<div class="block" id="third">
+			<section class="benefits-sect">
+				<div class="overlay-img"></div>
+				<div class="content-benefits">
+					<div class="benefits-info">
+						<div class="texts-header-benefits">
+							<label for="">BENEFICIOS</label>
+							<p>Sireta integra los conocimientos técnicos y la tecnología para facilitar el manejo de aguas residuales en zonas urbanas.</p>
+
+						</div>
+						<div class="bottom-box-benefits">
+							<div class="grid-cards-benefits">
+								<button class="box-service" data-toggle="modal"
+									data-target="#Modal-Caracterizar">
+									<i class="fas fa-tint"></i>
+									<h4>
+										Caracterizar<br></br> tipologías
+									</h4>
+								</button>
+								<button class="box-service" data-toggle="modal"
+									data-target="#Modal-Estruct">
+									<i class="fas fa-laptop-code"></i>
+									<h4>
+										ESTRUCTURAR <br></br>MODELO DE DATOS
+									</h4>
+								</button>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+				<div class="banner-text-benefits">
+					
+				</div>
+			</section>
+		</div>
+		<div class="block" id="four">
+			<section class="instructivo-sect">
+				<div class="content-instructivo">
+					<div class="instructivo-left">
+						<img src="./images/Instructivo1.svg"/>
+					</div>
+					<div class="instructivo-right">
+						<div class="wrapper-instructivo">
+							<div class="texts-instructivo">
+								<h1>
+									Sigue la <br></br>
+									<span class="instructivo">Guía de pasos</span><br></br> para
+										utilizar el 
+									<br></br>software
+									<br></br>
+									<span class="sireta-text">sireta </span> <br></br>
+									<i class="fas fa-paste"></i>
+								</h1>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="instructivo-sect">
+				<div class="content-instructivo">
+					<div class="instructivo2-left">
+						<img src="./images/Instructivo2.svg" />
+					</div>
+					<div class="instructivo-right">
+						<div class="wrapper-instructivo">
+							<div class="texts-instructivo">
+								<h1>
+									Recuerda <br></br>
+									<span class="instructivo">Definir</span><br></br>los criterios
+										y 
+									<br></br>sub-criterios
+									<br></br>
+									<span class="sireta-text">ES IMPORTANTE</span> <br></br>
+									<i class="fas fa-paste"></i>
+								</h1>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</div>
+	</div>
+
+	<footer>
+		<div class="FoSireta">
+			<h3>SIRETA 2020 @Copyright. Todos los derechos reservados</h3>
+		</div>
+	</footer>
+
+	<!-- Modal -->
+	<div class="modal fade" id="exampleModal" tabindex="-1"
+		aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">FUNCIÓN</h5>
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">hora</span>
+					</button>
+				</div>
+				<div class="modal-body">Esta herramienta integra los aspectos claves de la descentralización con sus
+				 respectivas variables e indicadores, el nivel de centralización, los objetivos de tratamiento,
+				  la oferta tecnológica y las consideraciones claves para la valoración económica del sistema de 
+				  recolección y tratamiento de las aguas residuales, con el fin de  priorizar  el nivel de centralización
+				   de las alternativas de manejo de las aguas residuales conforme a las condiciones socio-económicas
+				    de los municipios estudiados.</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary"
+						data-dismiss="modal">Close</button>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal -->
+	<div class="modal fade" id="Modal-Caracterizar" tabindex="-1"
+		aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">CARACTERIZAR
+						TIPOLOGÍAS</h5>
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true">hora</span>
+					</button>
+				</div>
+				<div class="modal-body">Permite Caracterizar 
+				las distintas tipologías  de manejo  de aguas residuales municipales (alcantarillado principal y sistema de tratamiento).</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary"
+						data-dismiss="modal">Close</button>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Modal -->
+	<div class="modal fade" id="Modal-Estruct" tabindex="-1"
+		aria-labelledby="exampleModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="exampleModalLabel">ESTRUCTURAR
+						MODELO DE DATOS</h5>
+					<button type="button" class="close" data-dismiss="modal"
+						aria-label="Close">
+						<span aria-hidden="true"></span>
+					</button>
+				</div>
+				<div class="modal-body">Permite estructurar el modelo de datos en un sistema 
+							de información que le recomiende al usuario el  nivel de centralización de
+							 tratamientos de aguas residuales más apropiado de acuerdo 
+							 	a las características de la localidad.</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary"
+						data-dismiss="modal">Close</button>
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/js/animaciones.js"></script>
+	<script src="#{facesContext.externalContext.request.scheme}://#{facesContext.externalContext.request.serverName}:#{facesContext.externalContext.request.serverPort}#{facesContext.externalContext.request.contextPath}/js/active-menu-link.js"></script>
+	
+</h:body>
+
+</html>

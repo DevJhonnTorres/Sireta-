@@ -1,0 +1,84 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.SubCriterioSeleccion" table="sub_criterio_seleccion" >
+        <id name="subCriterioSeleccionId" type="java.lang.Long">
+            <column name="sub_criterio_seleccion_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="criterioSeleccion" class="co.com.arcosoft.modelo.CriterioSeleccion" fetch="select">
+            <column name="criterio_seleccion_id" />
+        </many-to-one>
+        <property name="nombre" type="java.lang.String">
+            <column name="nombre" length="300" />
+        </property>
+        <property name="peso" type="java.lang.Double">
+            <column name="peso" precision="12" scale="4" />
+        </property>
+        <property name="observacion" type="java.lang.String">
+            <column name="observacion" length="3900" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="usuarioCreacion" type="java.lang.Long">
+            <column name="usuario_creacion" />
+        </property>
+        <property name="usuarioModificacion" type="java.lang.Long">
+            <column name="usuario_modificacion" />
+        </property>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="infoAdicional" type="java.lang.String">
+            <column name="info_adicional" length="100" />
+        </property>
+        <property name="infoAdicional2" type="java.lang.String">
+            <column name="info_adicional2" length="100" />
+        </property>
+        <property name="valor" type="java.lang.Double">
+            <column name="valor" precision="12" scale="4" />
+        </property>
+        <property name="largoMadAprov" type="java.lang.Double">
+            <column name="largo_mad_aprov" precision="12" scale="4" />
+        </property>
+        <property name="unidadReal" type="java.lang.Double">
+            <column name="unidad_real" precision="12" scale="4" />
+        </property>
+        <property name="campoAfectado" type="java.lang.String">
+            <column name="campo_afectado" length="50" />
+        </property>
+        <property name="color" type="java.lang.String">
+            <column name="color" length="20" />
+        </property>
+        <property name="secuencia" type="java.lang.Long">
+            <column name="secuencia" />
+        </property>
+        <set name="datAnalisisJerarquicoEvalCriterios" table="dat_analisis_jerarquico_eval_criterio" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="sub_criterio_seleccion_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.DatAnalisisJerarquicoEvalCriterio" />
+        </set>
+        <set name="datAnalisisJerarquicoSubcriterios" table="dat_analisis_jerarquico_subcriterio" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="sub_criterio_seleccion_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.DatAnalisisJerarquicoSubcriterio" />
+        </set>
+        <set name="datMatrizComparacionPareses" table="dat_matriz_comparacion_pares" inverse="true" lazy="true" fetch="select">
+            <key>
+                <column name="sub_criterio_seleccion_id" />
+            </key>
+            <one-to-many class="co.com.arcosoft.modelo.DatMatrizComparacionPares" />
+        </set>
+    </class>
+</hibernate-mapping>

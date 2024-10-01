@@ -1,0 +1,165 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 19/07/2023 11:33:10 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.DatMatrizComparacionPares" table="dat_matriz_comparacion_pares">
+        <id name="datMatrizComparacionParesId" type="java.lang.Long">
+            <column name="dat_matriz_comparacion_pares_id" />
+            <generator class="identity" />
+        </id>
+        <many-to-one name="alternativaSta" class="co.com.arcosoft.modelo.AlternativaSta" fetch="select">
+            <column name="alternativa_sta_id" />
+        </many-to-one>
+        <many-to-one name="proyecto" class="co.com.arcosoft.modelo.Proyecto" fetch="select">
+            <column name="proyecto_id" />
+        </many-to-one>
+        <many-to-one name="criterioSeleccion" class="co.com.arcosoft.modelo.CriterioSeleccion" fetch="select">
+            <column name="criterio_seleccion_id" />
+        </many-to-one>
+        <many-to-one name="subCriterioSeleccion" class="co.com.arcosoft.modelo.SubCriterioSeleccion" fetch="select">
+            <column name="sub_criterio_seleccion_id" />
+        </many-to-one>
+        <property name="compania" type="java.lang.Long">
+            <column name="compania" />
+        </property>
+        <property name="fechaCreacion" type="java.util.Date">
+            <column name="fecha_creacion" length="19" />
+        </property>
+        <property name="fechaModificacion" type="java.util.Date">
+            <column name="fecha_modificacion" length="19" />
+        </property>
+        <property name="estado" type="java.lang.String">
+            <column name="estado" length="1" />
+        </property>
+        <property name="usuarioDigitacion" type="java.lang.Long">
+            <column name="usuario_digitacion" />
+        </property>
+        <property name="variable1" type="java.lang.Double">
+            <column name="variable1" precision="12" scale="4" />
+        </property>
+        <property name="variable2" type="java.lang.Double">
+            <column name="variable2" precision="12" scale="4" />
+        </property>
+        <property name="variable3" type="java.lang.Double">
+            <column name="variable3" precision="12" scale="4" />
+        </property>
+        <property name="variable4" type="java.lang.Double">
+            <column name="variable4" precision="12" scale="4" />
+        </property>
+        <property name="variable5" type="java.lang.Double">
+            <column name="variable5" precision="12" scale="4" />
+        </property>
+        <property name="variable6" type="java.lang.Double">
+            <column name="variable6" precision="12" scale="4" />
+        </property>
+        <property name="variable7" type="java.lang.Double">
+            <column name="variable7" precision="12" scale="4" />
+        </property>
+        <property name="variable8" type="java.lang.Double">
+            <column name="variable8" precision="12" scale="4" />
+        </property>
+        <property name="variable9" type="java.lang.Double">
+            <column name="variable9" precision="12" scale="4" />
+        </property>
+        <property name="variable10" type="java.lang.Double">
+            <column name="variable10" precision="12" scale="4" />
+        </property>
+        <property name="variable11" type="java.lang.Double">
+            <column name="variable11" precision="12" scale="4" />
+        </property>
+        <property name="variable12" type="java.lang.Double">
+            <column name="variable12" precision="12" scale="4" />
+        </property>
+        <property name="variable13" type="java.lang.Double">
+            <column name="variable13" precision="12" scale="4" />
+        </property>
+        <property name="variable14" type="java.lang.Double">
+            <column name="variable14" precision="12" scale="4" />
+        </property>
+        <property name="variable15" type="java.lang.Double">
+            <column name="variable15" precision="12" scale="4" />
+        </property>
+        <property name="variable16" type="java.lang.Double">
+            <column name="variable16" precision="12" scale="4" />
+        </property>
+        <property name="variable17" type="java.lang.Double">
+            <column name="variable17" precision="12" scale="4" />
+        </property>
+        <property name="variable18" type="java.lang.Double">
+            <column name="variable18" precision="12" scale="4" />
+        </property>
+        <property name="variable19" type="java.lang.Double">
+            <column name="variable19" precision="12" scale="4" />
+        </property>
+        <property name="variable20" type="java.lang.Double">
+            <column name="variable20" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada1" type="java.lang.Double">
+            <column name="matriz_normalizada1" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada2" type="java.lang.Double">
+            <column name="matriz_normalizada2" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada3" type="java.lang.Double">
+            <column name="matriz_normalizada3" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada4" type="java.lang.Double">
+            <column name="matriz_normalizada4" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada5" type="java.lang.Double">
+            <column name="matriz_normalizada5" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada6" type="java.lang.Double">
+            <column name="matriz_normalizada6" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada7" type="java.lang.Double">
+            <column name="matriz_normalizada7" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada8" type="java.lang.Double">
+            <column name="matriz_normalizada8" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada9" type="java.lang.Double">
+            <column name="matriz_normalizada9" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada10" type="java.lang.Double">
+            <column name="matriz_normalizada10" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada11" type="java.lang.Double">
+            <column name="matriz_normalizada11" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada12" type="java.lang.Double">
+            <column name="matriz_normalizada12" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada13" type="java.lang.Double">
+            <column name="matriz_normalizada13" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada14" type="java.lang.Double">
+            <column name="matriz_normalizada14" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada15" type="java.lang.Double">
+            <column name="matriz_normalizada15" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada16" type="java.lang.Double">
+            <column name="matriz_normalizada16" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada17" type="java.lang.Double">
+            <column name="matriz_normalizada17" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada18" type="java.lang.Double">
+            <column name="matriz_normalizada18" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada19" type="java.lang.Double">
+            <column name="matriz_normalizada19" precision="12" scale="4" />
+        </property>
+        <property name="matrizNormalizada20" type="java.lang.Double">
+            <column name="matriz_normalizada20" precision="12" scale="4" />
+        </property>
+        <property name="vectorPromedio" type="java.lang.Double">
+            <column name="vector_promedio" precision="12" scale="4" />
+        </property>
+        <property name="relacionConsistencia" type="java.lang.Double">
+            <column name="relacion_consistencia" precision="12" scale="4" />
+        </property>
+    </class>
+</hibernate-mapping>
