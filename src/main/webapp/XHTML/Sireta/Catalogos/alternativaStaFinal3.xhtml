@@ -1,0 +1,795 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	template="/WEB-INF/template/template.xhtml">
+
+
+
+	<ui:define name="content">
+		<p:breadCrumb>
+			<p:menuitem value="Categories" url="#" />
+			<p:menuitem value="Catálogos" url="#" />
+			<p:menuitem value="Alternativas de selección" url="#" />
+		</p:breadCrumb>
+
+		<h:form id="frm">
+			<p:growl id="growl1"></p:growl>
+			<p:panel id="panelDataTablealternativa"
+				header="Alternativas de selección"
+				style="background-color: #99ffcc;  font-size: 1em; ">
+
+				<!-- <p:growl id="men"/>	 -->
+
+				<p:dataTable id="tbl1" value="#{alternativasStaFinalView.data}"
+					var="alternativa" paginator="true" rows="5"
+					rowsPerPageTemplate="5,10,15" reflow="true">
+
+
+					<p:column filterBy="#{alternativa.estado}"
+						style=" font-size: 1em; background-color:#{alternativa.color}; font-weight:bold"
+						sortBy="#{alternativa.estado}">
+						<f:facet name="header">
+							<h:outputText value="Estado" />
+						</f:facet>
+						<h:outputText value="#{alternativa.estado}" />
+					</p:column>
+
+					<p:column filterBy="#{alternativa.nombre}"
+						style=" font-size: 1em; background-color:#{alternativa.color}; font-weight:bold"
+						sortBy="#{alternativa.nombre}">
+						<f:facet name="header">
+							<h:outputText value="Alternativas" />
+						</f:facet>
+						<h:outputText value="#{alternativa.nombre}" />
+					</p:column>
+
+
+
+					<p:column filterBy="#{alternativa.descripcion}"
+						style=" font-size: 1em; background-color:#{alternativa.color}; font-weight:bold"
+						sortBy="#{alternativa.descripcion}">
+						<f:facet name="header">
+							<h:outputText value="Descripción" />
+						</f:facet>
+						<h:outputText value="#{alternativa.descripcion}" />
+					</p:column>
+
+
+
+
+
+					<p:column headerText="Opciones" exportable="false">
+						<div align="center">
+
+
+							<p:commandButton id="btnCalculoTarifas" icon="ui-icon-pencil"
+								process="@this" update=":dialogCalcularTarifas"
+								title="Registrar tarifas" value="Calculo tarifas"
+								actionListener="#{alternativasStaFinalView.action_calcular_tarifas}">
+								<f:attribute name="selectedAlternativaSta"
+									value="#{alternativa}" />
+							</p:commandButton>
+						</div>
+					</p:column>
+
+				</p:dataTable>
+			</p:panel>
+
+		</h:form>
+
+
+
+		<p:dialog id="dialogCalcularTarifas" appendTo="@(body)" draggable="true"
+			closable="true" visible="#{alternativasStaFinalView.showDialog}"
+			resizable="false" modal="true" width="1200">
+			<h:form id="formDialogTarifas">
+				<p:messages id="msgTarifas" />
+				<p:tabView style="margin:1px;" id="tabMapaTarifas"
+					activeIndex="#{alternativasStaFinalView.activeTapIndex}">
+
+					<p:tab title="Formulaciones">
+						<p:panel id="panelTarifas"
+							header="Calculo de tarifas por tecnología de tratamiento de agua">
+						</p:panel>
+ 
+
+							<p:scrollPanel id="panelTecnologiaTratamientoAguaTarifas"
+								header="Tecnologia Tratamiento Agua" mode="native"
+								style="width:1100px; height: 450px">
+
+
+
+								<p:accordionPanel id="idAcordeonPanelTarifas">
+
+									<p:tab id="panelDatosEntradaTarifas" title="DATOS GENERALES">
+
+										<p:panel header="Datos demográficos: ">
+											<h:panelGrid columns="2">
+											
+											
+											
+
+												<h:outputText for="txtPrimarioOsecunTarifas"
+													value=" Tipo de solución:" />
+												<p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
+													filterMatchMode="contains"
+													binding="#{alternativasStaFinalView.txtPrimarioOsecunTarifas}"
+													required="true"
+													requiredMessage="Seleccioné un tipo de tecnología">
+													<f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+													<f:selectItem itemLabel="Primaria" itemValue="Primaria" />
+													<f:selectItem itemLabel="Secundaria" itemValue="Secundaria" />
+
+													<p:ajax process="@this, txtPrimarioOsecunTarifas"
+														listener="#{alternativasStaFinalView.primario_secun_tarifas}"
+														update="dialogCalcularTarifas" />
+												</p:selectOneMenu>
+											 
+
+												<h:outputText for="txtTipoTecnologiaTarifas"
+													value=" Tipo de tecnología primaria:" />
+												<p:selectOneMenu id="txtTipoTecnologiaTarifas" filter="true"
+													filterMatchMode="contains"
+													binding="#{alternativasStaFinalView.txtTipoTecnologiaTarifas}"
+													required="true"
+													requiredMessage="Seleccioné un tipo de tecnología">
+													<f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+													<f:selectItem itemLabel="Uasb Circular"
+														itemValue="uasb_circular" />
+													<f:selectItem itemLabel="Sedimentador Primario"
+														itemValue="sedimentador_pri" />
+													<f:selectItem itemLabel="Laguna Alta Tasa"
+														itemValue="laguna_altat" />
+													<f:selectItem itemLabel="Tanque septico"
+														itemValue="tanque_sep" />
+
+													<p:ajax
+														process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
+														listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
+														update="panelDatosLagunaTarifas,idAcordeonPanelTarifas,panelResultadosLagunaTarifas,
+														paneldatosUasbTarifas,panelresulsUasbTarifas,panelSediPrimarioTarifas,panelSediPrimarioResulTarifas,panelDatosEntradaTanqueTarifas,
+														panelResultadosTanqueTarifas" />
+												</p:selectOneMenu>
+											 
+
+
+
+												<h:outputText for="txtTipoTecnologia2Tarifas"
+													value=" Tipo de tecnología secundaria:" />
+												<p:selectOneMenu id="txtTipoTecnologia2Tarifas" filter="true"
+													filterMatchMode="contains"
+													binding="#{alternativasStaFinalView.txtTipoTecnologia2Tarifas}"
+													required="false"
+													requiredMessage="Seleccioné un tipo de tecnología">
+													<f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+													<f:selectItem itemLabel="Facultiva Bafles"
+														itemValue="facultiva_Bafles" />
+													<f:selectItem itemLabel="Facultiva" itemValue="facultiva" />
+													<f:selectItem itemLabel="Humedal" itemValue="humedal" />
+													<f:selectItem itemLabel="Filtro Anaerobio"
+														itemValue="filtro_anaero" />
+													<f:selectItem itemLabel="Biodigestor"
+														itemValue="Biodigestor" />
+													<f:selectItem itemLabel="Colectores"
+														itemValue="Colectores_Secun" />
+													<f:selectItem itemLabel="Filtro percolador"
+														itemValue="Fpercolador" />
+													<f:selectItem itemLabel="Sedisecunario"
+														itemValue="sedi_secundario" />
+													<f:selectItem itemLabel="Lodos Activados"
+														itemValue="lodos_lactivados" />
+													<p:ajax process="@this,txtTipoTecnologia2Tarifas"
+														listener="#{alternativasStaFinalView.ocultarTecnologiasSecundariasTarifas}"
+														update="idAcordeonPanelTarifas,panelResultadosBiodigestorTarifas,panelDatosBiodigestorTarifas,
+														panelDatosFiltroPercoladorTarifas,panelResultadosFiltroPercoladorTarifas,panelDatosColectorTarifas,panelResultadosColectorTarifas,
+														panelResultadosSedimentadorSecundarioTarifas,panelDatosSedimentadorSecundarioTarifas,panelResultadosLodosActivadosTarifas,
+														panelDatosLodosActivadosTarifas,paneldatosAnaerobiosResultadosTarifas,paneldatosAnaerobiosTarifas,panelDatosFacultivaResulTarifas,paneldatosResultadoshumedalTarifas,panelentradaHumedalTarifas" />
+												</p:selectOneMenu>
+											 
+												
+													<p:inputText style="visibility:hidden"
+													id="txtAlternativaStaIdTarifas"
+													binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
+												</p:inputText>
+
+											</h:panelGrid>
+										</p:panel>
+
+									</p:tab>
+
+
+
+
+									<p:tab id="panelDatosLodosActivadosTarifas"
+										title="DATOS DE ENTRADA LODOS ACTIVADOS"
+										rendered="#{alternativasStaFinalView.ocultarlodosactivados}">
+										<p:panel>
+											<h:panelGrid columns="2">
+													
+												
+												
+											</h:panelGrid>
+										
+										
+										</p:panel>
+										
+
+									</p:tab>
+									
+									<p:tab id="panelResultadosLodosActivadosTarifas"
+										title="RESULTADOS LODOS ACTIVADOS"
+										rendered="#{alternativasStaFinalView.ocultarlodosactivados}">
+
+									</p:tab>
+
+
+									<p:tab id="panelDatosLagunaTarifas" title="Datos laguna alta tasa"
+										rendered="#{alternativasStaFinalView.ocultarLaguna}">
+
+
+
+
+									</p:tab>
+
+									<p:tab id="panelResultadosLagunaTarifas"
+										title="Resultados laguna alta tasa"
+										rendered="#{alternativasStaFinalView.ocultarLaguna}">
+
+
+
+									</p:tab>
+
+									<p:tab id="paneldatosUasbTarifas" title="Entrada DATOS UASB"
+										rendered="#{alternativasStaFinalView.ocultarUasb}">
+
+
+									</p:tab>
+
+									<p:tab id="panelresulsUasbTarifas" title="RESULTADOS DATOS UASB"
+										rendered="#{alternativasStaFinalView.ocultarUasb}">
+ 
+									</p:tab>
+ 
+									<p:tab id="panelSediPrimarioTarifas"
+										title="DATOS Sedimentador Primario"
+										rendered="#{alternativasStaFinalView.ocultarSediprimario}">
+ 
+									</p:tab>
+
+									<p:tab id="panelSediPrimarioResulTarifas"
+										title="Resultados Sedimentador Primario"
+										rendered="#{alternativasStaFinalView.ocultarSediprimario}">
+
+									</p:tab>
+
+
+
+
+									<p:tab id="panelDatosEntradaTanqueTarifas"
+										title="DATOS DE ENTRADA TANQUE SEPTICO"
+										rendered="#{alternativasStaFinalView.ocultarTanqueSeptico}">
+
+
+									</p:tab>
+
+
+
+									<p:tab id="panelResultadosTanqueTarifas"
+										title="RESULTADOS TANQUE SEPTICO"
+										rendered="#{alternativasStaFinalView.ocultarTanqueSeptico}">
+
+
+
+									</p:tab>
+ 
+									
+
+									<p:tab id="panelDatosSedimentadorSecundarioTarifas"
+										title="DATOS DE ENTRADA SEDIMENTADOR SECUNDARIO"
+										rendered="#{alternativasStaFinalView.ocultarsediSecundario}">
+
+									</p:tab>
+
+									<p:tab id="panelResultadosSedimentadorSecundarioTarifas"
+										title="RESULTADOS SEDIMENTADOR SECUNDARIO"
+										rendered="#{alternativasStaFinalView.ocultarsediSecundario}">
+
+									</p:tab>
+
+									<p:tab id="panelDatosFiltroPercoladorTarifas"
+										title="DATOS DE ENTRADA FILTRO PERCOLADOR"
+										rendered="#{alternativasStaFinalView.ocultarFpercolador}">
+
+									</p:tab>
+
+									<p:tab id="panelResultadosFiltroPercoladorTarifas"
+										title="RESULTADOS FILTRO PERCOLADOR"
+										rendered="#{alternativasStaFinalView.ocultarFpercolador}">
+
+									</p:tab>
+
+
+									<p:tab id="panelDatosColectorTarifas"
+										title="DATOS DE ENTRADA COLECTORES"
+										rendered="#{alternativasStaFinalView.ocultarColectores}">
+
+
+
+
+									</p:tab>
+
+									<p:tab id="panelResultadosColectorTarifas"
+										title="RESULTADOS COLECTORES"
+										rendered="#{alternativasStaFinalView.ocultarColectores}">
+
+
+									</p:tab>
+
+
+									<p:tab id="panelDatosBiodigestorTarifas"
+										title="DATOS DE ENTRADA BIODIGESTOR"
+										rendered="#{alternativasStaFinalView.ocultarBiodigestor}">
+
+
+
+									</p:tab>
+
+
+
+
+									<p:tab id="panelResultadosBiodigestorTarifas"
+										title="RESULTADOS BIODIGESTOR"
+										rendered="#{alternativasStaFinalView.ocultarBiodigestor}">
+
+
+
+									</p:tab>
+
+									<p:tab id="panelDatosFacultivaTarifas"
+										title="Datos de entrada laguna Facultiva y Laguna Facultativa Bafles"
+										rendered="#{alternativasStaFinalView.ocultarfacultativabafles}">
+
+
+									</p:tab>
+
+
+									<p:tab id="panelDatosFacultivaResulTarifas"
+										title="Resultados laguna Facultiva y Laguna Facultativa Bafles"
+										rendered="#{alternativasStaFinalView.ocultarfacultativabafles}">
+
+									</p:tab>
+
+
+									<p:tab id="paneldatosAnaerobiosTarifas"
+										title="Entrada de Datos Anaerobios"
+										rendered="#{alternativasStaFinalView.ocultarFanaerobio}">
+
+
+									</p:tab>
+
+
+									<p:tab id="paneldatosAnaerobiosResultadosTarifas"
+										title="Resultados de Datos Anaerobios"
+										rendered="#{alternativasStaFinalView.ocultarFanaerobio}">
+
+
+									</p:tab>
+
+
+
+									<p:tab id="panelentradaHumedalTarifas"
+										title="Entrada de Datos Humedal"
+										rendered="#{alternativasStaFinalView.ocultarHumedal}">
+
+									</p:tab>
+
+
+									<p:tab id="paneldatosResultadoshumedalTarifas"
+										title="Resultados Humedal"
+										rendered="#{alternativasStaFinalView.ocultarHumedal}">
+
+
+									</p:tab>
+
+
+
+
+
+								</p:accordionPanel>
+							</p:scrollPanel>
+
+ 
+
+						<p:panel  >
+							<div align="center">
+								<p:commandButton icon="ui-icon-calculator"
+									value="Cargar recursos">
+									
+								</p:commandButton>
+								<p:commandButton icon="ui-icon-disk" value="Guardar"
+									update="dialogCalcularTarifas :frm " />
+
+							</div>
+						</p:panel>
+
+					</p:tab>
+
+					<p:tab title="Costos de Administración ">
+						<p:scrollPanel style="width:1000px; height: 650px">
+							<p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
+
+								<p:dataTable id="tablaTarifasPrincipalTarifas"
+									value="#{alternativasStaFinalView.dataDetalle}"
+									var="listaRecursos" scrollable="true" resizableColumns="true"
+									style="margin-bottom:20px" paginator="true" rows="5"
+									rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
+									widgetVar="cellEventos">
+
+
+									<p:column headerText="Tipo Recurso" width="250"
+										style="background-color: #{listaRecursos.colorTipoCosto}">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.tipoRecurso}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.tipoRecurso}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Nombre" width="250"
+										style="background-color: #{listaRecursos.colorTipoCosto}">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.nombreRecurso}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.nombreRecurso}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Codigo" width="50"
+										style="background-color: #{listaRecursos.colorTipoCosto}">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.codigoRecurso}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.codigoRecurso}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="clasificacion" width="150"
+										style="background-color: #{listaRecursos.colorTipoCosto}">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.clasificacion}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.clasificacion}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Unidad de medida" width="60">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.descUnidadMedida}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
+													filter="true" filterMatchMode="contains"
+													value="#{listaRecursos.descUnidadMedida}" autoWidth="false"
+													style="width: 160; font-size: 0.9em;" required="false"
+													requiredMessage="Seleccione el tipo de unidad de medida">
+													<f:selectItem
+														itemLabel="Seleccione el tipo de unidad de medida"
+														itemValue="" noSelectionOption="true" />
+													<f:selectItem itemLabel="kg" itemValue="kg" />
+													<f:selectItem itemLabel="m3" itemValue="m3" />
+													<f:selectItem itemLabel="m2" itemValue="m2" />
+													<f:selectItem itemLabel="ml" itemValue="ml" />
+													<f:selectItem itemLabel="un" itemValue="un" />
+												</p:selectOneMenu>
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Precio unitario" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<p:inputNumber style="font-size: 0.9em;" readonly="true"
+													value="#{listaRecursos.valorUnitario}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.valorUnitario}" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Cantidad" width="60">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.cantidad}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.cantidad}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Valor total:" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<p:inputNumber style="font-size: 0.9em;" readonly="true"
+													value="#{listaRecursos.valorTotal}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.valorTotal}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Observación:" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos.observacion}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos.observacion}" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+
+								</p:dataTable>
+								<p:panelGrid id="panelGridSubTotalesTarifas">
+									<p:row>
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+
+											</h:panelGrid>
+										</p:column>
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+
+											</h:panelGrid>
+										</p:column>
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+
+											</h:panelGrid>
+										</p:column>
+
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+											</h:panelGrid>
+
+										</p:column>
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+												 
+											</h:panelGrid>
+										</p:column>
+
+									</p:row>
+								</p:panelGrid>
+
+							</p:panel>
+
+							<p:panel id="tabCostosSecundarioTarifas"
+								header="Costos Tecnologia secundaria: ">
+
+								<p:dataTable id="tablaTarifasSecundariaTarifas"
+									value="#{alternativasStaFinalView.dataDetalle2}"
+									var="listaRecursos2" scrollable="true" resizableColumns="true"
+									style="margin-bottom:20px" paginator="true" rows="5"
+									rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
+									widgetVar="cellEventos2">
+
+
+
+									<p:column headerText="Nombre" width="250">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.nombreRecurso}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.nombreRecurso}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Codigo" width="50">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.codigoRecurso}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.codigoRecurso}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="clasificacion" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.clasificacion}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.clasificacion}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Unidad de medida" width="60">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.descUnidadMedida}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:selectOneMenu id="txtDescUnidadMedida2" effect="fade"
+													filter="true" filterMatchMode="contains"
+													value="#{listaRecursos2.descUnidadMedida}"
+													autoWidth="false" style="width: 160; font-size: 0.9em;"
+													required="false"
+													requiredMessage="Seleccione el tipo de unidad de medida">
+													<f:selectItem
+														itemLabel="Seleccione el tipo de unidad de medida"
+														itemValue="" noSelectionOption="true" />
+													<f:selectItem itemLabel="kg" itemValue="kg" />
+													<f:selectItem itemLabel="m3" itemValue="m3" />
+													<f:selectItem itemLabel="m2" itemValue="m2" />
+													<f:selectItem itemLabel="ml" itemValue="ml" />
+													<f:selectItem itemLabel="un" itemValue="un" />
+												</p:selectOneMenu>
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Precio unitario" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<p:inputNumber style="font-size: 0.9em;" readonly="true"
+													value="#{listaRecursos2.valorUnitario}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.valorUnitario}" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Cantidad" width="60">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.cantidad}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.cantidad}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Valor total:" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<p:inputNumber style="font-size: 0.9em;" readonly="true"
+													value="#{listaRecursos2.valorTotal}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.valorTotal}" disabled="true" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+									<p:column headerText="Observación:" width="150">
+										<p:cellEditor>
+											<f:facet name="output">
+												<h:outputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.observacion}" />
+											</f:facet>
+											<f:facet name="input">
+												<p:inputText style="font-size: 0.9em;"
+													value="#{listaRecursos2.observacion}" />
+											</f:facet>
+										</p:cellEditor>
+									</p:column>
+
+
+								</p:dataTable>
+								<p:panelGrid id="panelGridSubTotales2Tarifas">
+									<p:row>
+
+										<p:column style="text-align:right">
+										<h:panelGrid columns="1">
+
+
+											</h:panelGrid>
+										</p:column>
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+
+											</h:panelGrid>
+										</p:column>
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+
+											</h:panelGrid>
+										</p:column>
+
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+ 
+											</h:panelGrid>
+										</p:column>
+
+
+
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+
+
+												 
+											</h:panelGrid>
+										</p:column>
+
+									</p:row>
+								</p:panelGrid>
+							</p:panel>
+
+						</p:scrollPanel>
+					</p:tab>
+
+				</p:tabView>
+			</h:form>
+		</p:dialog>
+
+
+	</ui:define>
+</ui:composition>

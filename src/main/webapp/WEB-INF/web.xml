@@ -130,7 +130,7 @@ version="3.0">
 
   <context-param>
     <param-name>primefaces.THEME</param-name>
-    <param-value>nova-colored</param-value>
+    <param-value>nova-light</param-value>
   </context-param>
 
   <session-config>

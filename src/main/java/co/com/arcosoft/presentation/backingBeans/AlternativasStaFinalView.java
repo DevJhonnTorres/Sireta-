@@ -1025,6 +1025,13 @@ public class AlternativasStaFinalView implements Serializable {
 	private InputText txtTbiodigestorTiempoDeDigestionAnaerobia;
 	private InputText txtTbiodigestorTrh;
 	private InputText txtTbiodigestorVolumenDelTanqueDeBiodigestor;
+	
+	/*** 09/10/2024 nuevos campos para el calculo de tarifas**/
+	private SelectOneMenu txtPrimarioOsecunTarifas;
+	private SelectOneMenu txtTipoTecnologiaTarifas;
+	private SelectOneMenu txtTipoTecnologia2Tarifas;
+	private InputText txtAlternativaStaIdTarifas;
+	
 
 	public AlternativasStaFinalView() {
 		super();
@@ -7973,6 +7980,7 @@ public class AlternativasStaFinalView implements Serializable {
 				ocultarTanqueSeptico = "false";
 
 				entity = lista.get(0);
+
 				txtTipoTecnologia.setValue(null);
 				if (txtTipoTecnologia != null) {
 					txtTipoTecnologia.setValue(null);
@@ -9422,23 +9430,24 @@ public class AlternativasStaFinalView implements Serializable {
 			if (priamrioSecun.equals("Primaria")) {
 
 				if (tipoTecnologiaFinal != null && tipoTecnologiaFinal.equals("uasb_circular")) {
-					
+
 					Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
-					"uasb_circular" };
-						List<TecnologiaTratamientoAguaUasbcircu> lista=null;
-				
-						lista = (alternativaStaIdFinal != null)
-								? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaUasbcircu(condicion, null, null)
-								: null;
-				
-						if (lista != null && lista.size() > 0) {
-							Long idRegistro = lista.get(0).getTecnologiaTratamientoAguaId();
-							action_modify_uasb_circular(idRegistro);
-							
-						}else {
-							action_create_uasb_circular();
-						}	
-					 
+							"uasb_circular" };
+					List<TecnologiaTratamientoAguaUasbcircu> lista = null;
+
+					lista = (alternativaStaIdFinal != null)
+							? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaUasbcircu(condicion, null,
+									null)
+							: null;
+
+					if (lista != null && lista.size() > 0) {
+						Long idRegistro = lista.get(0).getTecnologiaTratamientoAguaId();
+						action_modify_uasb_circular(idRegistro);
+
+					} else {
+						action_create_uasb_circular();
+					}
+
 				} else if (tipoTecnologiaFinal != null && tipoTecnologiaFinal.equals("tanque_sep")) {
 					action_create_laguna_tanque_septico();
 				} else if (tipoTecnologiaFinal != null && tipoTecnologiaFinal.equals("sedimentador_pri")) {
@@ -10491,9 +10500,10 @@ public class AlternativasStaFinalView implements Serializable {
 
 		return "";
 	}
+
 	public String action_modify_uasb_circular(Long idRegistro) {
 		try {
-			TecnologiaTratamientoAguaUasbcircu entityUasb=null;
+			TecnologiaTratamientoAguaUasbcircu entityUasb = null;
 			entityUasb = businessDelegator2View.getTecnologiaTratamientoAguaUasbcircu(idRegistro);
 
 			// Long tecnologiaTratamientoAguaId =
@@ -11002,10 +11012,8 @@ public class AlternativasStaFinalView implements Serializable {
 		Double concretoIncR = FacesUtils.checkDouble(txtFacultivaConcretosIncRefuerzo);
 		Double benelfondo = FacesUtils.checkDouble(txtFacultivaBEnElFondo);
 		Double bArribaUtilAsumido = FacesUtils.checkDouble(txtFacultivaBArribaUtilAsumido);
-		
 		Double tuberias = FacesUtils.checkDouble(txtFacultivaTuberias);
 		Double calculoArea = calculoAreafinal;
-		Double empradizacion = 0.0;
 		Double areaRequeridaHecta = FacesUtils.checkDouble(txtFacultivaAreaRequeridaHectareas);
 		// calculados
 		Double excavacion = 0.0;
@@ -11026,7 +11034,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double c52 = 0.0;
 		Double c5 = 0.0;
 		Double c7 = 0.0;
-		Double podaverde = 0.0;
 		if (b2 != null && numeroUnidades != null) {
 			Long id = selectedAlternativaSta.getAlternativaStaId();
 			Object[] condicion = { "alternativaStaId", true, id, "=" };
@@ -11043,7 +11050,7 @@ public class AlternativasStaFinalView implements Serializable {
 				c52 = FacesUtils.checkDouble(txtFacultivaPorcenRemDbo5);
 				c5 = FacesUtils.checkDouble(txtCdeDboEfluentemgl);
 				c7 = FacesUtils.checkDouble(txtCdeSstEfluenteMgl);
-				b5 = c52 *c5*c7* 0.2 * 86400 / (1040 * 1000000 / 0.04);
+				b5 = c52 * c5 * c7 * 0.2 * 86400 / (1040 * 1000000 / 0.04);
 
 				// =(LAAT!C65*(LAAT!C97*LAAT!C70*86400/1000000)+0,1*(LAAT!C96*LAAT!C68*LAAT!C65*86400/1000000))/(1020*0,08)
 				// (UASB!C65*(UASB!C86*UASB!C70*86400/1000000)+0,2*(UASB!C85*UASB!C34*UASB!C65*86400/1000000))/(1020*0,04)
@@ -11174,7 +11181,6 @@ public class AlternativasStaFinalView implements Serializable {
 						Double constante = calculoArea - areaRequeridaHecta * 10000;
 
 						cantidad = constante;
-						empradizacion = cantidad ; 
 					}
 
 					// Obra electrica
@@ -11366,36 +11372,18 @@ public class AlternativasStaFinalView implements Serializable {
 						valorUnitario = cantidad * 12;
 					}
 
-					
 					// Personal op. calif. 1 Tecn. quÃ­mico
 					if (data.getCodigo().equals("Tal6.40") && b2 != null) {
 
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-						    cantidad = 0.25;
-						} if (b2 < 0.7) {
-						    cantidad = 0.25;
-						} else if (b2 > 0.7) {
-						    cantidad = 0.5;
-						}
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
 					}
 
 					// Personal op. calif. 1 Tecn. electric.
 
 					if (data.getCodigo().equals("Tal6.41") && b2 != null) {
 
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-						    cantidad = 0.25;
-						} if (b2 < 0.7) {
-						    cantidad = 0.25;
-						} else if (b2 > 0.7) {
-						    cantidad = 0.5;
-						}
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
+
 					}
 
 					// Personal op. no calif. operadores
@@ -11403,129 +11391,183 @@ public class AlternativasStaFinalView implements Serializable {
 					if (data.getCodigo().equals("Tal6.42") && b2 != null) {
 
 						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-						    cantidad = 0.5;
-						}  if (b2 < 0.7) {
-						    cantidad = 0.5;
+							cantidad = 0.25;
+						}
+						if (b2 < 0.09) {
+							cantidad = 1.0;
+						}
+						if (b2 < 0.7) {
+							cantidad = 1.0;
 						} else if (b2 > 0.7) {
-						    cantidad = 1.0;
+							cantidad = 2.0;
 						}
 						valorUnitario = cantidad * 12;
-					} // =SI(B2<0,01;0;SI(B2<0,09;0,5;SI(B2<0,7;0,5;SI(B2>0,7;1))))
-
+					}
 
 					// Personal adicional
 					if (data.getCodigo().equals("Tal6.43") && b2 != null) {
-						
-						Double caldec = 0.0;
-						
+
 						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-						    cantidad = 0.5;
-						} if (b2 < 0.7) {
-						    cantidad = 0.5;
-						} if (b2 >= 0.7) { 
-							cantidad = 1.0;
+							cantidad = 0.25;
 						}
-						cantidad = caldec*2;
-						
+						if (b2 < 0.09) {
+							cantidad = 0.1;
+						}
+						if (b2 < 0.7) {
+							cantidad = 2.0;
+						} else if (b2 > 0.7) {
+							cantidad = 3.0;
+						}
 						valorUnitario = cantidad * 12;
 					}
 
-					
-					//Transporte de lodos sitio final
+					// Compra de insumos de aseo
+					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
+
+						cantidad = b2 / 0.09;
+						valorUnitario = cantidad * 12;
+					}
+
+					// Mantenimiento sistema de biogas/aÃ±o
+
+					if (data.getCodigo().equals("Tal6.45")) {
+
+						cantidad = 0.0;
+						valorUnitario = cantidad * 12;
+					}
+
+					// Mantenimiento equipo de bombeo de lodos extracciÃ³n
+
+					if (data.getCodigo().equals("Tal6.46")) {
+
+						cantidad = 0.0;
+						valorUnitario = cantidad * 12;
+					}
+
+					// Mantenimiento equipos de aeraciÃ³n
+
+					if (data.getCodigo().equals("Tal6.47")) {
+
+						cantidad = 0.0;
+					}
+
+					// Mantenimiento equipos de distribuciÃ³n filtro percolador
+					if (data.getCodigo().equals("Tal6.48")) {
+
+						cantidad = 0.0;
+					}
+
+					// Mantemiento equipos barrelodos
+					if (data.getCodigo().equals("Tal6.49")) {
+
+						cantidad = 0.0;
+					}
+
+					// Insumos Mantenimiento alcantarillado
+
+					if (data.getCodigo().equals("Tal6.49")) {
+
+						cantidad = 0.0;
+					}
+
+					// EnergÃ­a bombeo agua cruda
+
+					if (data.getCodigo().equals("Tal6.51")) {
+
+						cantidad = 0.0;
+					}
+
+					// EnergÃ­a bombeo agua tratada recirculaciÃ³n
+
+					if (data.getCodigo().equals("Tal6.52") && numeroUnidades != null) {
+
+						cantidad = numeroUnidades;
+					}
+
+					// EnergÃ­a brazo distribuidor
+
+					if (data.getCodigo().equals("Tal6.53")) {
+
+						cantidad = 0.0;
+					}
+
+					// EnergÃ­a bombeo lodos
+
+					if (data.getCodigo().equals("Tal6.54") && b5 != null) {
+
+						Double c60 = (b5) / (3600 * 1);
+
+						cantidad = (c60) * 10.2 * 20 * 1 / (0.85 * 0.85);
+						valorUnitario = cantidad * 12;
+					}
+
+					// EnergÃ­a barrelodos
+
+					if (data.getCodigo().equals("Tal6.54")) {
+
+						cantidad = 0.0;
+					}
+
+//Retiro de lodos primarios lagunas
+
+					if (data.getCodigo().equals("Tal6.56") && b5 != null) {
+
+						if (b5 < 10) {
+							cantidad = 1.0;
+						}
+						if (b5 < 20) {
+							cantidad = 2.0;
+						}
+						if (b5 < 30) {
+							cantidad = 3.0;
+						}
+						if (b5 < 40) {
+							cantidad = 4.0;
+						}
+						if (b5 < 50) {
+							cantidad = 5.0;
+						}
+						if (b5 >= 50) {
+							cantidad = 6.0;
+						}
+						valorUnitario = cantidad * 12;
+					}
+
+//Transporte de lodos sitio final
 
 					if (data.getCodigo().equals("Tal6.57") && b5 != null) {
-						
+						Double calcanti = 0.0;
+						Double caldedic = (b5 * 0.001 / 0.08) / 10;
 
 						if (b5 < 10) {
-							cantidad = 1.0;
+							calcanti = 1.0;
 						}
 						if (b5 < 20) {
-							cantidad = 2.0;
+							calcanti = 2.0;
 						}
 						if (b5 < 30) {
-							cantidad = 3.0;
+							calcanti = 3.0;
 						}
 						if (b5 < 40) {
-							cantidad = 4.0;
+							calcanti = 4.0;
 						}
 						if (b5 < 50) {
-							cantidad = 5.0;
+							calcanti = 5.0;
 						}
 						if (b5 >= 50) {
-							cantidad = 6.0;
+							calcanti = 6.0;
 						}
 
+						cantidad = calcanti * caldedic;
 						valorUnitario = cantidad * 12;
 					}
 
-					// ing de planta
+//Transporte de material podado
+					if (data.getCodigo().equals("Tal6.58")) {
 
-					if (data.getCodigo().equals("Tal6.60")&& b2 != null) {
-						
-						
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						}  if (b2 < 0.09) {
-							cantidad = 0.5;
-						} if (b2 < 0.7) {
-							cantidad = 0.5;
-						} else if (b2 > 0.7) {
-							cantidad = 1.0;
-						}
-						valorUnitario = cantidad * 12;
-					}
-					
-					
-					
-					//poda zona verde 
-					if (data.getCodigo().equals("Tal7.07")&& empradizacion != null && numeroDeUnidad != null) {
-
-						cantidad = empradizacion*numeroDeUnidad;
-						podaverde = cantidad;
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
 					}
 
-					
-					//Transporte de material podado zona verde
-					if (data.getCodigo().equals("Tal7.08")&& podaverde != null) {
-
-						cantidad = podaverde*0.1*0.5/10;
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					
-					//Retiro de lodos facultativa
-
-					if (data.getCodigo().equals("Tal7.13")&& b5 != null) {
-						
-						if (b5 < 10) {
-							cantidad = 1.0;
-						}
-						if (b5 < 20) {
-							cantidad = 2.0;
-						}
-						if (b5 < 30) {
-							cantidad = 3.0;
-						}
-						if (b5 < 40) {
-							cantidad = 4.0;
-						}
-						if (b5 < 50) {
-							cantidad = 5.0;
-						}
-						if (b5 >= 50) {
-							cantidad = 6.0;
-						}
-
-						valorUnitario = cantidad * 12;
-					}
-					
-					
-					
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
 					Double valorTotal = valorUnitario * cantidad;
@@ -11589,7 +11631,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double lienderos = FacesUtils.checkDouble(txtDistanciaLinderosParaAreaUnificado);
 		Double rellenomaterialsitio = 0.0;
 		Double mallas = 0.0;
-		Double empradizacion = 0.0;
 
 		// ingresadas por el usu
 		Double anchoAnaerobios = FacesUtils.checkDouble(txtAncho);
@@ -11610,40 +11651,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double SuministroVaciadoConcretoEstructural4000PsiLosaInferior = 0.0;
 		Double SuministroVaciadoConcretoEstructural4000PsiLosaSupe = 0.0;
 		Double SuministroVaciadOConcretoEstructural4000PsiMuros = 0.0;
-		
-		
-		Double b2 = 0.0;
-		Double b7 = 0.0;
-		Double b8 = 0.0;
-		Double b5 = 0.0;
-		Double b2Ante = 0.0;
-		Double c97 = 0.0;
-		Double numeroUnidades = 0.0;
-		Double c22 = 0.0;
-		
-		Double podaverde = 0.0;
-		
-		if (b2 != null && numeroUnidades != null) {
-			Long id = selectedAlternativaSta.getAlternativaStaId();
-			Object[] condicion = { "alternativaStaId", true, id, "=" };
-			List<AlternativaSta> lista = (id != null)
-					? businessDelegatorView.findByCriteriaInAlternativaSta(condicion, null, null)
-					: null;
-
-			if (lista != null) {
-				b2Ante = FacesUtils.checkDouble(txtCddQmedioLsunificacion);
-				b2 = b2Ante / 1000;
-				numeroUnidades = lista.get(0).getDdcNumeroDeUnidades();
-				b7 = lista.get(0).getDdNumeroDeHabitantesPorVivienda();
-				b8 = lista.get(0).getCddDotacionNeta();
-				c22 = FacesUtils.checkDouble(txtHuarticulosremocionDbo5Porcen);
-				b5 = b2Ante *c22 * 0.2 * 86400 / (1040 * 1000000 / 0.04);
-				
-				// =(LAAT!C65*(LAAT!C97*LAAT!C70*86400/1000000)+0,1*(LAAT!C96*LAAT!C68*LAAT!C65*86400/1000000))/(1020*0,08)
-				// (UASB!C65*(UASB!C86*UASB!C70*86400/1000000)+0,2*(UASB!C85*UASB!C34*UASB!C65*86400/1000000))/(1020*0,04)
-			}
-
-		}
 
 		if (dataDetalle2 != null && dataDetalle2.size() > 0) {
 			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetalle2) {
@@ -11764,7 +11771,6 @@ public class AlternativasStaFinalView implements Serializable {
 						Double CalArea = ((anchoM + 2 * lienderos) * (largoM + 2 * lienderos));
 
 						cantidad = (CalArea - AresSuperficialm2);
-						empradizacion = cantidad;
 					}
 
 					// retiro sorbantes
@@ -11797,200 +11803,13 @@ public class AlternativasStaFinalView implements Serializable {
 
 						cantidad = 1.0;
 					}
-					
-					// Personal op. calif. 1 Tecn. quÃ­mico
-					if (data.getCodigo().equals("Tal6.40") && b2 != null) {
-
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-							cantidad = 0.125;
-						}  if (b2 < 0.7) {
-							cantidad = 0.25;
-						} else if (b2 >= 0.7) { 
-							cantidad = 0.25;
-						}
-						valorUnitario = cantidad * 12;
-					}
-
-					// Personal op. calif. 1 Tecn. electric.
-
-					if (data.getCodigo().equals("Tal6.41") && b2 != null) {
-
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-							cantidad = 0.125;
-						}  if (b2 < 0.7) {
-							cantidad = 0.25;
-						} else if (b2 >= 0.7) { 
-							cantidad = 0.25;
-						}
-						valorUnitario = cantidad * 12;
-					}
-
-					// Personal op. no calif. operadores
-
-					if (data.getCodigo().equals("Tal6.42") && b2 != null) {
-
-						Double caldec = 0.0;
-						
-						if (b2 < 0.01) {
-							caldec = 0.0;
-						}
-						if (b2 < 0.09) {
-							caldec = 0.25;
-						}
-						if (b2 < 0.7) {
-							caldec = 0.5;
-							
-						} else if (b2 >= 0.7) {
-							caldec = 0.5;
-						}
-						
-						cantidad = caldec*3;
-						
-						valorUnitario = cantidad * 12;
-					}
-
-					// Personal adicional
-					if (data.getCodigo().equals("Tal6.43") && b2 != null) {
-						
-						Double caldec = 0.0;
-						
-						if (b2 < 0.01) {
-							caldec = 0.0;
-						}
-						if (b2 < 0.09) {
-							caldec = 0.25;
-						}
-						if (b2 < 0.7) {
-							caldec = 0.5;
-							
-						} else if (b2 >= 0.7) {
-							caldec = 0.5;
-						}
-						
-						cantidad = caldec*3;
-						
-						valorUnitario = cantidad * 12;
-					}
-
-					// Compra de insumos de aseo
-					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
-
-						cantidad = Math.ceil(b2/0.09);
-						valorUnitario = cantidad * 12;
-					}
-
-					//Transporte de lodos sitio final
-
-					if (data.getCodigo().equals("Tal6.57") && b5 != null) {
-						Double calcanti = 0.0;
-						Double caldedic = (b5 * 365);
-
-						if (caldedic < 10) {
-							calcanti = 1.0;
-						}
-						if (caldedic < 20) {
-							calcanti = 2.0;
-						}
-						if (caldedic < 30) {
-							calcanti = 3.0;
-						}
-						if (caldedic < 40) {
-							calcanti = 4.0;
-						}
-						if (caldedic < 50) {
-							calcanti = 5.0;
-						}
-						if (caldedic >= 50) {
-							calcanti = 6.0;
-						}
-
-						cantidad = calcanti ;
-						valorUnitario = cantidad * 12;
-					}
-
-					// ing de planta
-
-					if (data.getCodigo().equals("Tal6.60")&& b2 != null) {
-						
-						
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-							cantidad = 0.25;
-						} if (b2 < 0.7) {
-							cantidad = 0.5;
-						}  if(b2 >= 0.7) {
-							cantidad = 0.5; 
-						}
-						valorUnitario = cantidad * 12;
-					}
-					
-					
-					
-					//Tpoda zona verde 
-					if (data.getCodigo().equals("Tal7.07")&& empradizacion != null && numeroDeUnidad != null) {
-
-						cantidad = empradizacion*numeroDeUnidad;
-						valorUnitario = cantidad * 12;
-						podaverde = 0.0;
-					}
-
-					
-					//Transporte de material podado zona verde
-					if (data.getCodigo().equals("Tal7.08")&& podaverde != null) {
-
-						cantidad = podaverde*0.1*0.5/10;
-						valorUnitario = cantidad * 12;
-					}
-					
-					
-					//Retiro de lodos humedal
-
-					if (data.getCodigo().equals("Tal7.12")&& b5 != null) {
-						
-						Double calcanti = 0.0;
-						Double caldedic = (b5 * 365);
-
-						if (caldedic < 10) {
-							calcanti = 1.0;
-						}
-						if (caldedic < 20) {
-							calcanti = 2.0;
-						}
-						if (caldedic < 30) {
-							calcanti = 3.0;
-						}
-						if (caldedic < 40) {
-							calcanti = 4.0;
-						}
-						if (caldedic < 50) {
-							calcanti = 5.0;
-						}
-						if (caldedic >= 50) {
-							calcanti = 6.0;
-						}
-
-						cantidad = calcanti ;
-						valorUnitario = cantidad * 12;
-					}
-					
-					
-					
-					
-					
 
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
 					Double valorTotal = valorUnitario * cantidad;
 					valorTotal = (double) Math.round((valorTotal) * 1000) / 1000;
 					dto.setValorTotal(valorTotal);
-					if(valorTotal!=0.0) {
-						dataDetalle2.add(dto);
-						}
+					dataDetalle2.add(dto);
 					Double subTotalRecursos = 0.0;
 					if (dataDetalle2 != null && dataDetalle2.size() > 0) {
 						for (TecnologiaTratamientoAguaDetalleDTO dataDet : dataDetalle2) {
@@ -12050,15 +11869,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double c97 = 0.0;
 		Double numeroUnidades = 0.0;
 		Double b17 = 0.0;
-		// variables sedi-lodos 
-		Double NumUnised = 0.0;
-		Double d72 = 0.0;
-		Double b3 = 0.0;
-		Double b21 = 0.0;
-		Double b24 = 0.0;
-		Double b25 = 0.0;
-		Double c39 = 0.0;
-		Double empradizacionlodos = 0.0;
 		if (b2 != null && numeroUnidades != null) {
 			Long id = selectedAlternativaSta.getAlternativaStaId();
 			Object[] condicion = { "alternativaStaId", true, id, "=" };
@@ -12073,15 +11883,7 @@ public class AlternativasStaFinalView implements Serializable {
 				b8 = lista.get(0).getCddDotacionNeta();
 				b17 = FacesUtils.checkDouble(txtLactivadosNumeroDeUnidades);
 				numeroUnidades = lista.get(0).getDdcNumeroDeUnidades();
-				NumUnised = FacesUtils.checkDouble(txtNumeroUndSedi);
-				d72 = FacesUtils.checkDouble(txtSSTefluentemgLsedi);
-				b3 = (NumUnised*d72)/(1020*0.04);
-				b21 = FacesUtils.checkDouble(txtLactivadosVolumenDelTanqueDeAeracion);
-				b24 = FacesUtils.checkDouble(txtLactivadosProfundidadUtilMUnidad);
-				b25 = FacesUtils.checkDouble(txtLactivadosAnchoMUnidad);
-				c39 = (b24+b17*b25)*0.5 ;
-				
-				
+
 				/*
 				 * b2Ante = lista.get(0).getCaudalMaximoMensual(); b2 = b2Ante/1000; b7 =
 				 * lista.get(0).getDdNumeroDeHabitantesPorVivienda(); b8 =
@@ -12136,7 +11938,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double tuberiaAlimentacion8 = 0.0;
 		Double Casetadebombeo = 0.0;
 		Double cerramineto = 0.0;
-		
 
 		if (dataDetalle != null && dataDetalle.size() > 0) {
 			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetalle) {
@@ -12360,7 +12161,6 @@ public class AlternativasStaFinalView implements Serializable {
 					if (data.getCodigo().equals("Tal4.05") && anchom != null && longitudM != null && calAREA != null) {
 
 						cantidad = calAREA - anchom * longitudM;
-						empradizacionlodos = cantidad ;
 					}
 
 					// retiro de sobrantes
@@ -12400,7 +12200,181 @@ public class AlternativasStaFinalView implements Serializable {
 
 					// inicio de OYM
 
-					
+					// Personal admin. calif. 1 administrador
+					if (data.getCodigo().equals("Tal6.33") && b2 != null) {
+
+						Double caldedic = 0.0;
+						Double calcanti = 0.0;
+
+						if (b2 < 0.01) {
+							caldedic = 0.125;
+						}
+						if (b2 < 0.09) {
+							caldedic = 0.25;
+						}
+						if (b2 < 0.7) {
+							caldedic = 0.5;
+						}
+						if (b2 > 0.7) {
+							caldedic = 0.5;
+						}
+
+						if (b2 < 0.01) {
+							calcanti = 0.125;
+						}
+						if (b2 < 0.09) {
+							calcanti = 0.25;
+						}
+						if (b2 < 0.7) {
+							calcanti = 0.5;
+						}
+						if (b2 > 0.7) {
+							calcanti = 1.0;
+						}
+
+						cantidad = caldedic * calcanti;
+						valorUnitario = cantidad * 12;
+					}
+
+					// Personal de vigilancia
+
+					if (data.getCodigo().equals("Tal6.34") && b2 != null) {
+
+						Double caldedic = 0.0;
+						Double calcanti = 0.0;
+
+						if (b2 < 0.01) {
+							caldedic = 0.125;
+						}
+						if (b2 < 0.09) {
+							caldedic = 0.25;
+						}
+						if (b2 < 0.7) {
+							caldedic = 0.5;
+						}
+						if (b2 > 0.7) {
+							caldedic = 0.5;
+						}
+
+						if (b2 < 0.01) {
+							calcanti = 0.125;
+						}
+						if (b2 < 0.09) {
+							calcanti = 0.25;
+						}
+						if (b2 < 0.7) {
+							calcanti = 0.5;
+						}
+						if (b2 > 0.7) {
+							calcanti = 1.0;
+						}
+
+						cantidad = caldedic * calcanti;
+						valorUnitario = cantidad * 12;
+
+					}
+
+					// Personal admin. no calif. 1 secretaria
+
+					if (data.getCodigo().equals("Tal6.35") && b2 != null) {
+
+						Double caldedic = 0.0;
+						Double calcanti = 0.0;
+
+						if (b2 < 0.01) {
+							caldedic = 0.125;
+						}
+						if (b2 < 0.09) {
+							caldedic = 0.25;
+						}
+						if (b2 < 0.7) {
+							caldedic = 0.5;
+						}
+						if (b2 > 0.7) {
+							caldedic = 0.5;
+						}
+
+						if (b2 < 0.01) {
+							calcanti = 0.125;
+						}
+						if (b2 < 0.09) {
+							calcanti = 0.25;
+						}
+						if (b2 < 0.7) {
+							calcanti = 0.5;
+						}
+						if (b2 > 0.7) {
+							calcanti = 1.0;
+						}
+
+						cantidad = caldedic * calcanti;
+						valorUnitario = cantidad * 12;
+
+					}
+
+					// Math.ceil(0.4 * (B2 * 86400 * 1000 * 0.85) / (B7 * B8));
+
+					// PapelerÃ­a
+					if (data.getCodigo().equals("Tal6.36") && b2 != null && b7 != null && b8 != null) {
+
+						cantidad = Math.ceil(0.4 * (b2 * 86400 * 1000 * 0.85) / (b7 * b8));
+						;
+						valorUnitario = cantidad * 12;
+					}
+
+					// Servicio de agua
+
+					if (data.getCodigo().equals("Tal6.37") && b2 != null) {
+
+						if (b2 < 0.01) {
+							cantidad = 0.15 * b2 * 86400;
+						}
+						if (b2 < 0.09) {
+							cantidad = 0.03 * b2 * 86400;
+						}
+						if (b2 < 0.7) {
+							cantidad = b2 * 0.01 * 86400;
+						} else if (b2 > 0.7) {
+							cantidad = 0.02 * b2 * 86400;
+						}
+
+						valorUnitario = cantidad * 12;
+					}
+
+					// Servicio de energÃ­a elÃ©ctrica
+
+					if (data.getCodigo().equals("Tal6.38") && b2 != null) {
+						if (b2 < 0.01) {
+							cantidad = 0.35 * b2 * 86400;
+						}
+						if (b2 < 0.09) {
+							cantidad = 0.05 * b2 * 86400;
+						}
+						if (b2 < 0.7) {
+							cantidad = b2 * 0.025 * 86400;
+						} else if (b2 > 0.7) {
+							cantidad = 0.045 * b2 * 86400;
+						}
+						valorUnitario = cantidad * 12;
+					}
+
+					// AnÃ¡lisis de laboratorio/aÃ±o
+					if (data.getCodigo().equals("Tal6.39") && b2 != null) {
+
+						if (b2 < 0.01) {
+							cantidad = 1.0;
+						}
+						if (b2 < 0.09) {
+							cantidad = 2.0;
+						}
+						if (b2 < 0.7) {
+							cantidad = 3.0;
+						} else if (b2 > 0.7) {
+							cantidad = 3.0;
+						}
+
+						valorUnitario = cantidad * 12;
+					}
 
 					// Personal op. calif. 1 Tecn. quÃ­mico
 					if (data.getCodigo().equals("Tal6.40") && b2 != null) {
@@ -12490,6 +12464,11 @@ public class AlternativasStaFinalView implements Serializable {
 						valorUnitario = cantidad * 12;
 					}
 
+//	Mantenimiento equipos de distribuciÃ³n filtro percolador																	
+					if (data.getCodigo().equals("Tal6.48")) {
+
+						cantidad = 0.0;
+					}
 
 					// Mantemiento equipos barrelodos
 					if (data.getCodigo().equals("Tal6.49") && b17 != null) {
@@ -12497,95 +12476,61 @@ public class AlternativasStaFinalView implements Serializable {
 						cantidad = b17;
 						valorUnitario = cantidad * 12;
 					}
-					
-					
-					
-					
-					//Energía bombeo lodos
 
-					if (data.getCodigo().equals("Tal6.54")&& c39 != null && b3 != null) {
-						
-						Double c44 = b3/(3600*4);
-						
-						cantidad = (c44)*10.2*c39*4/(0.75*0.75);
+//		alcantarillado
+
+					if (data.getCodigo().equals("Tal6.50")) {
+
+						cantidad = 0.0 * 7200000;
 					}
 
-					//Energía barrelodos
+					// EnergÃ­a bombeo agua cruda
 
-					if (data.getCodigo().equals("Tal6.55") && b3 != null && c39 != null) {
+					if (data.getCodigo().equals("Tal6.51")) {
 
-						cantidad = (b3)*10.2*c39*4/(3600*0.75*0.75);
-					}
-					
-					
-					// ing de planta 
-					
-					
-					if (data.getCodigo().equals("Tal6.60") && b2 != null ) {
-						
-						 if (b2 < 0.01) {
-					            cantidad = 0.0;
-					        } if (b2 < 0.09) {
-					        	cantidad = 0.5;
-					        } if (b2 < 0.7) {
-					        	cantidad = 0.5;
-					        } else if (b2 > 0.7) {
-					        	cantidad = 1.0;
-					        }
-					}
-					
-					
-
-					//	Energía lodos activados
-
-				if (data.getCodigo().equals("Tal7.03")&& b17 != null && b21 != null) {
-
-					cantidad = (b21*0.019*24 );
-				}
-
-				
-
-						//Poda zona verde
-					if (data.getCodigo().equals("Tal7.07")&& b17 != null && empradizacionlodos != null) {
-
-						cantidad = b17*empradizacionlodos;
+						cantidad = 0.0;
 					}
 
-					
-					
-					
-						//Transporte de material podado zona verde
-	
-						if (data.getCodigo().equals("Tal7.08")&& empradizacionlodos != null && b17 != null) {
-							
-							Double dedic =(b17*empradizacionlodos)*0.05*0.01/10;
-							
-							  if (dedic < 500) {
-						            cantidad = 1.0;
-						        } if (dedic < 1000) {
-						            cantidad = 2.0;
-						        } if (dedic < 3000) {
-						            cantidad = 3.0;
-						        } if (dedic < 4000) {
-						            cantidad = 4.0;
-						        } if (dedic < 5000) {
-						            cantidad = 5.0;
-						        } else if (dedic >= 5) { 
-						            cantidad = dedic / 0.5; 
-						        }
-						}
+//EnergÃ­a bombeo agua tratada recirculaciÃ³n
 
-						
-						
-						//Mant equip bombeo lodosrecirculaciónalimentación UASB
+					if (data.getCodigo().equals("Tal6.52") && numeroUnidades != null) {
 
-
-					if (data.getCodigo().equals("Tal7.11")&& b17 != null) {
-
-						cantidad = b17;
+						cantidad = numeroUnidades;
 					}
 
+//EnergÃ­a brazo distribuidor
 
+					if (data.getCodigo().equals("Tal6.53")) {
+
+						cantidad = 0.0;
+					}
+
+//EnergÃ­a bombeo lodos---falta b5 de c60--(C60)*
+
+					if (data.getCodigo().equals("Tal6.54")) {
+
+						cantidad = 10.2 * 12 * 4 / (0.75 * 0.75);
+					}
+
+//Retiro de lodos primarios lagunas
+
+					if (data.getCodigo().equals("Tal6.56")) {
+
+						cantidad = 0.0;
+					}
+
+//Transporte de lodos sitio final
+
+					if (data.getCodigo().equals("Tal6.57")) {
+
+						cantidad = 0.0;
+					}
+
+//Transporte de material podado
+					if (data.getCodigo().equals("Tal6.58")) {
+
+						cantidad = 0.0;
+					}
 
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
@@ -13386,9 +13331,7 @@ public class AlternativasStaFinalView implements Serializable {
 		Double diasbombeo = FacesUtils.checkDouble(txtLcolectoresDiasDeBombeoDeAgua);
 
 		// Dato proveniente de base de datos
-		Double b2Ante = 0.0;
 		Double b2 = 0.0;
-		Double b3 = 0.0;
 		Double b7 = 0.0;
 		Double b8 = 0.0;
 		Double c96 = 0.0;
@@ -13396,8 +13339,8 @@ public class AlternativasStaFinalView implements Serializable {
 		Double c95 = 0.0;
 		Double c68 = 0.0;
 		Double c65 = 0.0;
-		
-		
+		Double b5 = 0.0;
+		Double b2Ante = 0.0;
 		Double c97 = 0.0;
 		Double numeroUnidades = 0.0;
 		if (b2 != null) {
@@ -13408,11 +13351,6 @@ public class AlternativasStaFinalView implements Serializable {
 					: null;
 
 			if (lista != null) {
-				
-				b2 = FacesUtils.checkDouble(txtLcolectoresCaudalDeTransporteCaudalMaximoHorarioPtar);
-				b3 = b2*0.05*86400/365;
-				
-				
 				/*
 				 * b2Ante = lista.get(0).getCaudalMaximoMensual(); b2 = b2Ante/1000; b7 =
 				 * lista.get(0).getDdNumeroDeHabitantesPorVivienda(); b8 =
@@ -13464,7 +13402,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double tuberiaAlimentacion8 = 0.0;
 		Double Casetadebombeo = 0.0;
 		Double cerramineto = 0.0;
-		Double c35 = 0.0;
 		if (dataDetalle != null && dataDetalle.size() > 0) {
 			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetalle) {
 				dataDetalle.remove(data);
@@ -13697,184 +13634,13 @@ public class AlternativasStaFinalView implements Serializable {
 
 					}
 
-					
-					// inicio de OYM
-					
-					
-					// tecni electrico
-					if (data.getCodigo().equals("Tal6.41") && b2 != null) {
-						
-						Double dec = 0.0;
-						
-						if (b2 < 0.01) {
-						    dec = 0.125;
-						}  if (b2 < 0.09) {
-						    dec = 0.25;
-						} if (b2 < 0.7) {
-						    dec = 0.5;
-						} else if (b2 > 0.7) {
-						    dec = 1.0;
-						}
-							cantidad = dec*2;
-							valorUnitario = valorUnitario*12;
-					}
-
-					
-					// Personal op. no calif. operadores
-					if (data.getCodigo().equals("Tal6.42") && b2 != null) {
-							
-						
-						Double dec = 0.0;
-						// =SI(B2<0,01;0,5;SI(B2<0,09;1;SI(B2<0,7;2;SI(B2>0,7;3))))
-							if (b2<0.01) {
-								dec = 0.5;
-							} if (b2 < 0.09) {
-								dec = 1.0;
-							}if (b2 <0.7) {
-								dec = 2.0;
-							}else if (b2>0.7) {
-								dec = 3.0;
-							}
-								cantidad = dec*3;
-							valorUnitario = valorUnitario*12;
-					}
-					
-					// Personal adicional
-					if (data.getCodigo().equals("Tal6.43") && b2 != null) {
-							
-						
-						Double dec = 0.0;
-						
-						if (b2 < 0.01) {
-						    dec = 0.25;
-						}  if (b2 < 0.09) {
-						    dec = 0.5;
-						} if (b2 < 0.7) {
-						    dec = 1.0;
-						} else if (b2 > 0.7) {
-						    dec = 2.0;
-						}
-								cantidad = dec*2;
-							valorUnitario = valorUnitario*12;
-					}
-					
-					// compras de insumo de aseo 
-					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
-
-						cantidad = Math.ceil(b2/0.09)/4;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					
-					// transporte de lodos sitio final 
-					if (data.getCodigo().equals("Tal6.57") && b3 != null) {
-
-						Double dec = b3*0.1;
-						
-						// =SI(C33<10;1;SI(C33<20;2;SI(C33<30;3;SI(C33<40;4;SI(C33<50;5;SI(C33>=5;6))))))
-						Double cant = 0.0;
-						
-						if (dec < 10) {
-						    cant = 1.0;
-						} if (dec < 20) {
-						    cant = 2.0;
-						} if (dec < 30) {
-						    cant = 3.0;
-						} if (dec < 40) {
-						    cant = 4.0;
-						} if (dec < 50) {
-						    cant = 5.0;
-						} else if (dec >= 5) {
-						    cant = 6.0;
-						}
-						
-						
-						cantidad = dec*cant;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					// ing de planta 
-					
-					if (data.getCodigo().equals("Tal6.60") && b2 != null) {
-						
-						if (b2 < 0.01) {
-						    cantidad = 0.125;
-						}  if (b2 < 0.09) {
-						    cantidad = 0.25;
-						} if (b2 < 0.7) {
-						    cantidad = 0.5;
-						} else if (b2 > 0.7) {
-						    cantidad = 1.0;
-						}
-						valorUnitario = valorUnitario*12;
-					}
-					
-					
-					//poda verde 
-					if (data.getCodigo().equals("Tal7.07") && b2 != null) {
-
-						Double dec = 0.0;
-						
-						if (b2 < 0.01) {
-						    dec = 0.125;
-						} if (b2 < 0.09) {
-						    dec = 0.25;
-						}  if (b2 < 0.7) {
-						    dec = 0.5;
-						} else if (b2 > 0.7) {
-						    dec = 1.0;
-						}
-						
-						cantidad = dec*2000;
-						c35 = cantidad ;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					//transporte de material podado zona verde 
-					
-					if (data.getCodigo().equals("Tal7.08") && c35 != null) {
-
-					
-						cantidad = c35*0.1*0.5/10;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					// extraccion de lodos 
-					if (data.getCodigo().equals("Tal7.09") && b3 != null) {
-
-						Double dec = b3/24;
-						
-						// =SI(C33<10;1;SI(C33<20;2;SI(C33<30;3;SI(C33<40;4;SI(C33<50;5;SI(C33>=5;6))))))
-						Double cant = 0.0;
-						
-						if (dec < 10) {
-						    cant = 1.0;
-						} if (dec < 20) {
-						    cant = 2.0;
-						} if (dec < 30) {
-						    cant = 3.0;
-						} if (dec < 40) {
-						    cant = 4.0;
-						} if (dec < 50) {
-						    cant = 5.0;
-						} else if (dec >= 5) {
-						    cant = 6.0;
-						}
-						
-						
-						cantidad = dec*cant;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
 					Double valorTotal = valorUnitario * cantidad;
 					valorTotal = (double) Math.round((valorTotal) * 1000) / 1000;
 					dto.setValorTotal(valorTotal);
-					if(valorTotal!=0.0) {
-						dataDetalle.add(dto);
-						}
+					dataDetalle.add(dto);
+					;
 
 				}
 				Double subTotalRecursos = 0.0;
@@ -13942,8 +13708,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double b33 = FacesUtils.checkDouble(txtTbiodigestorAnchoMUnidad);
 		Double Unidades = FacesUtils.checkDouble(txtTbiodigestorNumeroDeUnidades);
 		// variables calculadas
-		
-		
 		Double d54 = 0.0;
 		Double D56 = 0.0;
 		Double d59 = 0.0;
@@ -13952,7 +13716,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double d72 = 0.0;
 		Double d78 = 0.0;
 		Double d55 = 0.0;
-		Double empradizacion = 0.0;
 		Double numeroDeUnidad = 0.0;
 		Double b7 = 0.0;
 		Double b8 = 0.0;
@@ -14235,7 +13998,6 @@ public class AlternativasStaFinalView implements Serializable {
 
 						Double resultadoRedon = Math.round(resultado * 100.0) / 100.0;
 						cantidad = resultadoRedon;
-						empradizacion = cantidad ;
 					}
 
 					// retiro de sobrantes
@@ -14278,7 +14040,58 @@ public class AlternativasStaFinalView implements Serializable {
 
 					// Comienzo de OyM
 
-					
+					// Personal admin. calif. 1 administrador
+					if (data.getCodigo().equals("Tal6.33")) {
+
+						cantidad = 0.0 * 1;
+
+					}
+
+					// Personal de vigilancia
+
+					if (data.getCodigo().equals("Tal6.34")) {
+
+						cantidad = 0.0;
+
+					}
+
+					// Personal admin. no calif. 1 secretaria
+
+					if (data.getCodigo().equals("Tal6.35")) {
+
+						cantidad = 0.0 * 1;
+
+					}
+
+					// PapelerÃ­a
+					if (data.getCodigo().equals("Tal6.36")) {
+
+						cantidad = 0.0;
+
+					}
+
+					// Servicio de agua
+
+					if (data.getCodigo().equals("Tal6.37")) {
+
+						cantidad = 0.0;
+
+					}
+
+					// Servicio de energÃ­a elÃ©ctrica
+
+					if (data.getCodigo().equals("Tal6.38")) {
+
+						cantidad = 0.0;
+
+					}
+
+					// AnÃ¡lisis de laboratorio/aÃ±o
+					if (data.getCodigo().equals("Tal6.39")) {
+
+						cantidad = 0.0;
+
+					}
 
 					// Personal op. calif. 1 Tecn. quÃ­mico
 					if (data.getCodigo().equals("Tal6.40") && b2 != null) {
@@ -14295,7 +14108,6 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 0.25;
 						}
-						valorUnitario = valorUnitario * 12;
 
 					}
 
@@ -14315,7 +14127,7 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 0.25;
 						}
-						valorUnitario = valorUnitario * 12;
+
 					}
 
 					// Personal op. no calif. operadores
@@ -14334,7 +14146,6 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 0.25;
 						}
-						valorUnitario = valorUnitario * 12;
 					}
 
 					// Personal adicional
@@ -14352,104 +14163,101 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 0.125;
 						}
-						valorUnitario = valorUnitario * 12;
 					}
 
 					// Compra de insumos de aseo
-					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
+					if (data.getCodigo().equals("Tal6.44")) {
 
-						cantidad = Math.ceil(b2 / 0.09) / 2;
-						valorUnitario = valorUnitario * 12;
+						cantidad = 1.0;
 					}
 
-					
-					
+					// Mantenimiento equipos de aeraciÃ³n
+
+					if (data.getCodigo().equals("Tal6.47")) {
+
+						cantidad = 0.0;
+					}
+
+					// Mantenimiento equipos de distribuciÃ³n filtro percolador
+					if (data.getCodigo().equals("Tal6.48")) {
+
+						cantidad = 0.0;
+					}
+
+					// Mantemiento equipos barrelodos
+					if (data.getCodigo().equals("Tal6.49")) {
+
+						cantidad = 0.0;
+					}
+
+					// EnergÃ­a bombeo agua cruda
+
+					if (data.getCodigo().equals("Tal6.51")) {
+
+						cantidad = 0.0;
+					}
+
+//	EnergÃ­a bombeo agua tratada recirculaciÃ³n
+
+					if (data.getCodigo().equals("Tal6.52") && numeroUnidades != null) {
+
+						cantidad = numeroUnidades;
+					}
+
+//EnergÃ­a brazo distribuidor
+
+					if (data.getCodigo().equals("Tal6.53")) {
+
+						cantidad = 0.0;
+					}
+
 					// EnergÃ­a bombeo lodos
 
 					if (data.getCodigo().equals("Tal6.54") && b5OyM != null) {
 
-						Double c42 = b5OyM / (3600 * 4);
+						Double c60 = b5OyM / (3600 * 4);
 
-						cantidad = c42*10.2*12*4/(0.5*0.5);
-						valorUnitario = valorUnitario * 12;
+						cantidad = (c60) * 10.2 * 12 * 4 / (0.5 * 0.5);
 					}
 
-					
+					// Retiro de lodos primarios lagunas
+
+					if (data.getCodigo().equals("Tal6.56")) {
+
+						cantidad = 0.0;
+					}
+
 					// Transporte de lodos sitio final
 
-					if (data.getCodigo().equals("Tal6.57")&& b5OyM != null) {
+					if (data.getCodigo().equals("Tal6.57")) {
 
-						Double caldec = b5OyM*0.1;
-						
-						  if (caldec < 10) {
-					            cantidad = 1.0;
-					        } if (caldec < 20) {
-					            cantidad = 2.0;
-					        } if (caldec < 30) {
-					            cantidad = 3.0;
-					        }  if (caldec < 40) {
-					            cantidad = 4.0;
-					        }  if (caldec < 50) {
-					            cantidad = 5.0;
-					        } else if (caldec >= 5) {
-					            cantidad = caldec / 10;
-					        }
-					        valorUnitario = valorUnitario * 12;
-						
+						cantidad = 0.0;
 					}
 
-					// ing de planta 
-					if (data.getCodigo().equals("Tal6.60")&& b2 != null) {
-						
-						 if (b2 < 0.01) {
-					            cantidad = 0.0;
-					        } if (b2 < 0.09) {
-					            cantidad = 0.25;
-					        }  if (b2 < 0.7) {
-					            cantidad = 0.5;
-					        } else if (b2 > 0.7) {
-					            cantidad = 1.0;
-					        }
-					        valorUnitario = valorUnitario * 12;
-					        
+					// Transporte de material podado
+					if (data.getCodigo().equals("Tal6.58")) {
+
+						cantidad = 0.0;
 					}
-					
+
 					// Mantenimiento espesador/aÃ±o
-					if (data.getCodigo().equals("Tal7.04")) {
+					if (data.getCodigo().equals("Tal7.04") && Unidades != null) {
 
-						cantidad = 1.0;
-						valorUnitario = valorUnitario * 12;
+						cantidad = Unidades;
 					}
-					
-					
+
 					// Mantenimiento equipo interior biodigestor
 
-					if (data.getCodigo().equals("Tal7.05") ) {
+					if (data.getCodigo().equals("Tal7.05") && Unidades != null) {
 
-						cantidad = 1.0;
-						valorUnitario = valorUnitario * 12;
+						cantidad = Unidades;
 					}
-					
+
 					// EnergÃ­a equipo interior biodigestor
 
 					if (data.getCodigo().equals("Tal7.06") && b5OyM != null) {
 
 						cantidad = (b5OyM) * 10.2 * 12 * 4 / (3600 * 0.5 * 0.5);
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					
-					// poda zona verde 
-					if (data.getCodigo().equals("Tal7.07")&& empradizacion != null) {
-						
-						cantidad = empradizacion ;
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					// Transporte de material podado zona verde 
-					if (data.getCodigo().equals("Tal7.08")&& empradizacion != null) {
-						
-						cantidad = empradizacion*0.5*0.1/10 ;
 					}
 
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
@@ -14527,26 +14335,19 @@ public class AlternativasStaFinalView implements Serializable {
 		Double SuministroVaciadoConcretoEstructural4000PsiLosaInferior = 0.0;
 		Double SuministroVaciadoConcretoEstructural4000PsiLosaSupe = 0.0;
 		Double SuministroVaciadOConcretoEstructural4000PsiMuros = 0.0;
-		Double empradizacion = 0.0;
-		
-		
-		
+
+		Double b2 = 0.0;
 		Double b7 = 0.0;
 		Double b8 = 0.0;
-		Double d13 = 0.0;
-		Double d6 = 0.0;
-		Double d12 = 0.0;
-		
+
 		Double c70 = 0.0;
 		Double c95 = 0.0;
 		Double c68 = 0.0;
 		Double c65 = 0.0;
 		Double b5 = 0.0;
 		Double b2Ante = 0.0;
-		Double b2 = 0.0;
 		Double c97 = 0.0;
 		Double numeroUnidades = 0.0;
-		Double podaverde= 0.0;
 		if (b2 != null && numeroUnidades != null) {
 			Long id = selectedAlternativaSta.getAlternativaStaId();
 			Object[] condicion = { "alternativaStaId", true, id, "=" };
@@ -14555,18 +14356,11 @@ public class AlternativasStaFinalView implements Serializable {
 					: null;
 
 			if (lista != null) {
-				numeroUnidades =lista.get(0).getDdcNumeroDeUnidades();
-				b2Ante = lista.get(0).getCaudalMaximoMensual();
+				b2Ante = FacesUtils.checkDouble(txtFmdCalcu);
 				b2 = b2Ante / 1000;
 				b7 = lista.get(0).getDdNumeroDeHabitantesPorVivienda();
 				b8 = lista.get(0).getCddDotacionNeta();
-				d13= FacesUtils.checkDouble(txtDqoEfluenteMgl);
-				d6= lista.get(0).getCddQmedioLs();
-				d12 = lista.get(0).getCcddDqoAfluenteKgdia();
-				b5= (d12-d13)*d6*0.2*86400/(1000000* d12*(1040/0.04));
-				
-				
-				
+
 				// =(LAAT!C65*(LAAT!C97*LAAT!C70*86400/1000000)+0,1*(LAAT!C96*LAAT!C68*LAAT!C65*86400/1000000))/(1020*0,08)
 				// (UASB!C65*(UASB!C86*UASB!C70*86400/1000000)+0,2*(UASB!C85*UASB!C34*UASB!C65*86400/1000000))/(1020*0,04)
 			}
@@ -14775,7 +14569,7 @@ public class AlternativasStaFinalView implements Serializable {
 							&& Filtrom2 != null) {
 
 						cantidad = Math.pow((anchoAnaerobios + lienderos), 2) - Filtrom2;
-						empradizacion = cantidad ;
+
 					}
 
 					// via interna
@@ -14843,7 +14637,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 						cantidad = calcanti * caldedic;
 
-						valorUnitario = valorUnitario * 12;
+						valorUnitario = cantidad * 12;
 
 					}
 
@@ -14880,7 +14674,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 						cantidad = calcanti * caldedic;
 
-						valorUnitario = valorUnitario * 12;
+						valorUnitario = cantidad * 12;
 
 					}
 
@@ -14917,7 +14711,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 						cantidad = calcanti * caldedic;
 
-						valorUnitario = valorUnitario * 12;
+						valorUnitario = cantidad * 12;
 
 					}
 
@@ -14944,7 +14738,7 @@ public class AlternativasStaFinalView implements Serializable {
 						} else if (b2 > 0.7) {
 							cantidad = 0.02 * b2 * 86400;
 						}
-						valorUnitario = valorUnitario * 12;
+						valorUnitario = cantidad * 12;
 					}
 
 					// Servicio de energÃ­a elÃ©ctrica
@@ -14961,7 +14755,7 @@ public class AlternativasStaFinalView implements Serializable {
 						} else if (b2 > 0.7) {
 							cantidad = 0.045 * b2 * 86400;
 						}
-						valorUnitario = valorUnitario * 12;
+						valorUnitario = cantidad * 12;
 					}
 
 					// AnÃ¡lisis de laboratorio/aÃ±o
@@ -14978,15 +14772,45 @@ public class AlternativasStaFinalView implements Serializable {
 						} else if (b2 > 0.7) {
 							cantidad = 3.0;
 						}
-						valorUnitario = valorUnitario * 12;
+						valorUnitario = cantidad * 12;
 					}
 
-				
+					// Personal op. calif. 1 Tecn. quÃ­mico
+					if (data.getCodigo().equals("Tal6.40")) {
+
+						cantidad = 0.0;
+
+					}
+
+					// Personal op. calif. 1 Tecn. electric.
+
+					if (data.getCodigo().equals("Tal6.41")) {
+
+						cantidad = 0.0;
+
+					}
 
 					// Personal op. no calif. operadores
-						//=SI(B2<0,01;0,125;SI(B2<0,09;0,25;SI(B2<0,7;0,5;SI(B2>0,7;1))))
 
 					if (data.getCodigo().equals("Tal6.42") && b2 != null) {
+
+						if (b2 < 0.01) {
+							cantidad = 0.25;
+						}
+						if (b2 < 0.09) {
+							cantidad = 1.0;
+						}
+						if (b2 < 0.7) {
+							cantidad = 1.0;
+						}
+						if (b2 > 0.7) {
+							cantidad = 2.0;
+						}
+						valorUnitario = cantidad * 12;
+					}
+
+					// Personal adicional
+					if (data.getCodigo().equals("Tal6.43") && b2 != null) {
 
 						if (b2 < 0.01) {
 							cantidad = 0.125;
@@ -14996,168 +14820,69 @@ public class AlternativasStaFinalView implements Serializable {
 						}
 						if (b2 < 0.7) {
 							cantidad = 0.5;
-						}
-						if (b2 > 0.7) {
+						} else if (b2 > 0.7) {
 							cantidad = 1.0;
 						}
-						valorUnitario = valorUnitario * 12;
+
+						valorUnitario = cantidad * 12;
 					}
 
-					// Personal adicional
-					//=SI(B2<0,01;0,0625;SI(B2<0,09;0,125;SI(B2<0,7;0,25;SI(B2>0,7;0,5))))
-
-					if (data.getCodigo().equals("Tal6.43") && b2 != null) {
-						
-						Double dec = 0.0;
-						
-						if (b2 < 0.01) {
-							dec = 0.0625;
-						}
-						if (b2 < 0.09) {
-							dec = 0.125;
-						}
-						if (b2 < 0.7) {
-							dec = 0.25;
-						} else if (b2 > 0.7) {
-							dec = 0.5;
-						}
-
-							cantidad= dec*2;
-						valorUnitario = valorUnitario * 12;
-					}
-					
 					// Compra de insumos de aseo
-						//
 					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
 
-						cantidad = Math.ceil(b2 / 0.09);
-						valorUnitario = valorUnitario * 12;
+						cantidad = b2 / 0.09;
+						valorUnitario = cantidad * 12;
 					}
 
-					// transporte de lodos sitio final
-					if (data.getCodigo().equals("Tal6.57")  && b5 != null) {
-						
-						Double dec = b5/24;
-						
-						
-						if (dec < 10) {
-							cantidad = 1.0;
-						} if (dec < 20) {
-							cantidad = 2.0;
-						}  if (dec < 30) {
-							cantidad = 3.0;
-						}  if (dec < 40) {
-							cantidad = 4.0;
-						} if (dec < 50) {
-							cantidad = 5.0;
-						} else if (dec >= 50) {
-							cantidad = 6.0;
+					// =(B6)*$C$53*$C$50*C54/($C$51*$C$52)
+					// EnergÃ­a bombeo agua tratada recirculaciÃ³n
+
+					if (data.getCodigo().equals("Tal6.52")) {
+
+						cantidad = (0) * 9.8 * 15 * 24 / (0.75 * 0.9);
+						valorUnitario = cantidad * 12;
+					}
+
+					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
+					dto.setCantidad(cantidad);
+					Double valorTotal = valorUnitario * cantidad;
+					valorTotal = (double) Math.round((valorTotal) * 1000) / 1000;
+					dto.setValorTotal(valorTotal);
+					if (valorTotal != 0.0) {
+						dataDetalle.add(dto);
+					}
+					Double subTotalRecursos = 0.0;
+					if (dataDetalle2 != null && dataDetalle2.size() > 0) {
+						for (TecnologiaTratamientoAguaDetalleDTO dataDet : dataDetalle2) {
+							subTotalRecursos += dataDet.getValorTotal();
+
 						}
-						
-						valorUnitario = valorUnitario * 12;
-					}
-
-					// ing planta
-					if (data.getCodigo().equals("Tal6.60")  && b2 != null) {
-						
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						} if (b2 < 0.09) {
-						    cantidad = 0.5;
-						} if (b2 < 0.7) {
-						    cantidad = 0.5;
-						} else if (b2 > 0.7) {
-						    cantidad = 1.0;
-						}
-						
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					
-					// poda verde
-					if (data.getCodigo().equals("Tal7.07")  && numeroUnidades != null && empradizacion != null) {
-						
-						cantidad = empradizacion*numeroUnidades;
-						podaverde= cantidad;
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					
-					// Transporte de material podado zona verde
-					if (data.getCodigo().equals("Tal7.08")  && podaverde != null) {
-						
-						cantidad =podaverde*0.1*0.5/10;
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					
-					// Retiro de lodos filtro anaerobio
-
-				if (data.getCodigo().equals("Tal7.14") && b5 != null) {
-					
-					Double dec = b5/24;
-					Double cant = 0.0;
-					
-					if (dec < 10) {
-					    cant = 1.0;
-					} if (dec < 20) {
-					    cant = 2.0;
-					}  if (dec < 30) {
-					    cant = 3.0;
-					}  if (dec < 40) {
-					    cant = 4.0;
-					} if (dec < 50) {
-					    cant = 5.0;
-					} else if (dec >= 50) {
-					    cant = 6.0;
-					}
-					
-					cantidad = dec*cant;
-					valorUnitario = valorUnitario * 12;
-				}
-
-					
-				cantidad = (double) Math.round((cantidad) * 1000) / 1000;
-				dto.setCantidad(cantidad);
-				Double valorTotal = valorUnitario * cantidad;
-				valorTotal = (double) Math.round((valorTotal) * 1000) / 1000;
-				dto.setValorTotal(valorTotal);
-				if(valorTotal!=0.0) {
-					dataDetalle2.add(dto);
-					}
-				Double subTotalRecursos = 0.0;
-				if (dataDetalle2 != null && dataDetalle2.size() > 0) {
-					for (TecnologiaTratamientoAguaDetalleDTO dataDet : dataDetalle2) {
-						subTotalRecursos += dataDet.getValorTotal();
-
-					}
-					Double subtotalCostoOcv = 0.0;
-					Double subtotalCostoOcvUtilidad = 0.0;
-					Double subtotalCostoOcvAdministracion = 0.0;
-					Double subtotalCostoOcvImprevistos = 0.0;
-					Double subtotalCostoOcvIvaSobreUtilidad = 0.0;
-					Double subtotalCostoOcvIvaEquipos = 0.0;
-					Double totalCostoOcvPrimerAnio = 0.0;
-					txtsubtotalRecursosSecun.setValue(subTotalRecursos);
-					txtsubtotalCostoOcvSecun.setValue(subTotalRecursos * numeroDeUnidad);
-					subtotalCostoOcv = FacesUtils.checkDouble(txtsubtotalCostoOcvSecun);
-					txtsubtotalCostoOcvAdministracionSecun.setValue(subtotalCostoOcv * 0.1);
-					subtotalCostoOcvAdministracion = FacesUtils.checkDouble(txtsubtotalCostoOcvAdministracionSecun);
-					txtsubtotalCostoOcvImprevistosSecun.setValue(subtotalCostoOcv * 0.07);
-					subtotalCostoOcvImprevistos = FacesUtils.checkDouble(txtsubtotalCostoOcvImprevistosSecun);
-					txtsubtotalCostoOcvUtilidadSecun.setValue(subtotalCostoOcv * 0.08);
-					subtotalCostoOcvUtilidad = FacesUtils.checkDouble(txtsubtotalCostoOcvUtilidad);
-					txtsubtotalCostoOcvIvaSobreUtilidadSecun.setValue(subtotalCostoOcvUtilidad * 0.16);
-					subtotalCostoOcvIvaSobreUtilidad = FacesUtils
-							.checkDouble(txtsubtotalCostoOcvIvaSobreUtilidadSecun);
-					txtsubtotalCostoOcvIvaEquiposSecun.setValue(0.0);
-					subtotalCostoOcvIvaEquipos = FacesUtils.checkDouble(txtsubtotalCostoOcvIvaEquipos);
-					txttotalCostoOcvPrimerAnioSecun.setValue(subtotalCostoOcv + subtotalCostoOcvAdministracion
-							+ subtotalCostoOcvImprevistos + subtotalCostoOcvUtilidad
-							+ subtotalCostoOcvIvaSobreUtilidad + subtotalCostoOcvIvaEquipos);
-					totalCostoOcvPrimerAnio = FacesUtils.checkDouble(txttotalCostoOcvPrimerAnioSecun);
-					txttotalCostoOcvPrimerProyectadoSecun.setValue(Math.pow(1.03, 16.0) * totalCostoOcvPrimerAnio);
-				
+						Double subtotalCostoOcv = 0.0;
+						Double subtotalCostoOcvUtilidad = 0.0;
+						Double subtotalCostoOcvAdministracion = 0.0;
+						Double subtotalCostoOcvImprevistos = 0.0;
+						Double subtotalCostoOcvIvaSobreUtilidad = 0.0;
+						Double subtotalCostoOcvIvaEquipos = 0.0;
+						Double totalCostoOcvPrimerAnio = 0.0;
+						txtsubtotalRecursosSecun.setValue(subTotalRecursos);
+						txtsubtotalCostoOcvSecun.setValue(subTotalRecursos * numeroDeUnidad);
+						subtotalCostoOcv = FacesUtils.checkDouble(txtsubtotalCostoOcvSecun);
+						txtsubtotalCostoOcvAdministracionSecun.setValue(subtotalCostoOcv * 0.1);
+						subtotalCostoOcvAdministracion = FacesUtils.checkDouble(txtsubtotalCostoOcvAdministracionSecun);
+						txtsubtotalCostoOcvImprevistosSecun.setValue(subtotalCostoOcv * 0.07);
+						subtotalCostoOcvImprevistos = FacesUtils.checkDouble(txtsubtotalCostoOcvImprevistosSecun);
+						txtsubtotalCostoOcvUtilidadSecun.setValue(subtotalCostoOcv * 0.08);
+						subtotalCostoOcvUtilidad = FacesUtils.checkDouble(txtsubtotalCostoOcvUtilidad);
+						txtsubtotalCostoOcvIvaSobreUtilidadSecun.setValue(subtotalCostoOcvUtilidad * 0.16);
+						subtotalCostoOcvIvaSobreUtilidad = FacesUtils
+								.checkDouble(txtsubtotalCostoOcvIvaSobreUtilidadSecun);
+						txtsubtotalCostoOcvIvaEquiposSecun.setValue(0.0);
+						subtotalCostoOcvIvaEquipos = FacesUtils.checkDouble(txtsubtotalCostoOcvIvaEquipos);
+						txttotalCostoOcvPrimerAnioSecun.setValue(subtotalCostoOcv + subtotalCostoOcvAdministracion
+								+ subtotalCostoOcvImprevistos + subtotalCostoOcvUtilidad
+								+ subtotalCostoOcvIvaSobreUtilidad + subtotalCostoOcvIvaEquipos);
+						totalCostoOcvPrimerAnio = FacesUtils.checkDouble(txttotalCostoOcvPrimerAnioSecun);
+						txttotalCostoOcvPrimerProyectadoSecun.setValue(Math.pow(1.03, 16.0) * totalCostoOcvPrimerAnio);
 					}
 
 				}
@@ -15184,13 +14909,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double c97 = 0.0;
 		Double c60 = 0.0;
 		Double c80 = 0.0;
-		
-		Double c33 = 0.0;
-		
-		Double c102 = FacesUtils.checkDouble(txtDscsediDiametroM);
-		Double c103 = FacesUtils.checkDouble(txtDscsediAlturaUtil);
-		//(SEDPRIM!C102+SEDPRIM!C103)*0,5
-		
 		if (b2 != null) {
 			Long id = selectedAlternativaSta.getAlternativaStaId();
 			Object[] condicion = { "alternativaStaId", true, id, "=" };
@@ -15206,9 +14924,8 @@ public class AlternativasStaFinalView implements Serializable {
 				b2 = b2Ante / 1000;
 				c60 = FacesUtils.checkDouble(txtCcddSstAfluenteKgdiaunificacion);
 				c80 = FacesUtils.checkDouble(txtCalsediRemsst);
-				b5 = c60 * c80;
-				c33 = (c102+c103)*0.5;
-				
+				b5 = c60 * c80 / (1020 * 0.04);
+
 				/*
 				 * b2Ante = lista.get(0).getCaudalMaximoMensual(); b2 = b2Ante/1000; b7 =
 				 * lista.get(0).getDdNumeroDeHabitantesPorVivienda(); b8 =
@@ -15290,10 +15007,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double suministroVaciadoConcretoEstructural3000PsiLosa = 0.0;
 		Double suministroVaciadoConcretoEstructural3000PsiMuros = 0.0;
 		Double juntasDeConstruccion = 0.0;
-		
-		Double empradizacion = 0.0; 
-		
-		Double podaverde = 0.0;
 
 		if (dataDetalle != null && dataDetalle.size() > 0) {
 			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetalle) {
@@ -15527,7 +15240,6 @@ public class AlternativasStaFinalView implements Serializable {
 						Double calculinter = Math.pow(diametroM + 2 * distanciaLinderos, 2);
 
 						cantidad = calculinter - (Math.PI * Math.pow(diametroM + 2 * espesorDemuros, 2) / 4);
-						empradizacion = cantidad ;
 					}
 
 					// Andenes
@@ -15535,7 +15247,7 @@ public class AlternativasStaFinalView implements Serializable {
 					if (data.getCodigo().equals("Tal4.06") && diametroM != null) {
 
 						cantidad = diametroM * Math.PI * 1.2;
-						
+						;
 
 					}
 					// via interna
@@ -15577,7 +15289,176 @@ public class AlternativasStaFinalView implements Serializable {
 
 					// Comienzo de OyM
 
-				
+					// Personal admin. calif. 1 administrador
+					if (data.getCodigo().equals("Tal6.33") && b2 != null) {
+
+						Double caldedic = 0.0;
+
+						if (b2 < 0.01) {
+							caldedic = 0.125;
+						}
+						if (b2 < 0.09) {
+							caldedic = 0.25;
+						}
+						if (b2 < 0.7) {
+							caldedic = 0.5;
+						}
+						if (b2 > 0.7) {
+							caldedic = 0.5;
+						}
+
+						Double calCant = 0.0;
+
+						if (b2 < 0.01) {
+							calCant = 0.125;
+						}
+						if (b2 < 0.09) {
+							calCant = 0.25;
+						}
+						if (b2 < 0.7) {
+							calCant = 0.5;
+						} else if (b2 > 0.7) {
+							calCant = 1.0;
+						}
+
+						cantidad = calCant * caldedic;
+
+					}
+
+					// Personal de vigilancia
+
+					if (data.getCodigo().equals("Tal6.34") && b2 != null) {
+
+						Double caldedic = 0.0;
+
+						if (b2 < 0.01) {
+							caldedic = 0.125;
+						}
+						if (b2 < 0.09) {
+							caldedic = 0.25;
+						}
+						if (b2 < 0.7) {
+							caldedic = 0.5;
+						}
+						if (b2 > 0.7) {
+							caldedic = 0.5;
+						}
+
+						Double calCant = 0.0;
+
+						if (b2 < 0.01) {
+							calCant = 0.125;
+						}
+						if (b2 < 0.09) {
+							calCant = 0.25;
+						}
+						if (b2 < 0.7) {
+							calCant = 0.5;
+						} else if (b2 > 0.7) {
+							calCant = 1.0;
+						}
+
+						cantidad = calCant * caldedic;
+
+					}
+
+					// Personal admin. no calif. 1 secretaria
+
+					if (data.getCodigo().equals("Tal6.35") && b2 != null) {
+
+						Double caldedic = 0.0;
+
+						if (b2 < 0.01) {
+							caldedic = 0.125;
+						}
+						if (b2 < 0.09) {
+							caldedic = 0.25;
+						}
+						if (b2 < 0.7) {
+							caldedic = 0.5;
+						}
+						if (b2 > 0.7) {
+							caldedic = 0.5;
+						}
+
+						Double calCant = 0.0;
+
+						if (b2 < 0.01) {
+							calCant = 0.125;
+						}
+						if (b2 < 0.09) {
+							calCant = 0.25;
+						}
+						if (b2 < 0.7) {
+							calCant = 0.5;
+						} else if (b2 > 0.7) {
+							calCant = 1.0;
+						}
+
+						cantidad = calCant * caldedic;
+
+					}
+
+					// PapelerÃ­a
+					if (data.getCodigo().equals("Tal6.36") && b2 != null && b7 != null && b8 != null) {
+
+						cantidad = Math.ceil(0.4 * (b2 * 86400 * 1000 * 0.85) / (b7 * b8));
+
+					}
+
+					// Servicio de agua
+
+					if (data.getCodigo().equals("Tal6.37") && b2 != null) {
+
+						if (b2 < 0.01) {
+							cantidad = 0.15 * b2 * 86400;
+						}
+						if (b2 < 0.09) {
+							cantidad = 0.03 * b2 * 86400;
+						}
+						if (b2 < 0.7) {
+							cantidad = b2 * 0.01 * 86400;
+						}
+						if (b2 > 0.7) {
+							cantidad = 0.02 * b2 * 86400;
+						}
+
+					}
+
+					// Servicio de energÃ­a elÃ©ctrica
+
+					if (data.getCodigo().equals("Tal6.38") && b2 != null) {
+
+						if (b2 < 0.01) {
+							cantidad = 0.35 * b2 * 86400;
+						}
+						if (b2 < 0.09) {
+							cantidad = 0.05 * b2 * 86400;
+						}
+						if (b2 < 0.7) {
+							cantidad = b2 * 0.025 * 86400;
+						} else if (b2 > 0.7) {
+							cantidad = 0.045 * b2 * 86400;
+						}
+
+					}
+
+					// AnÃ¡lisis de laboratorio/aÃ±o
+					if (data.getCodigo().equals("Tal6.39") && b2 != null) {
+
+						if (b2 < 0.01) {
+							cantidad = 1.0;
+						}
+						if (b2 < 0.09) {
+							cantidad = 2.0;
+						}
+						if (b2 < 0.7) {
+							cantidad = 3.0;
+						} else {
+							cantidad = 3.0;
+						}
+
+					}
 
 					// Personal op. calif. 1 Tecn. quÃ­mico
 					if (data.getCodigo().equals("Tal6.40") && b2 != null) {
@@ -15594,7 +15475,7 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 2.0;
 						}
-						valorUnitario = valorUnitario * 12;
+
 					}
 
 					// Personal op. calif. 1 Tecn. electric.
@@ -15613,7 +15494,7 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 2.0;
 						}
-						valorUnitario = valorUnitario * 12;
+
 					}
 
 					// Personal op. no calif. operadores
@@ -15624,15 +15505,14 @@ public class AlternativasStaFinalView implements Serializable {
 							cantidad = 0.25;
 						}
 						if (b2 < 0.09) {
-							cantidad = 0.5;
-						}
-						if (b2 < 0.7) {
 							cantidad = 1.0;
 						}
-						if (b2 > 0.7) {
+						if (b2 < 0.7) {
 							cantidad = 2.0;
 						}
-						valorUnitario = valorUnitario * 12;
+						if (b2 > 0.7) {
+							cantidad = 3.0;
+						}
 					}
 
 					// Personal adicional
@@ -15650,37 +15530,62 @@ public class AlternativasStaFinalView implements Serializable {
 						if (b2 > 0.7) {
 							cantidad = 1.0;
 						}
-						valorUnitario = valorUnitario * 12;
 					}
 
 					// Compra de insumos de aseo
 
 					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
 
-						cantidad = (b2 / 0.09)/2;
-						valorUnitario = valorUnitario * 12;
+						cantidad = b2 / 0.09;
 					}
 
-					
+					// Mantenimiento equipos de aeraciÃ³n
+
+					if (data.getCodigo().equals("Tal6.47")) {
+
+						cantidad = 0.0;
+					}
+
+					// Mantenimiento equipos de distribuciÃ³n filtro percolador
+					if (data.getCodigo().equals("Tal6.48")) {
+
+						cantidad = 0.0;
+					}
+
 					// Mantemiento equipos barrelodos
 					if (data.getCodigo().equals("Tal6.49")) {
 
-						cantidad = 1.0;
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
 					}
 
-				
+					// insumo de alcantarillado
+					if (data.getCodigo().equals("Tal6.50")) {
+
+						cantidad = 0.0 * 7200000;
+					}
+
+					// energia bombeo agua cruda
+					if (data.getCodigo().equals("Tal6.51")) {
+
+						cantidad = 0.0;
+					}
+
+					// energia agua tratada recirculacion---- queda pendiente colocarle b6
+					if (data.getCodigo().equals("Tal6.52")) {
+
+						cantidad = 9.8 * 3 * 24 / (0.75 * 0.9);
+
+					}
 
 					// energia bombeo lodos
-					if (data.getCodigo().equals("Tal6.54") && b5 != null && c33 != null) {
+					if (data.getCodigo().equals("Tal6.54") && b5 != null) {
 
 						Double cal = b5 / (3600 * 4);
 
-						cantidad = (cal)*10.2*c33*4/(0.5*0.5);
+						cantidad = (cal) * 10.2 * 12 * 4 / (0.75 * 0.75);
 						valorUnitario = valorUnitario * 12;
 					}
 
-					
 					// EnergÃ­a barrelodos
 					if (data.getCodigo().equals("Tal6.55") && b5 != null) {
 
@@ -15689,59 +15594,36 @@ public class AlternativasStaFinalView implements Serializable {
 
 					}
 
-					// Ingeniero de planta. Inc Prestaciones sociales
+					// Retiro de lodos primarios lagunas
 
-					if (data.getCodigo().equals("Tal6.60") && b2 != null) {
+					if (data.getCodigo().equals("Tal6.56")) {
 
-						   if (b2 < 0.01) {
-					            cantidad = 0.0;
-					        } if (b2 < 0.09) {
-					            cantidad = 0.25;
-					        }  if (b2 < 0.7) {
-					            cantidad = 0.5;
-					        } else if (b2 > 0.7) {
-					            cantidad = 1.0;
-					        }
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
 
 					}
+					// Transporte de lodos sitio final
+					if (data.getCodigo().equals("Tal6.57")) {
 
-					
-					
-					
-					// Poda zona verde
-
-					if (data.getCodigo().equals("Tal7.07") && numeroDeUnidad != null && empradizacion != null) {
-
-						cantidad = numeroDeUnidad*empradizacion ;
-						
+						cantidad = (b5 * 0.001 / 0.08);
 						valorUnitario = valorUnitario * 12;
-						podaverde = cantidad ;
+
 					}
 
 					// Transporte de material podado
-					if (data.getCodigo().equals("Tal7.08") && podaverde != null) {
+					if (data.getCodigo().equals("Tal6.58")) {
 
-						cantidad = podaverde*0.5*0.1/10;
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
+
 					}
 
-					
-					// Mant equip bombeo lodosrecirculaciónalimentación UASB
+					// EnergÃ­a lodos activados
 
-					if (data.getCodigo().equals("Tal7.11")) {
+					if (data.getCodigo().equals("Tal7.03")) {
 
-						cantidad = 1.0;
-						valorUnitario = valorUnitario * 12;
+						cantidad = 0.0;
+
 					}
-					
-					
-					
-					
-					
-					
-					
-					
+
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
 					Double valorTotal = valorUnitario * cantidad;
@@ -15812,10 +15694,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double c65 = 0.0;
 		Double b5 = 0.0;
 		Double b2Ante = 0.0;
-		
-		Double c104 = 0.0;
-		Double c109 = 0.0;
-		Double c33 = 0.0;
 
 		Double numeroUnidades = 0.0;
 		if (b2 != null && numeroUnidades != null) {
@@ -15844,13 +15722,6 @@ public class AlternativasStaFinalView implements Serializable {
 				Double b5Parte2 = (c85 * c34 * c65 * 84600 / 1000000);
 				Double b5parte3 = (1020 * 0.04);
 				b5 = (b5Parte1 + 0.2 * b5Parte2) / b5parte3;
-				c104 = FacesUtils.checkDouble(txtUasbcirAlturaUtilM);
-				c109 = FacesUtils.checkDouble(txtUasbcirL1M);
-				
-				c33 = (c104+c109*numeroUnidades)*0.5 ; 
-				
-				
-				// =(UASB!C104+UASB!C109*UASB!C71)*0,5
 
 				// =(UASB!C65*(UASB!C86*UASB!C70*86400/1000000)+0,2*(UASB!C85*UASB!C34*UASB!C65*86400/1000000))/(1020*0,04)
 
@@ -15912,7 +15783,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double tuberiaAlimentacion8 = 0.0;
 		Double Casetadebombeo = 0.0;
 		Double cerramineto = 0.0;
-		Double empradiUASB = 0.0;
 
 		if (dataDetalle != null && dataDetalle.size() > 0) {
 			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetalle) {
@@ -16168,8 +16038,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 						cantidad = (calcuareainterno
 								- (largoM + 2 * espesorDeMuros) * (anchoLagu + 2 * espesorDeMuros));
-						
-						empradiUASB = cantidad; 
+
 					}
 
 					// ANDENES
@@ -16369,7 +16238,6 @@ public class AlternativasStaFinalView implements Serializable {
 					// O&M
 
 					// Personal op. calif. 1 Tecn. quÃ­mico
-					// =SI(B2<0,01;0;SI(B2<0,09;0,25;SI(B2<0,7;0,5;SI(B2>0,7;1))))
 
 					if (data.getCodigo().equals("Tal6.40") && b2 != null) {
 
@@ -16463,7 +16331,7 @@ public class AlternativasStaFinalView implements Serializable {
 					// Compra de insumos de aseo
 					if (data.getCodigo().equals("Tal6.44") && b2 != null) {
 
-						cantidad = Math.ceil(b2 / 0.09);
+						cantidad = b2 / 0.09;
 						valorUnitario = valorUnitario * 12;
 					}
 
@@ -16485,11 +16353,11 @@ public class AlternativasStaFinalView implements Serializable {
 
 					// EnergÃ­a bombeo lodos
 
-					if (data.getCodigo().equals("Tal6.54") && b5 != null && c33 != null) {
+					if (data.getCodigo().equals("Tal6.54") && b5 != null) {
 
-						Double c61 = (b5) / (3600 * 1);
+						Double c61 = (b5) / (3600 * 6);
 
-						cantidad = (c61) * 10.2 * c33 * 1.0 / (0.5 * 0.5);
+						cantidad = (c61) * 10.2 * 4 * 6 / (0.5 * 0.5);
 						valorUnitario = valorUnitario * 12;
 					}
 
@@ -16497,70 +16365,46 @@ public class AlternativasStaFinalView implements Serializable {
 
 					if (data.getCodigo().equals("Tal6.57") && b5 != null) {
 
-						cantidad = (b5* 0.1);
+						cantidad = (b5 * 0.001 / 0.08) / 10;
 						valorUnitario = valorUnitario * 12;
 					}
 
-					
-
-					
-					
 					// Ingeniero de planta
 
-					if (data.getCodigo().equals("Tal6.60") && b2 != null) {
+					if (data.getCodigo().equals("Tal6.60") && b5 != null) {
 
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						}  if (b2 < 0.09) {
-						    cantidad = 0.5;
-						}  if (b2 < 0.7) {
-						    cantidad = 0.5;
-						} else if (b2 > 0.7) {
-						    cantidad = 1.0;
-						}
+						cantidad = (b5 * 0.001 / 0.08) / 10;
 						valorUnitario = valorUnitario * 12;
 					}
-					
-					
-					// Poda zona verde
 
-					if (data.getCodigo().equals("Tal7.07") && empradiUASB != null && numeroUnidades != null ) {
+					// Retiro de lodos primarios lagunas zona sedimentaciÃ³n
 
-						cantidad =numeroUnidades*empradiUASB;
-						valorUnitario = valorUnitario * 12;
-					}
-					
-					
-					// Transporte de material podado zona verde
+					if (data.getCodigo().equals("Tal6.56") && b5 != null) {
 
+						Double calcuDdic = 0.0;
 
-					if (data.getCodigo().equals("Tal7.08") && numeroUnidades != null && empradiUASB != null) {
-						
-						Double dedic = 0.0;
-						dedic = empradiUASB*numeroUnidades*0.1*0.05/10.0;
-						
-						
-						if (dedic < 500) {
+						calcuDdic = b5 * 0.01;
+
+						if (calcuDdic < 10) {
 							cantidad = 1.0;
-						} if (dedic < 1000) {
-							cantidad = 2.0;
-						}if (dedic < 3000) {
-							cantidad = 3.0;
-						} if (dedic < 4000) {
-							cantidad = 4.0;
-						} if (dedic < 5000) {
-							cantidad = 5.0;
-						} else if (dedic >= 5000) {
-							cantidad = dedic / 0.5;
 						}
-
+						if (calcuDdic < 20) {
+							cantidad = 2.0;
+						}
+						if (calcuDdic < 30) {
+							cantidad = 3.0;
+						}
+						if (calcuDdic < 40) {
+							cantidad = 4.0;
+						}
+						if (calcuDdic < 50) {
+							cantidad = 5.0;
+						} else if (calcuDdic >= 5) {
+							cantidad = 6.0;
+						}
 						valorUnitario = valorUnitario * 12;
 					}
-					
-					
-					
-					
-					
+
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
 					Double valorTotal = valorUnitario * cantidad;
@@ -18266,34 +18110,6 @@ public class AlternativasStaFinalView implements Serializable {
 	}
 
 	public void cargarRecursos_tanque_septico() throws Exception {
-		
-		Double b2 = 0.0; 
-		Double numeroUnidades = 0.0;
-		Double b7 = 0.0;
-		Double b8 = 0.0;
-		Double b2Ante = 0.0;
-		Double b3 = 0.0; 
-		Double l22 = 0.0;
-		
-		if (b2 != null && numeroUnidades != null) {
-			Long id = selectedAlternativaSta.getAlternativaStaId();
-			Object[] condicion = { "alternativaStaId", true, id, "=" };
-			List<AlternativaSta> lista = (id != null)
-					? businessDelegatorView.findByCriteriaInAlternativaSta(condicion, null, null)
-					: null;
-
-			if (lista != null) {
-				
-				numeroUnidades = FacesUtils.checkDouble(txtDeVariable7);
-				b2Ante = lista.get(0).getCaudalMaximoMensual();
-				b7 = lista.get(0).getDdNumeroDeHabitantesPorVivienda();
-				b8 = lista.get(0).getCddDotacionNeta();
-				b2 = b2Ante / 1000;
-				l22 =FacesUtils.checkDouble(txtZaldVariable2);
-				b3 = (numeroUnidades* l22)/365 ;
-			}
-			
-		}
 
 		Long companiaId = Long.parseLong(getCompaniaIdSession());
 		// ingresadas por el usu
@@ -18345,9 +18161,6 @@ public class AlternativasStaFinalView implements Serializable {
 		Double juntasdecontruccion = 0.0;
 		Double empradizacion = 0.0;
 		Double cerramiento = 0.0;
-		
-		Double podaverde = 0.0;
-		
 		if (dataDetalle != null) {
 			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetalle) {
 				dataDetalle.remove(data);
@@ -18490,10 +18303,9 @@ public class AlternativasStaFinalView implements Serializable {
 						Double constante3 = 0.5;
 
 						cantidad = ((largoTotallND + constante1) * (anchototal + constante1));
-						
+						empradizacion = cantidad;
 						cantidad = constante2 * Math.pow(cantidad, constante3);
 						cerramiento = cantidad;
-						empradizacion = cantidad;
 					}
 					if (data.getCodigo().equals("Tal4.05") && empradizacion != null) {
 
@@ -18557,191 +18369,6 @@ public class AlternativasStaFinalView implements Serializable {
 						cantidad = cerramiento / 1000;
 					}
 
-					
-					
-					//Inicio de O&M
-					
-					//Personal op. calif. 1 Tecn. químico
-
-					if (data.getCodigo().equals("Tal6.40") && b2 != null ) {
-
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						}  if (b2 < 0.09) {
-						    cantidad = 0.25;
-						} if (b2 < 0.7) {
-						    cantidad = 0.25;
-						} else if (b2 > 0.7) {
-						    cantidad = 0.5;
-						}
-						valorUnitario = valorUnitario*12;
-					}
-					
-					
-					//Personal op. calif. 1 Tecn. electric.
-					if (data.getCodigo().equals("Tal6.41") && b2 != null ) {
-
-						if (b2 < 0.01) {
-						    cantidad = 0.0;
-						}  if (b2 < 0.09) {
-						    cantidad = 0.25;
-						} if (b2 < 0.7) {
-						    cantidad = 0.25;
-						} else if (b2 > 0.7) {
-						    cantidad = 0.5;
-						}
-						valorUnitario = valorUnitario*12;
-					}
-					
-					//Personal op. no calif. operadores
-					
-					if (data.getCodigo().equals("Tal6.42") && b2 != null ) {
-
-						Double resuldedic = 0.0;
-						
-						if (b2 < 0.01) {
-						    resuldedic = 0.25;
-						}  if (b2 < 0.09) {
-						    resuldedic = 1.0;
-						} if (b2 < 0.7) {
-						    resuldedic = 1.0;
-						} else if (b2 > 0.7) {
-						    resuldedic = 2.0;
-						}
-						
-						cantidad = resuldedic*3;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					//Personal adicional
-					if (data.getCodigo().equals("Tal6.43") && b2 != null ) {
-
-						Double resuldedic = 0.0;
-						
-						if (b2 < 0.01) {
-						    resuldedic = 0.25;
-						} if (b2 < 0.09) {
-						    resuldedic = 0.5;
-						}  if (b2 < 0.7) {
-						    resuldedic = 1.0;
-						}  if (b2 > 0.7) {
-						    resuldedic = 2.0;
-						}
-						
-						cantidad = resuldedic*2;
-						valorUnitario = valorUnitario*12;
-					}
-					
-					
-					//Compra de insumos de aseo
-					if (data.getCodigo().equals("Tal6.44") && b2 != null ) {
-
-					
-						cantidad = Math.ceil(b2/0.09);
-						valorUnitario = valorUnitario*12;
-					}
-					
-					
-					//Transporte de lodos sitio final
-
-					if (data.getCodigo().equals("Tal6.57") && b3 != null) {
-
-						Double resuldec = b3*0.1;
-						
-						
-						 if (resuldec < 10) {
-					            cantidad = 1.0;
-					        } if (resuldec < 20) {
-					            cantidad = 2.0;
-					        }  if (resuldec < 30) {
-					            cantidad = 3.0;
-					        } if (resuldec < 40) {
-					            cantidad = 4.0;
-					        }  if (resuldec < 50) {
-					            cantidad = 5.0;
-					        } if (resuldec >= 5) { 
-					            cantidad = 6.0;
-					        }
-					        valorUnitario = valorUnitario*12;
-					}
-					
-					
-					
-					//Ingeniero de planta
-
-					if (data.getCodigo().equals("Tal6.60") && b2 != null ) {
-
-						 if (b2 < 0.01) {
-					            cantidad = 0.0;
-					        } if (b2 < 0.09) {
-					            cantidad = 0.5;
-					        }  if (b2 < 0.7) {
-					            cantidad = 0.5;
-					        } else if (b2 > 0.7) {
-					            cantidad = 1.0;
-					        }
-					        valorUnitario = valorUnitario*12;
-					}
-					
-					
-					//Poda de zona verde
-
-					
-
-					if (data.getCodigo().equals("Tal7.07") && empradizacion != null && numeroUnidades!= null  ) {
-
-						 cantidad = empradizacion* numeroUnidades ;
-						 podaverde = cantidad ; 
-						 valorUnitario = valorUnitario*12;
-					}
-					
-					// Transporte de material podado zona verde
-
-					if (data.getCodigo().equals("Tal7.08") && podaverde != null ) {
-
-						 cantidad = podaverde*0.1*0.5/10;
-						 valorUnitario = valorUnitario*12;
-					}
-					
-					
-					// Extracción de lodos 
-
-
-					if (data.getCodigo().equals("Tal7.09") && b3 != null ) {
-						
-						Double dec = b3/24;
-						
-						if (dec < 10) {
-						    cantidad= 1.0;
-						}  if (dec < 20) {
-						    cantidad= 2.0;
-						}  if (dec < 30) {
-						    cantidad= 3.0;
-						}  if (dec < 40) {
-						    cantidad= 4.0;
-						}  if (dec < 50) {
-						    cantidad= 5.0;
-						} else if (dec >= 50) {
-						    
-						    cantidad= 6.0;
-						}
-						 valorUnitario = valorUnitario*12;
-					}
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
-					
 					cantidad = (double) Math.round((cantidad) * 1000) / 1000;
 					dto.setCantidad(cantidad);
 					Double valorTotal = valorUnitario * cantidad;
@@ -23946,7 +23573,7 @@ public class AlternativasStaFinalView implements Serializable {
 			String tecnologia2 = FacesUtils.checkString(tipoTecnologia2);
 
 			String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecun);
-		 
+
 			if (tecnologia1 != null && tecnologia1.equals("laguna_altat")) {
 				ocultarLaguna = "true";
 				ocultarUasb = "false";
@@ -23955,7 +23582,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 				Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
 						"laguna_altat" };
-				List<TecnologiaTratamientoAgua> lista=null;
+				List<TecnologiaTratamientoAgua> lista = null;
 
 				lista = (alternativaStaIdFinal != null)
 						? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAgua(condicion, null, null)
@@ -23964,16 +23591,14 @@ public class AlternativasStaFinalView implements Serializable {
 				if (lista != null && lista.size() > 0) {
 					TecnologiaTratamientoAgua entityT = lista.get(0);
 					Long idRegistro = entityT.getTecnologiaTratamientoAguaId();
-					//buscamos y pasamos valores a las variables de entrada de cada tecnologia
+					// buscamos y pasamos valores a las variables de entrada de cada tecnologia
 					txtDzmTiempoDeRetencionTotalenLaathoras.setValue(entityT.getDzmTiempoDeRetencionTotalenLaathoras());
-				
-					
+
 					CalcularLagunaAlta();
-					
+
 					dataDetalle = null;
 					dataDetalle = businessDelegator2View.getDataTecnologiaTratamientoAguaDetalleByFiltro(idRegistro);
-					
-					
+
 				}
 
 			}
@@ -23982,24 +23607,24 @@ public class AlternativasStaFinalView implements Serializable {
 				ocultarUasb = "true";
 				ocultarSediprimario = "false";
 				ocultarTanqueSeptico = "false";
-				
+
 				Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
-				"uasb_circular" };
-					List<TecnologiaTratamientoAguaUasbcircu> lista=null;
-			
-					lista = (alternativaStaIdFinal != null)
-							? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaUasbcircu(condicion, null, null)
-							: null;
-			
-					if (lista != null && lista.size() > 0) {
-						TecnologiaTratamientoAguaUasbcircu entityT = lista.get(0);
-						//buscamos y pasamos valores a las variables de entrada de cada tecnologia
-						txtUasbdimenCargaOrganicaKgdqo.setValue(entityT.getUasbdimenCargaOrganicaKgdqo());
-						
-						
-						CalcularLagunaAlta();
-						
-					}
+						"uasb_circular" };
+				List<TecnologiaTratamientoAguaUasbcircu> lista = null;
+
+				lista = (alternativaStaIdFinal != null)
+						? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaUasbcircu(condicion, null,
+								null)
+						: null;
+
+				if (lista != null && lista.size() > 0) {
+					TecnologiaTratamientoAguaUasbcircu entityT = lista.get(0);
+					// buscamos y pasamos valores a las variables de entrada de cada tecnologia
+					txtUasbdimenCargaOrganicaKgdqo.setValue(entityT.getUasbdimenCargaOrganicaKgdqo());
+
+					CalcularLagunaAlta();
+
+				}
 
 			}
 
@@ -24018,18 +23643,15 @@ public class AlternativasStaFinalView implements Serializable {
 				ocultarTanqueSeptico = "true";
 
 			}
-			
-		 
-		
-		 
+
 			if (tecnologia2 != null && tecnologia2.equals("tanque_sep")) {
 				ocultarLaguna = "false";
 				ocultarUasb = "false";
 				ocultarSediprimario = "false";
 				ocultarTanqueSeptico = "true";
 
-			 }
-		
+			}
+
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -24041,114 +23663,110 @@ public class AlternativasStaFinalView implements Serializable {
 
 		String tecnologia2 = FacesUtils.checkString(tipoTecnologia2);
 		try {
-		if (tecnologia2 != null && tecnologia2.equals("Biodigestor")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "true";
-			ocultarColectores = "false";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "false";
-			
-			
+			if (tecnologia2 != null && tecnologia2.equals("Biodigestor")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "true";
+				ocultarColectores = "false";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "false";
 
-		}
-		if (tecnologia2 != null && tecnologia2.equals("Filtro percolador")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "false";
-			ocultarFpercolador = "true";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "false";
+			}
+			if (tecnologia2 != null && tecnologia2.equals("Filtro percolador")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "false";
+				ocultarFpercolador = "true";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "false";
 
-		}
-		if (tecnologia2 != null && tecnologia2.equals("Colectores_Secun")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "true";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "false";
+			}
+			if (tecnologia2 != null && tecnologia2.equals("Colectores_Secun")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "true";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "false";
 
-		}
-		if (tecnologia2 != null && tecnologia2.equals("sedi_secundario")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "flase";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "true";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "false";
+			}
+			if (tecnologia2 != null && tecnologia2.equals("sedi_secundario")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "flase";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "true";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "false";
 
-		}
-		if (tecnologia2 != null && tecnologia2.equals("lodos_lactivados")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "true";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "flase";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "false";
-		}
-		if (tecnologia2 != null && tecnologia2.equals("filtro_anaero")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "flase";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "true";
-		}
+			}
+			if (tecnologia2 != null && tecnologia2.equals("lodos_lactivados")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "true";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "flase";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "false";
+			}
+			if (tecnologia2 != null && tecnologia2.equals("filtro_anaero")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "flase";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "true";
+			}
 
-		if (tecnologia2 != null && tecnologia2.equals("facultiva_Bafles")) {
-			ocultarHumedal = "false";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "flase";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "true";
-			ocultarFanaerobio = "false";
-			
-			Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
-			"facultiva_Bafles" };
-				List<TecnologiaTratamientoAguaFacultiva> lista=null;
-		
-				
-					lista = (alternativaStaIdFinal != null)
-							? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaFacultiva(condicion, null, null)
-							: null;
-				
-		
+			if (tecnologia2 != null && tecnologia2.equals("facultiva_Bafles")) {
+				ocultarHumedal = "false";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "flase";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "true";
+				ocultarFanaerobio = "false";
+
+				Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
+						"facultiva_Bafles" };
+				List<TecnologiaTratamientoAguaFacultiva> lista = null;
+
+				lista = (alternativaStaIdFinal != null)
+						? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaFacultiva(condicion, null,
+								null)
+						: null;
+
 				if (lista != null && lista.size() > 0) {
 					TecnologiaTratamientoAguaFacultiva entityT = lista.get(0);
-					//buscamos y pasamos valores a las variables de entrada de cada tecnologia
+					// buscamos y pasamos valores a las variables de entrada de cada tecnologia
 					txtFacultivaH.setValue(entityT.getFacultivaH());
-					
-					
-					CalcularLagunaAlta();
-					
-				}
-		}
 
-		if (tecnologia2 != null && tecnologia2.equals("humedal")) {
-			ocultarHumedal = "true";
-			ocultarlodosactivados = "false";
-			ocultarBiodigestor = "false";
-			ocultarColectores = "flase";
-			ocultarFpercolador = "false";
-			ocultarsediSecundario = "false";
-			ocultarfacultativabafles = "false";
-			ocultarFanaerobio = "false";
-		}
+					CalcularLagunaAlta();
+
+				}
+			}
+
+			if (tecnologia2 != null && tecnologia2.equals("humedal")) {
+				ocultarHumedal = "true";
+				ocultarlodosactivados = "false";
+				ocultarBiodigestor = "false";
+				ocultarColectores = "flase";
+				ocultarFpercolador = "false";
+				ocultarsediSecundario = "false";
+				ocultarfacultativabafles = "false";
+				ocultarFanaerobio = "false";
+			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -24462,5 +24080,370 @@ public class AlternativasStaFinalView implements Serializable {
 		}
 
 	}
+
+	/**************** actualizacion 09-10-2024: metodos de ocultar tab ***/
+	public String action_calcular_tarifas(ActionEvent evt) {
+		selectedAlternativaSta = (AlternativaStaDTO) (evt.getComponent().getAttributes().get("selectedAlternativaSta"));
+		try {
+
+			Long id = selectedAlternativaSta.getAlternativaStaId();
+			Object[] condicion = { "alternativaStaId", true, id, "=" };
+			List<AlternativaSta> lista = (id != null)
+					? businessDelegatorView.findByCriteriaInAlternativaSta(condicion, null, null)
+					: null;
+
+			if (lista != null && lista.size() > 0) {
+				 
+				  entity = lista.get(0);
+				  txtAlternativaStaIdTarifas.setValue(selectedAlternativaSta.getAlternativaStaId());
+				  txtAlternativaStaIdTarifas.setDisabled(false);
+				 
+					txtPrimarioOsecunTarifas.setDisabled(false);
+					txtPrimarioOsecunTarifas.setValue(null);
+					
+					txtTipoTecnologiaTarifas.setDisabled(false);
+					txtTipoTecnologia2Tarifas.setValue(null);
+						
+						
+					txtTipoTecnologiaTarifas.setDisabled(false);
+					txtTipoTecnologia2Tarifas.setValue(null);
+					
+				 
+				setShowDialog(true);
+			}
+		} catch (Exception e) {
+			// TODO: handle exception
+		}
+
+		return "";
+
+	}
+
+	public SelectOneMenu getTxtPrimarioOsecunTarifas() {
+		return txtPrimarioOsecunTarifas;
+	}
+
+	public void setTxtPrimarioOsecunTarifas(SelectOneMenu txtPrimarioOsecunTarifas) {
+		this.txtPrimarioOsecunTarifas = txtPrimarioOsecunTarifas;
+	}
+
+	public SelectOneMenu getTxtTipoTecnologiaTarifas() {
+		return txtTipoTecnologiaTarifas;
+	}
+
+	public void setTxtTipoTecnologiaTarifas(SelectOneMenu txtTipoTecnologiaTarifas) {
+		this.txtTipoTecnologiaTarifas = txtTipoTecnologiaTarifas;
+	}
+
+	public SelectOneMenu getTxtTipoTecnologia2Tarifas() {
+		return txtTipoTecnologia2Tarifas;
+	}
+
+	public void setTxtTipoTecnologia2Tarifas(SelectOneMenu txtTipoTecnologia2Tarifas) {
+		this.txtTipoTecnologia2Tarifas = txtTipoTecnologia2Tarifas;
+	}
+	
+	
+	public InputText getTxtAlternativaStaIdTarifas() {
+		return txtAlternativaStaIdTarifas;
+	}
+
+	public void setTxtAlternativaStaIdTarifas(InputText txtAlternativaStaIdTarifas) {
+		this.txtAlternativaStaIdTarifas = txtAlternativaStaIdTarifas;
+	}
+
+	public void primario_secun_tarifas() {
+
+		String priamrioSecun = FacesUtils.checkString(txtPrimarioOsecunTarifas);
+
+		if (priamrioSecun.equals("Primaria")) {
+
+			txtTipoTecnologiaTarifas.setDisabled(false);
+
+			txtTipoTecnologia2Tarifas.setValue(null);
+			txtTipoTecnologia2Tarifas.setDisabled(true);
+
+			disable_facultiva = "true";
+			disable_filtroAnaero = "true";
+			disable_humedal = "true";
+			activeTapIndex = 0;
+
+		} else {
+
+			txtTipoTecnologiaTarifas.setDisabled(false);
+
+			txtTipoTecnologia2Tarifas.setDisabled(false);
+
+		}
+
+		ocultarTecnologiasTarifas();
+
+	}
+
+	public void tipotecnologia2Tarifas() {
+
+		String tipo_Tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
+		String priamrioSecun = FacesUtils.checkString(txtPrimarioOsecunTarifas);
+
+		if (priamrioSecun.equals("Primaria")) {
+
+			// desbloqueo falcultativa
+
+			disable_facultiva = "true";
+			disable_filtroAnaero = "true";
+			disable_humedal = "true";
+			activeTapIndex = 0;
+
+		}
+
+		if (tipo_Tecnologia2.equals("facultiva_Bafles") || tipo_Tecnologia2.equals("facultiva")) {
+
+			// desbloqueo falcultativa
+
+			disable_facultiva = "false";
+			disable_filtroAnaero = "true";
+			disable_humedal = "true";
+			activeTapIndex = 0;
+
+		}
+
+		if (tipo_Tecnologia2.equals("humedal")) {
+
+			// desbloqueo humedal
+
+			disable_facultiva = "true";
+			disable_filtroAnaero = "true";
+			disable_humedal = "false";
+
+			activeTapIndex = 0;
+
+		}
+		if (tipo_Tecnologia2.equals("filtro_anaero")) {
+
+			// desbloqueo filtro_anaero
+
+			disable_facultiva = "true";
+			disable_filtroAnaero = "false";
+			disable_humedal = "true";
+
+			activeTapIndex = 0;
+
+		}
+
+	}
+ 
+	// metodo para ocultar al usuario formularios
+		public void ocultarTecnologiasTarifas() {
+			try {
+				String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
+				String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
+
+				String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecunTarifas);
+
+				if (tecnologia1 != null && tecnologia1.equals("laguna_altat")) {
+					ocultarLaguna = "true";
+					ocultarUasb = "false";
+					ocultarSediprimario = "false";
+					ocultarTanqueSeptico = "false";
+
+					Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
+							"laguna_altat" };
+					List<TecnologiaTratamientoAgua> lista = null;
+
+					lista = (alternativaStaIdFinal != null)
+							? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAgua(condicion, null, null)
+							: null;
+
+					if (lista != null && lista.size() > 0) {
+						TecnologiaTratamientoAgua entityT = lista.get(0);
+						Long idRegistro = entityT.getTecnologiaTratamientoAguaId();
+						// buscamos y pasamos valores a las variables de entrada de cada tecnologia
+						 
+						dataDetalle = null;
+						dataDetalle = businessDelegator2View.getDataTecnologiaTratamientoAguaDetalleByFiltro(idRegistro);
+
+					}
+
+				}
+				if (tecnologia1 != null && tecnologia1.equals("uasb_circular")) {
+					ocultarLaguna = "false";
+					ocultarUasb = "true";
+					ocultarSediprimario = "false";
+					ocultarTanqueSeptico = "false";
+
+					Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
+							"uasb_circular" };
+					List<TecnologiaTratamientoAguaUasbcircu> lista = null;
+
+					lista = (alternativaStaIdFinal != null)
+							? businessDelegator2View.findByCriteriaInTecnologiaTratamientoAguaUasbcircu(condicion, null,
+									null)
+							: null;
+
+					if (lista != null && lista.size() > 0) {
+						TecnologiaTratamientoAguaUasbcircu entityT = lista.get(0);
+					 
+ 
+
+					}
+
+				}
+
+				if (tecnologia1 != null && tecnologia1.equals("sedimentador_pri")) {
+					ocultarLaguna = "false";
+					ocultarUasb = "false";
+					ocultarSediprimario = "true";
+					ocultarTanqueSeptico = "false";
+
+				}
+
+				if (tecnologia1 != null && tecnologia1.equals("tanque_sep")) {
+					ocultarLaguna = "false";
+					ocultarUasb = "false";
+					ocultarSediprimario = "false";
+					ocultarTanqueSeptico = "true";
+
+				}
+
+				if (tecnologia2 != null && tecnologia2.equals("tanque_sep")) {
+					ocultarLaguna = "false";
+					ocultarUasb = "false";
+					ocultarSediprimario = "false";
+					ocultarTanqueSeptico = "true";
+
+				}
+
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+
+		}
+		
+		
+		// metodo para ocultar al usuario formularios
+				public void ocultarTecnologiasSecundariasTarifas() {
+					try {
+						String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
+						String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
+
+						String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecunTarifas);
+
+						if (tecnologia2 != null && tecnologia2.equals("facultiva_Bafles")) {
+							 ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="true";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+ 
+						}
+						if (tecnologia2 != null && tecnologia2.equals("facultiva")) {
+							 ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="true";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+ 
+						}
+
+						if (tecnologia2 != null && tecnologia2.equals("humedal")) {
+							 ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="true";
+						}
+
+						if (tecnologia2 != null && tecnologia2.equals("filtro_anaero")) {
+							 ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="true";
+							 ocultarHumedal="false";
+
+						}
+
+						if (tecnologia2 != null && tecnologia2.equals("Biodigestor")) {
+							 ocultarSediprimario ="false";
+							 ocultarBiodigestor="true";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+
+						}
+						 
+						
+						if (tecnologia2 != null && tecnologia2.equals("Colectores_Secun")) {
+							 ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="true";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+						}
+						if (tecnologia2 != null && tecnologia2.equals("Fpercolador")) {
+							ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="true";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+						}
+						if (tecnologia2 != null && tecnologia2.equals("sedi_secundario")) {
+							ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="true";
+							 ocultarlodosactivados="false";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+
+						}
+						if (tecnologia2 != null && tecnologia2.equals("lodos_lactivados")) {
+							ocultarSediprimario ="false";
+							 ocultarBiodigestor="false";
+							 ocultarColectores="false";
+							 ocultarFpercolador="false";
+							 ocultarsediSecundario="false";
+							 ocultarlodosactivados="true";
+							 ocultarfacultativabafles="false";
+							 ocultarFanaerobio="false";
+							 ocultarHumedal="false";
+
+						}
+					} catch (Exception e) {
+						// TODO Auto-generated catch block
+						e.printStackTrace();
+					}
+
+				}
 
 }

@@ -60,14 +60,20 @@
 										update=":dialogAlternativaSta" title="Editar" value="Editar"
 										actionListener="#{alternativasStaFinalView.action_edit}">
 										<f:attribute name="selectedAlternativaSta" value="#{alternativa}" />
-									</p:commandButton>
-									<p:commandButton id="btnTecnologia" icon="ui-icon-pencil"
-										update="dialogTecnologiaTratamientoAguaUnificada" title="Registrar tecnología" value="Registrar tecnología"
-										
-										actionListener="#{alternativasStaFinalView.action_registrar_tecnologia}">
-										<f:attribute name="selectedAlternativaSta" value="#{alternativa}" />
-									</p:commandButton>
-									
+								     </p:commandButton>
+								     
+ <p:commandButton id="btnTarifas" icon="ui-icon-calculator"
+    title="Ver tarifas"
+    value="Tarifas" 
+    actionListener="#{alternativaStaFinalView.action_ver_tarifas}"
+    oncomplete="PF('dlgTarifas').show();"
+    update=":formAlternativas:tarifasSection">
+    <f:attribute name="selectedAlternativaSta" value="#{alternativa}" />
+</p:commandButton>
+
+    
+    
+								
 									
 								</div>
 							</p:column>
@@ -81,6 +87,15 @@
 						</div>
 					</p:panel>
 				</h:form>
+				<p:commandButton id="btnTarifas" icon="ui-icon-calculator"
+    title="Ver tarifas"
+    value="Tarifas"
+    actionListener="#{alternativasStaFinalView.action_ver_tarifas}"
+    oncomplete="PF('dlgTarifas').show();" />
+				<p:dialog header="Tarifas" widgetVar="dlgTarifas" modal="true" resizable="false">
+    <h:outputText value="Contenido de las tarifas aquí." />
+</p:dialog>
+				
 				<p:dialog id="dialogAlternativaSta" appendTo="@(body)" draggable="true"
 					closable="true" visible="#{alternativasStaFinalView.showDialog}"
 					resizable="false" modal="true" width="1200" showEffect="fade"
@@ -2162,6 +2177,10 @@
 							</div>
 						</p:panel>
 					</h:form>
+					<!-- Diálogo que se muestra al hacer clic en "Ver tarifas" -->
+    <p:dialog header="Tarifas" widgetVar="dlgTarifas" modal="true" resizable="false">
+        <h:outputText value="Contenido de las tarifas aquí." />
+    </p:dialog>
 				</p:dialog>
 				
 			 <p:dialog id="dialogTecnologiaTratamientoAguaUnificada"
@@ -7823,11 +7842,12 @@
 								<p:commandButton id="btnClear2" icon="ui-icon-trash"
 									value="Limpiar" action="#{alternativasStaFinalView.action_clear()}"
 									process="@this" update="dialogTecnologiaTratamientoAguaUnificada" />
-							</div>
+							</div>		
 						</p:panel>
 						
 			</h:form>
-		</p:dialog>
+		</p:dialog>	
+		
 			
 		</ui:define>
 	</ui:composition>
