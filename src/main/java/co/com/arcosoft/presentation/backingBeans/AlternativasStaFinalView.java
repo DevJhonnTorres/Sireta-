@@ -72,10 +72,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.TimeZone;
+import java.util.*;
 
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -108,6 +105,7 @@ import org.primefaces.event.CellEditEvent;
 import org.primefaces.event.RowEditEvent;
 import co.com.arcosoft.utilities.FacesUtils;
 import co.com.arcosoft.exceptions.ZMessManager;
+import java.util.*;
 
 /**
  * @author Zathura Code Generator http://code.google.com/p/zathura
@@ -119,7 +117,6 @@ import co.com.arcosoft.exceptions.ZMessManager;
 public class AlternativasStaFinalView implements Serializable {
 	private static final long serialVersionUID = 1L;
 	private static final Logger log = LoggerFactory.getLogger(AlternativasStaFinalView.class);
-
 	private List<TecnologiaTratamientoAguaDetalleDTO> dataDetalle2;
 	private TecnologiaTratamientoAguaDetalleDTO selectTecDetalle2;
 	private List<TecnologiaTratamientoAguaDetalleDTO> dataDetalle;
@@ -127,7 +124,11 @@ public class AlternativasStaFinalView implements Serializable {
 	private List<RecursosTtaguaDTO> recursosTtagua;
 
 	private List<ListaRecursosTtaguaDTO> listaRecursosTtagua;
-
+	private List<String> fields;
+	private Map<String, String> fieldValues = new HashMap<String, String>();
+	private Map<String, Double> salarioValues = new HashMap<String, Double>();
+	private Map<String, Double> prestacionesValues = new HashMap<String, Double>();
+	private Map<String, Double> totalMensualValues = new HashMap<String, Double>();
 	private Double calculoAreafinal;
 	private InputText txtDistanciaLinderosParaArea;
 	private InputText txtDistanciaLinderosParaAreaUnificado;
@@ -24157,7 +24158,6 @@ public class AlternativasStaFinalView implements Serializable {
 		String priamrioSecun = FacesUtils.checkString(txtPrimarioOsecunTarifas);
 
 		if (priamrioSecun.equals("Primaria")) {
-
 			txtTipoTecnologiaTarifas.setDisabled(false);
 
 			txtTipoTecnologia2Tarifas.setValue(null);
@@ -24313,6 +24313,10 @@ public class AlternativasStaFinalView implements Serializable {
 
 				}
 
+				if(tecnologia1 != null){
+					loadFields(tecnologia1);
+				}
+
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -24322,7 +24326,7 @@ public class AlternativasStaFinalView implements Serializable {
 		
 		
 		// metodo para ocultar al usuario formularios
-				public void ocultarTecnologiasSecundariasTarifas() {
+	public void ocultarTecnologiasSecundariasTarifas() {
 					try {
 						String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
 						String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
@@ -24445,5 +24449,118 @@ public class AlternativasStaFinalView implements Serializable {
 					}
 
 				}
+	public void loadFields(String technology) {
+		if (technology != null && !technology.isEmpty()) {
+			fields = getFields(technology);
+			System.out.println(fields);
+			for (String field : fields) {
+				fieldValues.put(field, "");
 
+				if (field.equals("Personal admin. calif. administrador")) {
+					double salario = 4000000.0;
+					salarioValues.put(field, salario);
+					prestacionesValues.put(field, salario * 0.6);
+					totalMensualValues.put(field, salarioValues.get(field) + prestacionesValues.get(field));
+
+				} else if (field.equals("Personal de vigilancia")) {
+					double salario = 1200000.0;
+					salarioValues.put(field, salario);
+					prestacionesValues.put(field, salario * 0.6);
+					totalMensualValues.put(field, salarioValues.get(field) + prestacionesValues.get(field));
+				} else if (field.equals("Personal admin. no calif. secretaria")) {
+					double salario = 2000000.0;
+					salarioValues.put(field, salario);
+					prestacionesValues.put(field, salario * 0.6);
+					totalMensualValues.put(field, salarioValues.get(field) + prestacionesValues.get(field));
+				}
+				else if (field.equals("Insumos aseo instalaciones administrativas")) {
+					fieldValues.put(field, "100000");
+				}
+				else if (field.equals("Costos de hacer recibos")) {
+					fieldValues.put(field, "50");
+				}
+				else if (field.equals("Costos de hacer recibos")) {
+					fieldValues.put(field, "3500000");
+				}
+				else if (field.equals("Costos de análisis de laboratorio")) {
+					fieldValues.put(field, "200000");
+				} else {
+					salarioValues.put(field, 0.0);
+					prestacionesValues.put(field, 0.0);
+					totalMensualValues.put(field, 0.0);
+				}
+
+			}
+		} else {
+			fields = null;
+			fieldValues.clear();
+		}
+	}
+	public static List<String> getFields(String technology) {
+		Map<String, List<String>> technologyFields = new HashMap<String, List<String>>();
+
+		technologyFields.put("tanque_sep", Arrays.asList(
+				"Personal admin. calif. administrador",
+				"Personal de vigilancia",
+				"Personal admin. no calif. secretaria",
+				"Insumos aseo instalaciones administrativas",
+				"Costos de hacer recibos",
+				"Costos de análisis de laboratorio"
+		));
+
+		technologyFields.put("laguna_altat", Arrays.asList(
+				"Costos de personal",
+				"Factor prestacional",
+				"Personal técnico",
+				"Costo de equipos",
+				"Mantenimiento"
+		));
+
+		technologyFields.put("uasb_circular", Arrays.asList(
+				"Personal admin. calif. administrador",
+				"Personal de vigilancia",
+				"Personal admin. no calif. secretaria",
+				"Insumos aseo instalaciones administrativas",
+				"Costos de hacer recibos",
+				"Costos de análisis de laboratorio",
+				"$/m3 de agua",
+				"$/Kw-hora"
+		));
+
+		technologyFields.put("sedimentador_pri", Arrays.asList(
+				"Costos de personal",
+				"Equipo de bombeo",
+				"Costo de químicos",
+				"Mantenimiento"
+		));
+
+		technologyFields.put("Biodigestor", Arrays.asList(
+				"Costos de personal",
+				"Costo de digestión",
+				"Monitoreo de calidad",
+				"Mantenimiento"
+		));
+		List<String> defaultList = new ArrayList<String>();
+		return technologyFields.containsKey(technology) ? technologyFields.get(technology) : defaultList;
+	}
+
+	public Map<String, String> getFieldValues() {
+		return fieldValues;
+	}
+
+	public List<String> getFields() {
+		return fields;
+	}
+
+	public Map<String, Double> getSalarioValues() {
+		return salarioValues;
+	}
+
+	public Map<String, Double> getPrestacionesValues() {
+		return prestacionesValues;
+	}
+
+	public Map<String, Double> getTotalMensualValues() {
+		return totalMensualValues;
+	}
 }

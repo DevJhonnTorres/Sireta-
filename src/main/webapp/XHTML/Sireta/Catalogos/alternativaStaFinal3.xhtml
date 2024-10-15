@@ -147,6 +147,7 @@
 														update="panelDatosLagunaTarifas,idAcordeonPanelTarifas,panelResultadosLagunaTarifas,
 														paneldatosUasbTarifas,panelresulsUasbTarifas,panelSediPrimarioTarifas,panelSediPrimarioResulTarifas,panelDatosEntradaTanqueTarifas,
 														panelResultadosTanqueTarifas" />
+
 												</p:selectOneMenu>
 											 
 
@@ -223,10 +224,14 @@
 
 									<p:tab id="panelDatosLagunaTarifas" title="Datos laguna alta tasa"
 										rendered="#{alternativasStaFinalView.ocultarLaguna}">
-
-
-
-
+										<div id="fieldsPanel" style="display: flex; flex-direction: column; gap: 10px;" rendered="#{not empty alternativasStaFinalView.fields}">
+											<ui:repeat value="#{alternativasStaFinalView.fields}" var="field">
+												<div style="display: flex; flex-direction: row; align-items: center; width: 100%;">
+													<label style="flex-basis: 20%;">#{field}:</label>
+													<p:inputText value="#{alternativasStaFinalView.fieldValues[field]}" style="flex-grow: 1; width: 100%;" />
+												</div>
+											</ui:repeat>
+										</div>
 									</p:tab>
 
 									<p:tab id="panelResultadosLagunaTarifas"
@@ -236,22 +241,56 @@
 
 
 									</p:tab>
-									<!-- UASB  Tecd-->
+									<!-- UASB  Technology-->
 									<p:tab id="paneldatosUasbTarifas" title="Entrada DATOS UASB"
 										rendered="#{alternativasStaFinalView.ocultarUasb}">
+										<div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 10px">
+											<h:outputLabel value="Tipo Costo" />
+											<h:outputLabel value="Salario mensual" />
+											<h:outputLabel value="Prestaciones" />
+											<h:outputLabel value="Total mensual" />
+										<ui:repeat value="#{alternativasStaFinalView.fields}" var="field" varStatus="status">
+											<h:panelGroup rendered="#{field == 'Personal admin. calif. administrador' or field == 'Personal de vigilancia' or field == 'Personal admin. no calif. secretaria'}">
+												<h:outputLabel value="#{field}" />
+												<!-- Salario Mensual -->
+												<p:inputText id="salario_#{status.index}" value="#{alternativasStaFinalView.salarioValues[field]}" required="true" style="width: 100%;" />
 
-										<p:inputText id="nombreCampo" value="#{alternativasStaFinalView.calculoAreafinal}" label="Nombre del Campo" />
+												<!-- Prestaciones -->
+												<p:inputText id="prestaciones_#{status.index}" value="#{alternativasStaFinalView.prestacionesValues[field]}" required="true" style="width: 100%;" />
+
+												<!-- Total Mensual -->
+												<h:outputText id="totalMensual_#{status.index}" value="#{alternativasStaFinalView.totalMensualValues[field]}" style="width: 100%;" />
+											</h:panelGroup>
+
+											<h:panelGroup rendered="#{field != 'Personal admin. calif. administrador' and field != 'Personal de vigilancia' and field != 'Personal admin. no calif. secretaria'}" style="grid-column: span 4;">	<!-- Solo el nombre del campo -->
+												<div style="display: flex; align-items: center;">
+												<h:outputLabel value="#{field}" style="margin-right: 10px;"/>
+												<p:inputText id="otrosCampos_#{status.index}" value="#{alternativasStaFinalView.fieldValues[field]}" style="width: auto;" />
+												</div>
+											</h:panelGroup>
+
+										</ui:repeat>
+										</div>
+										<p:commandButton value="Calcular" action="#{alternativasStaFinalView.procesarValores}" />
 									</p:tab>
 
 									<p:tab id="panelresulsUasbTarifas" title="RESULTADOS DATOS UASB"
 										rendered="#{alternativasStaFinalView.ocultarUasb}">
- 
+
 									</p:tab>
- 
+
+									<!-- Sedimentador Primario Technology-->
 									<p:tab id="panelSediPrimarioTarifas"
 										title="DATOS Sedimentador Primario"
 										rendered="#{alternativasStaFinalView.ocultarSediprimario}">
- 
+										<div id="fieldsPanel" style="display: flex; flex-direction: column; gap: 10px;" rendered="#{not empty alternativasStaFinalView.fields}">
+											<ui:repeat value="#{alternativasStaFinalView.fields}" var="field">
+												<div style="display: flex; flex-direction: row; align-items: center; width: 100%;">
+													<label style="flex-basis: 20%;">#{field}:</label>
+													<p:inputText value="#{alternativasStaFinalView.fieldValues[field]}" style="flex-grow: 1; width: 100%;" />
+												</div>
+											</ui:repeat>
+										</div>
 									</p:tab>
 
 									<p:tab id="panelSediPrimarioResulTarifas"
@@ -260,16 +299,20 @@
 
 									</p:tab>
 
-
-
-
+									<!-- Tanque Septico Technology-->
 									<p:tab id="panelDatosEntradaTanqueTarifas"
 										title="DATOS DE ENTRADA TANQUE SEPTICO"
 										rendered="#{alternativasStaFinalView.ocultarTanqueSeptico}">
 
-
+										<div id="fieldsPanel" style="display: flex; flex-direction: column; gap: 10px;" rendered="#{not empty alternativasStaFinalView.fields}">
+											<ui:repeat value="#{alternativasStaFinalView.fields}" var="field">
+												<div style="display: flex; flex-direction: row; align-items: center; width: 100%;">
+													<label style="flex-basis: 20%;">#{field}:</label>
+													<p:inputText value="#{alternativasStaFinalView.fieldValues[field]}" style="flex-grow: 1; width: 100%;" />
+												</div>
+											</ui:repeat>
+										</div>
 									</p:tab>
-
 
 
 									<p:tab id="panelResultadosTanqueTarifas"
@@ -280,7 +323,7 @@
 
 									</p:tab>
  
-									
+
 
 									<p:tab id="panelDatosSedimentadorSecundarioTarifas"
 										title="DATOS DE ENTRADA SEDIMENTADOR SECUNDARIO"
