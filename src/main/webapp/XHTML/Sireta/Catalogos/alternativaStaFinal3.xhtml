@@ -107,10 +107,6 @@
 
 										<p:panel header="Datos demográficos: ">
 											<h:panelGrid columns="2">
-											
-											
-											
-
 												<h:outputText for="txtPrimarioOsecunTarifas"
 													value=" Tipo de solución:" />
 												<p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
@@ -240,11 +236,11 @@
 
 
 									</p:tab>
-
+									<!-- UASB  Tecd-->
 									<p:tab id="paneldatosUasbTarifas" title="Entrada DATOS UASB"
 										rendered="#{alternativasStaFinalView.ocultarUasb}">
 
-
+										<p:inputText id="nombreCampo" value="#{alternativasStaFinalView.calculoAreafinal}" label="Nombre del Campo" />
 									</p:tab>
 
 									<p:tab id="panelresulsUasbTarifas" title="RESULTADOS DATOS UASB"
