@@ -1,7 +1,7 @@
 /target/
-./.metadata/
-./src/java/dataSourceContext.xml
-./src/java/hibernate.cfg.xml
-./src/java/co.com.arcosoft/utilities/DriverManagerDataSourceUtils.java
-.idea/
-.smarttomcat/
+.metadata/
+.idea
+.smarttomcat
+src/main/java/dataSourceContext.xml
+src/main/java/hibernate.cfg.xml
+src/main/java/co/com/arcosoft/utilities/DriverManagerDataSourceUtils.java
