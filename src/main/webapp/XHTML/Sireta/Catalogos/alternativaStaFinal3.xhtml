@@ -102,6 +102,18 @@
 
 
 								<p:accordionPanel id="idAcordeonPanelTarifas">
+								<p:tab id="panelCostosAmbientales" title="Costos Ambientales">
+    <p:panel header="Ingresar datos ambientales: ">
+        <h:panelGrid columns="2">
+            <h:outputLabel for="txtDBO" value="Ingresar el DBO:" />
+            <p:inputText id="txtDBO" value="" />
+
+            <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:" />
+            <p:inputText id="txtSST" value="" />
+        </h:panelGrid>
+    </p:panel>
+</p:tab>
+								
 
 									<p:tab id="panelDatosEntradaTarifas" title="DATOS GENERALES">
 
@@ -560,6 +572,8 @@
 											</f:facet>
 										</p:cellEditor>
 									</p:column>
+									
+									
 
 
 								</p:dataTable>
@@ -600,6 +614,7 @@
 												 
 											</h:panelGrid>
 										</p:column>
+										
 
 									</p:row>
 								</p:panelGrid>
