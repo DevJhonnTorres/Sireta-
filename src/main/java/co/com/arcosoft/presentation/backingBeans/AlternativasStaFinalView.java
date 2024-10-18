@@ -1033,6 +1033,16 @@ public class AlternativasStaFinalView implements Serializable {
 	private SelectOneMenu txtTipoTecnologia2Tarifas;
 	private InputText txtAlternativaStaIdTarifas;
 	
+	private List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifasSecundaria;
+	private TecnologiaTratamientoAguaDetalleDTO selectTecDet2TarifasSecundaria;
+	private List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifasPrimaria;
+	private TecnologiaTratamientoAguaDetalleDTO selectTecDetlleTarifasPrimaria;
+	
+	InputNumber txtSubTotalCostosAdministrativos ;
+	InputNumber txtSubTotalCostosInversion ;
+	InputNumber txtSubTotalCostosReposicion;
+	InputNumber txtSubTotalCostosTasasAmbiental;
+	InputNumber txtTotalCostosTarifa;
 
 	public AlternativasStaFinalView() {
 		super();
@@ -24240,11 +24250,14 @@ public class AlternativasStaFinalView implements Serializable {
 
 				String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecunTarifas);
 
+				cargarTarifas(tecnologia1);
 				if (tecnologia1 != null && tecnologia1.equals("laguna_altat")) {
 					ocultarLaguna = "true";
 					ocultarUasb = "false";
 					ocultarSediprimario = "false";
 					ocultarTanqueSeptico = "false";
+					
+					
 
 					Object[] condicion = { "alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
 							"laguna_altat" };
@@ -24266,6 +24279,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 				}
 				if (tecnologia1 != null && tecnologia1.equals("uasb_circular")) {
+					 
 					ocultarLaguna = "false";
 					ocultarUasb = "true";
 					ocultarSediprimario = "false";
@@ -24290,6 +24304,7 @@ public class AlternativasStaFinalView implements Serializable {
 				}
 
 				if (tecnologia1 != null && tecnologia1.equals("sedimentador_pri")) {
+					 
 					ocultarLaguna = "false";
 					ocultarUasb = "false";
 					ocultarSediprimario = "true";
@@ -24298,6 +24313,7 @@ public class AlternativasStaFinalView implements Serializable {
 				}
 
 				if (tecnologia1 != null && tecnologia1.equals("tanque_sep")) {
+					 
 					ocultarLaguna = "false";
 					ocultarUasb = "false";
 					ocultarSediprimario = "false";
@@ -24305,13 +24321,7 @@ public class AlternativasStaFinalView implements Serializable {
 
 				}
 
-				if (tecnologia2 != null && tecnologia2.equals("tanque_sep")) {
-					ocultarLaguna = "false";
-					ocultarUasb = "false";
-					ocultarSediprimario = "false";
-					ocultarTanqueSeptico = "true";
-
-				}
+				 
 
 				if(tecnologia1 != null){
 					loadFields(tecnologia1);
@@ -24563,4 +24573,184 @@ public class AlternativasStaFinalView implements Serializable {
 	public Map<String, Double> getTotalMensualValues() {
 		return totalMensualValues;
 	}
+	
+	/** fecha 17-10-204: Cargue de datos en tablas de recursos
+	 * @throws Exception **/
+	
+	public void cargarTarifas(String tecnologia ) throws Exception {
+		if(tecnologia!=null) {
+			  
+			if (tecnologia.equals("laguna_altat")) {
+				cargarTarifasLagunaAlta();
+			}
+			if (tecnologia.equals("uasb_circular")) {
+			//	cargarTarifasUasb();	
+						}
+			if (tecnologia.equals("sedimentador_pri")) {
+			//	cargarTarifasSedi();
+			}
+			if (tecnologia.equals("tanque_sep")) {
+			//	cargarTarifas_tanque_septico();
+			}
+		}
+		
+		
+	}
+	
+	public void cargarTarifasLagunaAlta() throws Exception {
+		// Dato proveniente de base de datos
+		 
+		Long companiaId = new Long(getCompaniaIdSession());
+		 
+		if (dataDetTarifasPrimaria != null && dataDetTarifasPrimaria.size() > 0) {
+			for (TecnologiaTratamientoAguaDetalleDTO data : dataDetTarifasPrimaria) {
+				dataDetTarifasPrimaria.remove(data);
+
+			}
+			dataDetTarifasPrimaria = null;
+		} else {
+			listaRecursosTtagua = null;
+			listaRecursosTtagua = businessDelegator2View.pr_lista_recursos(companiaId, "laguna_alta");
+			if (listaRecursosTtagua != null && listaRecursosTtagua.size() > 0) {
+				for (ListaRecursosTtaguaDTO data : listaRecursosTtagua) {
+
+					if (dataDetTarifasPrimaria == null || dataDetTarifasPrimaria.size() == 0) {
+						dataDetTarifasPrimaria = new ArrayList<TecnologiaTratamientoAguaDetalleDTO>();
+					}
+
+					TecnologiaTratamientoAguaDetalleDTO dto = new TecnologiaTratamientoAguaDetalleDTO();
+					if(data.getTipoRecurso().equals("COSTOS ADMINISTRATIVOS") || 
+							data.getTipoRecurso().equals("COSTO MEDIO DE INVERSION")) {
+						
+					dto.setTipoRecurso(data.getTipoRecurso());
+					if (data.getTipoRecurso() != null) {
+						if (data.getTipoRecurso().equals("COSTOS ADMINISTRATIVOS")) {
+							dto.setColorTipoCosto("#eccdf4");
+						}
+						if (data.getTipoRecurso().equals("COSTO MEDIO DE INVERSION")) {
+							dto.setColorTipoCosto("#cdf4de");
+						}
+					}
+
+					dto.setDescUnidadMedida(data.getDescUnidadMedida());
+					dto.setCodigoRecurso(data.getCodigo());
+					dto.setRecursosTtaguaId_RecursosTtagua(data.getRecursosTtaguaId());
+					dto.setNombreRecurso(data.getNombre());
+					dto.setObservacion("");
+					dto.setClasificacion(data.getClasificacion());
+
+					Double cantidad = 0.0;
+					Double valorUnitario = 0.0;
+					if (data.getValorunilaguna() != null) {
+						valorUnitario = data.getValorunilaguna().doubleValue();
+					}
+					dto.setValorUnitario(valorUnitario);
+					if(cantidad>0) {
+						dto.setValorTotal(cantidad*valorUnitario);
+					}else {
+						dto.setValorTotal(valorUnitario);
+					}
+					dataDetTarifasPrimaria.add(dto);
+					}
+					
+				}
+				
+				Double subTotalCostosAdministrativos = 0.0;
+				Double subTotalCostosInversion = 0.0;
+				Double subTotalCostosReposicion = 0.0;
+				Double subTotalCostosTasasAmbiental = 0.0;
+				 
+				
+				if (dataDetTarifasPrimaria != null && dataDetTarifasPrimaria.size() > 0) {
+					for (TecnologiaTratamientoAguaDetalleDTO dataDet : dataDetTarifasPrimaria) {
+						if (dataDet.getTipoRecurso().equals("COSTOS ADMINISTRATIVOS")) {
+							subTotalCostosAdministrativos += dataDet.getValorTotal();
+						}
+						if (dataDet.getTipoRecurso().equals("COSTO MEDIO DE INVERSION")) {
+							subTotalCostosInversion += dataDet.getValorTotal();
+						}
+						if (dataDet.getTipoRecurso().equals("COSTOS REPOSICION")) {
+							subTotalCostosReposicion += dataDet.getValorTotal();
+						}
+						if (dataDet.getTipoRecurso().equals("COSTO TASA AMBIENTAL")) {
+							subTotalCostosTasasAmbiental += dataDet.getValorTotal();
+						}
+					}
+					
+				
+				}
+				txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
+				txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
+				txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
+				txtSubTotalCostosTasasAmbiental.setValue(subTotalCostosTasasAmbiental);
+				txtTotalCostosTarifa.setValue(subTotalCostosAdministrativos+subTotalCostosInversion+subTotalCostosReposicion+subTotalCostosTasasAmbiental);
+				txtSubTotalCostosAdministrativos.setReadonly(true);
+				txtSubTotalCostosInversion.setReadonly(true);
+				txtSubTotalCostosReposicion.setReadonly(true);
+				txtSubTotalCostosTasasAmbiental.setReadonly(true);
+				txtTotalCostosTarifa.setReadonly(true);
+				
+			}
+		}
+
+	}
+
+	public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasSecundaria() {
+		return dataDetTarifasSecundaria;
+	}
+
+	public void setDataDetTarifasSecundaria(List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifasSecundaria) {
+		this.dataDetTarifasSecundaria = dataDetTarifasSecundaria;
+	}
+
+	public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasPrimaria() {
+		return dataDetTarifasPrimaria;
+	}
+
+	public void setDataDetTarifasPrimaria(List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifasPrimaria) {
+		this.dataDetTarifasPrimaria = dataDetTarifasPrimaria;
+	}
+
+	public InputNumber getTxtSubTotalCostosAdministrativos() {
+		return txtSubTotalCostosAdministrativos;
+	}
+
+	public void setTxtSubTotalCostosAdministrativos(InputNumber txtSubTotalCostosAdministrativos) {
+		this.txtSubTotalCostosAdministrativos = txtSubTotalCostosAdministrativos;
+	}
+
+	public InputNumber getTxtSubTotalCostosInversion() {
+		return txtSubTotalCostosInversion;
+	}
+
+	public void setTxtSubTotalCostosInversion(InputNumber txtSubTotalCostosInversion) {
+		this.txtSubTotalCostosInversion = txtSubTotalCostosInversion;
+	}
+
+	public InputNumber getTxtSubTotalCostosReposicion() {
+		return txtSubTotalCostosReposicion;
+	}
+
+	public void setTxtSubTotalCostosReposicion(InputNumber txtSubTotalCostosReposicion) {
+		this.txtSubTotalCostosReposicion = txtSubTotalCostosReposicion;
+	}
+
+	public InputNumber getTxtSubTotalCostosTasasAmbiental() {
+		return txtSubTotalCostosTasasAmbiental;
+	}
+
+	public void setTxtSubTotalCostosTasasAmbiental(InputNumber txtSubTotalCostosTasasAmbiental) {
+		this.txtSubTotalCostosTasasAmbiental = txtSubTotalCostosTasasAmbiental;
+	}
+
+	public InputNumber getTxtTotalCostosTarifa() {
+		return txtTotalCostosTarifa;
+	}
+
+	public void setTxtTotalCostosTarifa(InputNumber txtTotalCostosTarifa) {
+		this.txtTotalCostosTarifa = txtTotalCostosTarifa;
+	}
+	
+	
+	
 }

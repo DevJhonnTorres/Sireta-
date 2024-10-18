@@ -92,34 +92,15 @@
 					<p:tab title="Formulaciones">
 						<p:panel id="panelTarifas"
 							header="Calculo de tarifas por tecnología de tratamiento de agua">
-						</p:panel>
- 
-
-							<p:scrollPanel id="panelTecnologiaTratamientoAguaTarifas"
-								header="Tecnologia Tratamiento Agua" mode="native"
-								style="width:1100px; height: 450px">
-
-
-
-								<p:accordionPanel id="idAcordeonPanelTarifas">
-								<p:tab id="panelCostosAmbientales" title="Costos Ambientales">
-    <p:panel header="Ingresar datos ambientales: ">
-        <h:panelGrid columns="2">
+							
+							    <h:panelGrid columns="2">
             <h:outputLabel for="txtDBO" value="Ingresar el DBO:" />
             <p:inputText id="txtDBO" value="" />
 
             <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:" />
             <p:inputText id="txtSST" value="" />
-        </h:panelGrid>
-    </p:panel>
-</p:tab>
-								
-
-									<p:tab id="panelDatosEntradaTarifas" title="DATOS GENERALES">
-
-										<p:panel header="Datos demográficos: ">
-											<h:panelGrid columns="2">
-												<h:outputText for="txtPrimarioOsecunTarifas"
+            
+            <h:outputText for="txtPrimarioOsecunTarifas"
 													value=" Tipo de solución:" />
 												<p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
 													filterMatchMode="contains"
@@ -132,7 +113,7 @@
 
 													<p:ajax process="@this, txtPrimarioOsecunTarifas"
 														listener="#{alternativasStaFinalView.primario_secun_tarifas}"
-														update="dialogCalcularTarifas" />
+														update="txtTipoTecnologiaTarifas,txtTipoTecnologia2Tarifas" />
 												</p:selectOneMenu>
 											 
 
@@ -156,9 +137,7 @@
 													<p:ajax
 														process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
 														listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
-														update="panelDatosLagunaTarifas,idAcordeonPanelTarifas,panelResultadosLagunaTarifas,
-														paneldatosUasbTarifas,panelresulsUasbTarifas,panelSediPrimarioTarifas,panelSediPrimarioResulTarifas,panelDatosEntradaTanqueTarifas,
-														panelResultadosTanqueTarifas" />
+														update=":formDialogTarifas:tabMapaTarifas:tabCostosTarifas " />
 
 												</p:selectOneMenu>
 											 
@@ -191,10 +170,7 @@
 														itemValue="lodos_lactivados" />
 													<p:ajax process="@this,txtTipoTecnologia2Tarifas"
 														listener="#{alternativasStaFinalView.ocultarTecnologiasSecundariasTarifas}"
-														update="idAcordeonPanelTarifas,panelResultadosBiodigestorTarifas,panelDatosBiodigestorTarifas,
-														panelDatosFiltroPercoladorTarifas,panelResultadosFiltroPercoladorTarifas,panelDatosColectorTarifas,panelResultadosColectorTarifas,
-														panelResultadosSedimentadorSecundarioTarifas,panelDatosSedimentadorSecundarioTarifas,panelResultadosLodosActivadosTarifas,
-														panelDatosLodosActivadosTarifas,paneldatosAnaerobiosResultadosTarifas,paneldatosAnaerobiosTarifas,panelDatosFacultivaResulTarifas,paneldatosResultadoshumedalTarifas,panelentradaHumedalTarifas" />
+														update=" " />
 												</p:selectOneMenu>
 											 
 												
@@ -202,281 +178,20 @@
 													id="txtAlternativaStaIdTarifas"
 													binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
 												</p:inputText>
-
-											</h:panelGrid>
-										</p:panel>
-
-									</p:tab>
-
-
-
-
-									<p:tab id="panelDatosLodosActivadosTarifas"
-										title="DATOS DE ENTRADA LODOS ACTIVADOS"
-										rendered="#{alternativasStaFinalView.ocultarlodosactivados}">
-										<p:panel>
-											<h:panelGrid columns="2">
-													
 												
-												
-											</h:panelGrid>
-										
-										
-										</p:panel>
-										
-
-									</p:tab>
-									
-									<p:tab id="panelResultadosLodosActivadosTarifas"
-										title="RESULTADOS LODOS ACTIVADOS"
-										rendered="#{alternativasStaFinalView.ocultarlodosactivados}">
-
-									</p:tab>
-
-
-									<p:tab id="panelDatosLagunaTarifas" title="Datos laguna alta tasa"
-										rendered="#{alternativasStaFinalView.ocultarLaguna}">
-										<div id="fieldsPanel" style="display: flex; flex-direction: column; gap: 10px;" rendered="#{not empty alternativasStaFinalView.fields}">
-											<ui:repeat value="#{alternativasStaFinalView.fields}" var="field">
-												<div style="display: flex; flex-direction: row; align-items: center; width: 100%;">
-													<label style="flex-basis: 20%;">#{field}:</label>
-													<p:inputText value="#{alternativasStaFinalView.fieldValues[field]}" style="flex-grow: 1; width: 100%;" />
-												</div>
-											</ui:repeat>
-										</div>
-									</p:tab>
-
-									<p:tab id="panelResultadosLagunaTarifas"
-										title="Resultados laguna alta tasa"
-										rendered="#{alternativasStaFinalView.ocultarLaguna}">
-
-
-
-									</p:tab>
-									<!-- UASB  Technology-->
-									<p:tab id="paneldatosUasbTarifas" title="Entrada DATOS UASB"
-										rendered="#{alternativasStaFinalView.ocultarUasb}">
-										<div style="display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 10px">
-											<h:outputLabel value="Tipo Costo" />
-											<h:outputLabel value="Salario mensual" />
-											<h:outputLabel value="Prestaciones" />
-											<h:outputLabel value="Total mensual" />
-										<ui:repeat value="#{alternativasStaFinalView.fields}" var="field" varStatus="status">
-											<h:panelGroup rendered="#{field == 'Personal admin. calif. administrador' or field == 'Personal de vigilancia' or field == 'Personal admin. no calif. secretaria'}">
-												<h:outputLabel value="#{field}" />
-												<!-- Salario Mensual -->
-												<p:inputText id="salario_#{status.index}" value="#{alternativasStaFinalView.salarioValues[field]}" required="true" style="width: 100%;" />
-
-												<!-- Prestaciones -->
-												<p:inputText id="prestaciones_#{status.index}" value="#{alternativasStaFinalView.prestacionesValues[field]}" required="true" style="width: 100%;" />
-
-												<!-- Total Mensual -->
-												<h:outputText id="totalMensual_#{status.index}" value="#{alternativasStaFinalView.totalMensualValues[field]}" style="width: 100%;" />
-											</h:panelGroup>
-
-											<h:panelGroup rendered="#{field != 'Personal admin. calif. administrador' and field != 'Personal de vigilancia' and field != 'Personal admin. no calif. secretaria'}" style="grid-column: span 4;">	<!-- Solo el nombre del campo -->
-												<div style="display: flex; align-items: center;">
-												<h:outputLabel value="#{field}" style="margin-right: 10px;"/>
-												<p:inputText id="otrosCampos_#{status.index}" value="#{alternativasStaFinalView.fieldValues[field]}" style="width: auto;" />
-												</div>
-											</h:panelGroup>
-
-										</ui:repeat>
-										</div>
-										<p:commandButton value="Calcular" action="#{alternativasStaFinalView.procesarValores}" />
-									</p:tab>
-
-									<p:tab id="panelresulsUasbTarifas" title="RESULTADOS DATOS UASB"
-										rendered="#{alternativasStaFinalView.ocultarUasb}">
-
-									</p:tab>
-
-									<!-- Sedimentador Primario Technology-->
-									<p:tab id="panelSediPrimarioTarifas"
-										title="DATOS Sedimentador Primario"
-										rendered="#{alternativasStaFinalView.ocultarSediprimario}">
-										<div id="fieldsPanel" style="display: flex; flex-direction: column; gap: 10px;" rendered="#{not empty alternativasStaFinalView.fields}">
-											<ui:repeat value="#{alternativasStaFinalView.fields}" var="field">
-												<div style="display: flex; flex-direction: row; align-items: center; width: 100%;">
-													<label style="flex-basis: 20%;">#{field}:</label>
-													<p:inputText value="#{alternativasStaFinalView.fieldValues[field]}" style="flex-grow: 1; width: 100%;" />
-												</div>
-											</ui:repeat>
-										</div>
-									</p:tab>
-
-									<p:tab id="panelSediPrimarioResulTarifas"
-										title="Resultados Sedimentador Primario"
-										rendered="#{alternativasStaFinalView.ocultarSediprimario}">
-
-									</p:tab>
-
-									<!-- Tanque Septico Technology-->
-									<p:tab id="panelDatosEntradaTanqueTarifas"
-										title="DATOS DE ENTRADA TANQUE SEPTICO"
-										rendered="#{alternativasStaFinalView.ocultarTanqueSeptico}">
-
-										<div id="fieldsPanel" style="display: flex; flex-direction: column; gap: 10px;" rendered="#{not empty alternativasStaFinalView.fields}">
-											<ui:repeat value="#{alternativasStaFinalView.fields}" var="field">
-												<div style="display: flex; flex-direction: row; align-items: center; width: 100%;">
-													<label style="flex-basis: 20%;">#{field}:</label>
-													<p:inputText value="#{alternativasStaFinalView.fieldValues[field]}" style="flex-grow: 1; width: 100%;" />
-												</div>
-											</ui:repeat>
-										</div>
-									</p:tab>
-
-
-									<p:tab id="panelResultadosTanqueTarifas"
-										title="RESULTADOS TANQUE SEPTICO"
-										rendered="#{alternativasStaFinalView.ocultarTanqueSeptico}">
-
-
-
-									</p:tab>
- 
-
-
-									<p:tab id="panelDatosSedimentadorSecundarioTarifas"
-										title="DATOS DE ENTRADA SEDIMENTADOR SECUNDARIO"
-										rendered="#{alternativasStaFinalView.ocultarsediSecundario}">
-
-									</p:tab>
-
-									<p:tab id="panelResultadosSedimentadorSecundarioTarifas"
-										title="RESULTADOS SEDIMENTADOR SECUNDARIO"
-										rendered="#{alternativasStaFinalView.ocultarsediSecundario}">
-
-									</p:tab>
-
-									<p:tab id="panelDatosFiltroPercoladorTarifas"
-										title="DATOS DE ENTRADA FILTRO PERCOLADOR"
-										rendered="#{alternativasStaFinalView.ocultarFpercolador}">
-
-									</p:tab>
-
-									<p:tab id="panelResultadosFiltroPercoladorTarifas"
-										title="RESULTADOS FILTRO PERCOLADOR"
-										rendered="#{alternativasStaFinalView.ocultarFpercolador}">
-
-									</p:tab>
-
-
-									<p:tab id="panelDatosColectorTarifas"
-										title="DATOS DE ENTRADA COLECTORES"
-										rendered="#{alternativasStaFinalView.ocultarColectores}">
-
-
-
-
-									</p:tab>
-
-									<p:tab id="panelResultadosColectorTarifas"
-										title="RESULTADOS COLECTORES"
-										rendered="#{alternativasStaFinalView.ocultarColectores}">
-
-
-									</p:tab>
-
-
-									<p:tab id="panelDatosBiodigestorTarifas"
-										title="DATOS DE ENTRADA BIODIGESTOR"
-										rendered="#{alternativasStaFinalView.ocultarBiodigestor}">
-
-
-
-									</p:tab>
-
-
-
-
-									<p:tab id="panelResultadosBiodigestorTarifas"
-										title="RESULTADOS BIODIGESTOR"
-										rendered="#{alternativasStaFinalView.ocultarBiodigestor}">
-
-
-
-									</p:tab>
-
-									<p:tab id="panelDatosFacultivaTarifas"
-										title="Datos de entrada laguna Facultiva y Laguna Facultativa Bafles"
-										rendered="#{alternativasStaFinalView.ocultarfacultativabafles}">
-
-
-									</p:tab>
-
-
-									<p:tab id="panelDatosFacultivaResulTarifas"
-										title="Resultados laguna Facultiva y Laguna Facultativa Bafles"
-										rendered="#{alternativasStaFinalView.ocultarfacultativabafles}">
-
-									</p:tab>
-
-
-									<p:tab id="paneldatosAnaerobiosTarifas"
-										title="Entrada de Datos Anaerobios"
-										rendered="#{alternativasStaFinalView.ocultarFanaerobio}">
-
-
-									</p:tab>
-
-
-									<p:tab id="paneldatosAnaerobiosResultadosTarifas"
-										title="Resultados de Datos Anaerobios"
-										rendered="#{alternativasStaFinalView.ocultarFanaerobio}">
-
-
-									</p:tab>
-
-
-
-									<p:tab id="panelentradaHumedalTarifas"
-										title="Entrada de Datos Humedal"
-										rendered="#{alternativasStaFinalView.ocultarHumedal}">
-
-									</p:tab>
-
-
-									<p:tab id="paneldatosResultadoshumedalTarifas"
-										title="Resultados Humedal"
-										rendered="#{alternativasStaFinalView.ocultarHumedal}">
-
-
-									</p:tab>
-
-
-
-
-
-								</p:accordionPanel>
-							</p:scrollPanel>
-
- 
-
-						<p:panel  >
-							<div align="center">
-								<p:commandButton icon="ui-icon-calculator"
-									value="Cargar recursos">
-									
-								</p:commandButton>
-								<p:commandButton icon="ui-icon-disk" value="Guardar"
-									update="dialogCalcularTarifas :frm " />
-									
-									<p:commandButton icon="ui-icon-calculator"
-									value="Calcular tarifa">
-									</p:commandButton>
-
-							</div>
+        </h:panelGrid>
+        
 						</p:panel>
-
+ 
 					</p:tab>
 
-					<p:tab title="Costos de Administración ">
+					<p:tab title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
+					 id="tabViewCostosTarifas">
 						<p:scrollPanel style="width:1000px; height: 650px">
 							<p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
 
 								<p:dataTable id="tablaTarifasPrincipalTarifas"
-									value="#{alternativasStaFinalView.dataDetalle}"
+									value="#{alternativasStaFinalView.dataDetTarifasPrimaria}"
 									var="listaRecursos" scrollable="true" resizableColumns="true"
 									style="margin-bottom:20px" paginator="true" rows="5"
 									rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
@@ -624,22 +339,38 @@
 									<p:row>
 
 										<p:column style="text-align:right">
-											<h:panelGrid columns="1">
+										<h:panelGrid columns="1">
+												
+												<p:outputLabel  value="SubTotal Costos Administrativos"></p:outputLabel>
+												<p:inputNumber id="txtSubTotalCostosAdministrativos" disabled="false"
+													style="font-size: 0.9em; " required="false"
+													binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
+													size="14">
+													 
+												</p:inputNumber>
+											</h:panelGrid>
+										</p:column>
 
+										<p:column style="text-align:right">
+											<h:panelGrid columns="1">
+												<p:outputLabel  value="SubTotal Costos Inversión"></p:outputLabel>
+												<p:inputNumber id="txtSubTotalCostosInversion" disabled="false"
+													style="font-size: 0.9em; " required="false"
+													binding="#{alternativasStaFinalView.txtSubTotalCostosInversion}"
+													size="14">
+													</p:inputNumber>
 
 											</h:panelGrid>
 										</p:column>
 
 										<p:column style="text-align:right">
 											<h:panelGrid columns="1">
-
-
-											</h:panelGrid>
-										</p:column>
-
-										<p:column style="text-align:right">
-											<h:panelGrid columns="1">
-
+												<p:outputLabel  value="SubTotal Costos Reposición"></p:outputLabel>
+												<p:inputNumber id="txtSubTotalCostosReposicion" disabled="false"
+													style="font-size: 0.9em; " required="false"
+													binding="#{alternativasStaFinalView.txtSubTotalCostosReposicion}"
+													size="14">
+													</p:inputNumber>
 
 											</h:panelGrid>
 										</p:column>
@@ -647,16 +378,31 @@
 
 										<p:column style="text-align:right">
 											<h:panelGrid columns="1">
-
+												<p:outputLabel  value="SubTotal Costos Tasa Ambiental"></p:outputLabel>
+												<p:inputNumber id="txtSubTotalCostosTasasAmbiental" disabled="false"
+													style="font-size: 0.9em; " required="false"
+													binding="#{alternativasStaFinalView.txtSubTotalCostosTasasAmbiental}"
+													size="14">
+													</p:inputNumber>
+ 
 											</h:panelGrid>
-
 										</p:column>
+
+
 
 										<p:column style="text-align:right">
 											<h:panelGrid columns="1">
+
+												<p:outputLabel  value="Total tarifas"></p:outputLabel>
+												<p:inputNumber id="txtTotalCostosTarifa" disabled="false"
+													style="font-size: 0.9em; " required="false"
+													binding="#{alternativasStaFinalView.txtTotalCostosTarifa}"
+													size="14">
+													</p:inputNumber>
 												 
 											</h:panelGrid>
 										</p:column>
+
 										
 
 									</p:row>
@@ -798,45 +544,7 @@
 								<p:panelGrid id="panelGridSubTotales2Tarifas">
 									<p:row>
 
-										<p:column style="text-align:right">
-										<h:panelGrid columns="1">
-
-
-											</h:panelGrid>
-										</p:column>
-
-										<p:column style="text-align:right">
-											<h:panelGrid columns="1">
-
-
-											</h:panelGrid>
-										</p:column>
-
-										<p:column style="text-align:right">
-											<h:panelGrid columns="1">
-
-
-											</h:panelGrid>
-										</p:column>
-
-
-										<p:column style="text-align:right">
-											<h:panelGrid columns="1">
-
- 
-											</h:panelGrid>
-										</p:column>
-
-
-
-										<p:column style="text-align:right">
-											<h:panelGrid columns="1">
-
-
-												 
-											</h:panelGrid>
-										</p:column>
-
+										
 									</p:row>
 								</p:panelGrid>
 							</p:panel>
