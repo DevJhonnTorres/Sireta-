@@ -8,6 +8,7 @@ import co.com.arcosoft.presentation.businessDelegate2.IBusinessDelegator2View;
 import co.com.arcosoft.utilities.*;
 
 import org.primefaces.component.calendar.*;
+import org.primefaces.component.calendar.Calendar;
 import org.primefaces.component.commandbutton.CommandButton;
 import org.primefaces.component.inputtext.InputText;
 import org.primefaces.component.inputtextarea.InputTextarea;
@@ -27,11 +28,8 @@ import java.sql.*;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 
-import java.util.ArrayList;
+import java.util.*;
 import java.util.Date;
-import java.util.List;
-import java.util.Set;
-import java.util.TimeZone;
 
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -60,7 +58,20 @@ public class RecursosTtaguaView implements Serializable {
 	private SelectOneMenu txtInfoAdicional2;
 	private InputTextarea txtNombre;
 	private InputText txtUsuarioDigitacion;
-	private InputText txtValorUnitario;
+	private InputText txtValorUnitario;  //LAAT
+	private InputText txtValorUnitario1;
+	private InputText txtValorUnitario2;
+	private InputText txtValorUnitario3;
+	private InputText txtValorUnitario4;
+	private InputText txtValorUnitario5;
+	private InputText txtValorUnitario6;
+	private InputText txtValorUnitario7;
+	private InputText txtValorUnitario8;
+	private InputText txtValorUnitario9;
+	private InputText txtValorUnitario10;
+	private InputText txtValorUnitario11;
+	private InputText txtValorUnitario12;
+
 	private InputText txtRecursosTtaguaId;
 	private Calendar txtFechaCreacion;
 	private Calendar txtFechaModificacion;
@@ -81,6 +92,7 @@ public class RecursosTtaguaView implements Serializable {
 	public RecursosTtaguaView() {
 		super();
 	}
+
 
 	public void rowEventListener(RowEditEvent e) {
 		try {
@@ -271,6 +283,103 @@ public class RecursosTtaguaView implements Serializable {
 		return "";
 	}
 
+	public InputText getTxtValorUnitario1() {
+		return txtValorUnitario1;
+	}
+
+	public void setTxtValorUnitario1(InputText txtValorUnitario1) {
+		this.txtValorUnitario1 = txtValorUnitario1;
+	}
+
+	public InputText getTxtValorUnitario2() {
+		return txtValorUnitario2;
+	}
+
+	public void setTxtValorUnitario2(InputText txtValorUnitario2) {
+		this.txtValorUnitario2 = txtValorUnitario2;
+	}
+
+	public InputText getTxtValorUnitario3() {
+		return txtValorUnitario3;
+	}
+
+	public void setTxtValorUnitario3(InputText txtValorUnitario3) {
+		this.txtValorUnitario3 = txtValorUnitario3;
+	}
+
+	public InputText getTxtValorUnitario4() {
+		return txtValorUnitario4;
+	}
+
+	public void setTxtValorUnitario4(InputText txtValorUnitario4) {
+		this.txtValorUnitario4 = txtValorUnitario4;
+	}
+
+	public InputText getTxtValorUnitario5() {
+		return txtValorUnitario5;
+	}
+
+	public void setTxtValorUnitario5(InputText txtValorUnitario5) {
+		this.txtValorUnitario5 = txtValorUnitario5;
+	}
+
+	public InputText getTxtValorUnitario6() {
+		return txtValorUnitario6;
+	}
+
+	public void setTxtValorUnitario6(InputText txtValorUnitario6) {
+		this.txtValorUnitario6 = txtValorUnitario6;
+	}
+
+	public InputText getTxtValorUnitario7() {
+		return txtValorUnitario7;
+	}
+
+	public void setTxtValorUnitario7(InputText txtValorUnitario7) {
+		this.txtValorUnitario7 = txtValorUnitario7;
+	}
+
+	public InputText getTxtValorUnitario8() {
+		return txtValorUnitario8;
+	}
+
+	public void setTxtValorUnitario8(InputText txtValorUnitario8) {
+		this.txtValorUnitario8 = txtValorUnitario8;
+	}
+
+	public InputText getTxtValorUnitario9() {
+		return txtValorUnitario9;
+	}
+
+	public void setTxtValorUnitario9(InputText txtValorUnitario9) {
+		this.txtValorUnitario9 = txtValorUnitario9;
+	}
+
+	public InputText getTxtValorUnitario10() {
+		return txtValorUnitario10;
+	}
+
+	public void setTxtValorUnitario10(InputText txtValorUnitario10) {
+		this.txtValorUnitario10 = txtValorUnitario10;
+	}
+
+	public InputText getTxtValorUnitario11() {
+		return txtValorUnitario11;
+	}
+
+	public void setTxtValorUnitario11(InputText txtValorUnitario11) {
+		this.txtValorUnitario11 = txtValorUnitario11;
+	}
+
+	public InputText getTxtValorUnitario12() {
+		return txtValorUnitario12;
+	}
+
+	public void setTxtValorUnitario12(InputText txtValorUnitario12) {
+		this.txtValorUnitario12 = txtValorUnitario12;
+	}
+
+
 	public void listener_txtFechaCreacion() {
 		Date inputDate = (Date) txtFechaCreacion.getValue();
 		DateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
@@ -421,13 +530,28 @@ public class RecursosTtaguaView implements Serializable {
 			entity.setDescUnidadMedida(FacesUtils.checkString(txtDescUnidadMedida));
 			entity.setEstado(FacesUtils.checkString(txtEstado));
 			entity.setFechaCreacion(date);
+			// Valores Unitarios
 			//entity.setFechaModificacion(FacesUtils.checkDate(txtFechaModificacion));
 			entity.setInfoAdicional(FacesUtils.checkString(txtInfoAdicional));
 			entity.setInfoAdicional2(FacesUtils.checkString(txtInfoAdicional2));
 			entity.setNombre(FacesUtils.checkString(txtNombre));
 			entity.setRecursosTtaguaId(recursosTtaguaId);
 			//entity.setUsuarioDigitacion(FacesUtils.checkLong(txtUsuarioDigitacion));
-			entity.setValorUnitario(FacesUtils.checkDouble(txtValorUnitario));
+			entity.setValorUnitario(FacesUtils.checkDouble(txtValorUnitario)); // Valor Unitario Global
+
+			entity.setValorUniSediPrima(FacesUtils.checkDouble(txtValorUnitario1));
+			entity.setValorUniLagunaAlta(FacesUtils.checkDouble(txtValorUnitario2));
+			entity.setValorUniTanqueSeptico(FacesUtils.checkDouble(txtValorUnitario3));
+			entity.setValorUniUasb(FacesUtils.checkDouble(txtValorUnitario4));
+			entity.setValorUniSediSecundario(FacesUtils.checkDouble(txtValorUnitario5));
+			entity.setValorUniLodosActivados(FacesUtils.checkDouble(txtValorUnitario6));
+			entity.setValorUniBiodigestor(FacesUtils.checkDouble(txtValorUnitario7));
+			entity.setValorUniColectores(FacesUtils.checkDouble(txtValorUnitario8));
+			entity.setValorUniFpercolador(FacesUtils.checkDouble(txtValorUnitario9));
+			entity.setValorUniFiltroAnaerobio(FacesUtils.checkDouble(txtValorUnitario10));
+			entity.setValorUniHumedal(FacesUtils.checkDouble(txtValorUnitario11));
+			entity.setValorUniLagunaFacultativaBafles(FacesUtils.checkDouble(txtValorUnitario12));
+
 			businessDelegator2View.saveRecursosTtagua(entity);
 			FacesUtils.addInfoMessage(ZMessManager.ENTITY_SUCCESFULLYSAVED);
 			action_clear();
@@ -465,6 +589,21 @@ public class RecursosTtaguaView implements Serializable {
 			entity.setNombre(FacesUtils.checkString(txtNombre));
 			// entity.setUsuarioDigitacion(FacesUtils.checkLong(txtUsuarioDigitacion));
 			entity.setValorUnitario(FacesUtils.checkDouble(txtValorUnitario));
+
+			entity.setValorUniSediPrima(FacesUtils.checkDouble(txtValorUnitario1));
+			entity.setValorUniLagunaAlta(FacesUtils.checkDouble(txtValorUnitario2));
+			entity.setValorUniTanqueSeptico(FacesUtils.checkDouble(txtValorUnitario3));
+			entity.setValorUniUasb(FacesUtils.checkDouble(txtValorUnitario4));
+			entity.setValorUniSediSecundario(FacesUtils.checkDouble(txtValorUnitario5));
+			entity.setValorUniLodosActivados(FacesUtils.checkDouble(txtValorUnitario6));
+			entity.setValorUniBiodigestor(FacesUtils.checkDouble(txtValorUnitario7));
+			entity.setValorUniColectores(FacesUtils.checkDouble(txtValorUnitario8));
+			entity.setValorUniFpercolador(FacesUtils.checkDouble(txtValorUnitario9));
+			entity.setValorUniFiltroAnaerobio(FacesUtils.checkDouble(txtValorUnitario10));
+			entity.setValorUniHumedal(FacesUtils.checkDouble(txtValorUnitario11));
+			entity.setValorUniLagunaFacultativaBafles(FacesUtils.checkDouble(txtValorUnitario12));
+
+
 			businessDelegator2View.updateRecursosTtagua(entity);
 			FacesUtils.addInfoMessage(ZMessManager.ENTITY_SUCCESFULLYMODIFIED);
 		} catch (Exception e) {

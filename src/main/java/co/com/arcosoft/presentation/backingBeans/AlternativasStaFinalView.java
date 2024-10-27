@@ -2014,7 +2014,7 @@ public class AlternativasStaFinalView implements Serializable {
             entity.setDqo(FacesUtils.checkDouble(txtDqo));
             entity.setFactorMayoracionDiario(FacesUtils.checkDouble(txtFactorMayoracionDiario));
             entity.setInfoAdicional(FacesUtils.checkString(txtInfoAdicional));
-            entity.setInfoAdicional2(FacesUtils.checkString(txtInfoAdicional2));
+            entity.setInfoAdicional2(FacesUtils.checkString(""));
             entity.setNombre(FacesUtils.checkString(txtNombre));
 
             // entity.setAreaDeInfiltracionProy(FacesUtils.checkDouble(txtAreaDeInfiltracionProy));

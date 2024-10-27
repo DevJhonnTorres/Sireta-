@@ -17,13 +17,11 @@ import org.springframework.stereotype.Service;
 
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.w3c.dom.Entity;
 
 import java.math.BigDecimal;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 
 /**
@@ -72,68 +70,10 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
     public void saveRecursosTtagua(RecursosTtagua entity)
         throws Exception {
         log.debug("saving RecursosTtagua instance");
+        System.out.println(entity.toString());
 
         try {
-            if ((entity.getClasificacion() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getClasificacion(), 300) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "clasificacion");
-            }
-
-            if ((entity.getCodigo() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(entity.getCodigo(),
-                        20) == false)) {
-                throw new ZMessManager().new NotValidFormatException("codigo");
-            }
-
-            if ((entity.getDescFormula() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getDescFormula(), 3900) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "descFormula");
-            }
-
-            if ((entity.getDescUnidadMedida() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getDescUnidadMedida(), 60) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "descUnidadMedida");
-            }
-
-            if ((entity.getEstado() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(entity.getEstado(), 1) == false)) {
-                throw new ZMessManager().new NotValidFormatException("estado");
-            }
-
-            if ((entity.getInfoAdicional() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getInfoAdicional(), 100) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "infoAdicional");
-            }
-
-            if ((entity.getInfoAdicional2() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getInfoAdicional2(), 100) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "infoAdicional2");
-            }
-
-            if ((entity.getNombre() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(entity.getNombre(),
-                        60) == false)) {
-                throw new ZMessManager().new NotValidFormatException("nombre");
-            }
-
-            if ((entity.getValorUnitario() != null) &&
-                    (Utilities.checkNumberAndCheckWithPrecisionAndScale("" +
-                        entity.getValorUnitario(), 8, 4) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "valorUnitario");
-            }
-
-           
+            validateCamposRecursos(entity);
 
             recursosTtaguaDAO.save(entity);
 
@@ -144,6 +84,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
         } finally {
         }
     }
+
 
     @Transactional(readOnly = false, propagation = Propagation.REQUIRED)
     public void deleteRecursosTtagua(RecursosTtagua entity)
@@ -179,6 +120,131 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
         } finally {
         }
     }
+    public void validateCamposRecursos(RecursosTtagua entity) throws Exception {
+        if (entity == null) {
+            throw new ZMessManager().new NullEntityExcepcion(
+                    "RecursosTtagua");
+        }
+
+        if ((entity.getClasificacion() != null) &&
+                (Utilities.checkWordAndCheckWithlength(
+                        entity.getClasificacion(), 300) == false)) {
+            throw new ZMessManager().new NotValidFormatException(
+                    "clasificacion");
+        }
+
+        if ((entity.getCodigo() != null) &&
+                (Utilities.checkWordAndCheckWithlength(entity.getCodigo(),
+                        20) == false)) {
+            throw new ZMessManager().new NotValidFormatException("codigo");
+        }
+
+        if ((entity.getDescFormula() != null) &&
+                (Utilities.checkWordAndCheckWithlength(
+                        entity.getDescFormula(), 3900) == false)) {
+            throw new ZMessManager().new NotValidFormatException(
+                    "descFormula");
+        }
+
+        if ((entity.getDescUnidadMedida() != null) &&
+                (Utilities.checkWordAndCheckWithlength(
+                        entity.getDescUnidadMedida(), 60) == false)) {
+            throw new ZMessManager().new NotValidFormatException(
+                    "descUnidadMedida");
+        }
+
+        if ((entity.getEstado() != null) &&
+                (Utilities.checkWordAndCheckWithlength(entity.getEstado(), 1) == false)) {
+            throw new ZMessManager().new NotValidFormatException("estado");
+        }
+
+        if ((entity.getInfoAdicional() != null) &&
+                (Utilities.checkWordAndCheckWithlength(
+                        entity.getInfoAdicional(), 100) == false)) {
+            throw new ZMessManager().new NotValidFormatException(
+                    "infoAdicional");
+        }
+
+        if ((entity.getInfoAdicional2() != null) &&
+                (Utilities.checkWordAndCheckWithlength(
+                        entity.getInfoAdicional2(), 100) == false)) {
+            throw new ZMessManager().new NotValidFormatException(
+                    "infoAdicional2");
+        }
+
+        if ((entity.getNombre() != null) &&
+                (Utilities.checkWordAndCheckWithlength(entity.getNombre(),
+                        60) == false)) {
+            throw new ZMessManager().new NotValidFormatException("nombre");
+        }
+
+        if ((entity.getValorUnitario() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" +
+                        entity.getValorUnitario(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException(
+                    "valorUnitario");
+        }
+
+        if ((entity.getValorUniSediPrima() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniSediPrima(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniSediPrima");
+        }
+
+        if ((entity.getValorUniLagunaAlta() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniLagunaAlta(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniLagunaAlta");
+        }
+
+        if ((entity.getValorUniTanqueSeptico() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniTanqueSeptico(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniTanqueSeptico");
+        }
+
+        if ((entity.getValorUniUasb() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniUasb(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniUasb");
+        }
+
+        if ((entity.getValorUniSediSecundario() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniSediSecundario(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniSediSecundario");
+        }
+
+        if ((entity.getValorUniLodosActivados() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniLodosActivados(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniLodosActivados");
+        }
+
+        if ((entity.getValorUniBiodigestor() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniBiodigestor(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniBiodigestor");
+        }
+
+        if ((entity.getValorUniColectores() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniColectores(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniColectores");
+        }
+
+        if ((entity.getValorUniFpercolador() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniFpercolador(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniFpercolador");
+        }
+
+        if ((entity.getValorUniFiltroAnaerobio() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniFiltroAnaerobio(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniFiltroAnaerobio");
+        }
+
+        if ((entity.getValorUniHumedal() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniHumedal(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniHumedal");
+        }
+
+        if ((entity.getValorUniLagunaFacultativaBafles() != null) &&
+                (Utilities.checkNumberAndCheckWithPrecisionAndScale("" + entity.getValorUniLagunaFacultativaBafles(), 8, 4) == false)) {
+            throw new ZMessManager().new NotValidFormatException("valorUniLagunaFacultativaBafles");
+        }
+    }
 
     @Transactional(readOnly = false, propagation = Propagation.REQUIRED)
     public void updateRecursosTtagua(RecursosTtagua entity)
@@ -186,69 +252,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
         log.debug("updating RecursosTtagua instance");
 
         try {
-            if (entity == null) {
-                throw new ZMessManager().new NullEntityExcepcion(
-                    "RecursosTtagua");
-            }
-
-            if ((entity.getClasificacion() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getClasificacion(), 300) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "clasificacion");
-            }
-
-            if ((entity.getCodigo() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(entity.getCodigo(),
-                        20) == false)) {
-                throw new ZMessManager().new NotValidFormatException("codigo");
-            }
-
-            if ((entity.getDescFormula() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getDescFormula(), 3900) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "descFormula");
-            }
-
-            if ((entity.getDescUnidadMedida() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getDescUnidadMedida(), 60) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "descUnidadMedida");
-            }
-
-            if ((entity.getEstado() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(entity.getEstado(), 1) == false)) {
-                throw new ZMessManager().new NotValidFormatException("estado");
-            }
-
-            if ((entity.getInfoAdicional() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getInfoAdicional(), 100) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "infoAdicional");
-            }
-
-            if ((entity.getInfoAdicional2() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(
-                        entity.getInfoAdicional2(), 100) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "infoAdicional2");
-            }
-
-            if ((entity.getNombre() != null) &&
-                    (Utilities.checkWordAndCheckWithlength(entity.getNombre(),
-                        60) == false)) {
-                throw new ZMessManager().new NotValidFormatException("nombre");
-            }
-
-            if ((entity.getValorUnitario() != null) &&
-                    (Utilities.checkNumberAndCheckWithPrecisionAndScale("" +
-                        entity.getValorUnitario(), 8, 4) == false)) {
-                throw new ZMessManager().new NotValidFormatException(
-                    "valorUnitario");
-            }
+            validateCamposRecursos(entity);
 
             recursosTtaguaDAO.update(entity);
 

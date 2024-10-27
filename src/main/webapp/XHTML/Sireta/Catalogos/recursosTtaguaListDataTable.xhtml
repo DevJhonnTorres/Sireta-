@@ -16,8 +16,6 @@
 
 				<h:form id="frm">
 
-
-
 					<p:panel id="panelDataTableRecursosTtagua"
 						header="RecursosTtaguaData">
 						<p:growl id="men" />
@@ -109,9 +107,9 @@
 					modal="true" width="900">
 					<h:form id="formDialog">
 						<p:messages id="msg" />
-						<p:panel id="panelRecursosTtagua" header="Recurso tratamiento de agua">
-							<h:panelGrid columns="4" id="panelGrid">
-							
+						<p:panel id="panelRecursosTtagua" header="Recurso tratamiento de agua" style="height: 600px; overflow-y: auto;">
+							<h:panelGrid columns="4" id="panelGrid" styleClass="panelGrid-spacing">
+
 								<p:outputLabel for="txtEstado" value="Estado: " />
 								<p:selectOneRadio id="txtEstado"
 									binding="#{recursosTtaguaView.txtEstado}" required="false"
@@ -139,11 +137,11 @@
 								<p:outputLabel />
 								
 								
-								<p:outputLabel value="TIPO DE RECURSOS " style="font-size: 0.9em;" />
+								<p:outputLabel value="Tipo de recursos " style="font-size: 0.9em;" />
 								<p:selectOneMenu id="txtInfoAdicional" effect="fade"
 									filter="true" filterMatchMode="contains"
 									binding="#{recursosTtaguaView.txtInfoAdicional}"
-									autoWidth="false" style="width: 160; font-size: 0.9em;"
+									autoWidth="false" style="width: auto; font-size: 0.9em;"
 									required="true"
 									requiredMessage="Seleccione que tipo de recursos es">
 									<f:selectItem itemLabel="Seleccione un tipo de recursos"
@@ -155,35 +153,7 @@
 								</p:selectOneMenu>
 								<p:outputLabel />
 								<p:outputLabel />
-								
-								
-								
-								<p:outputLabel value="TIPOS DE TECNOLOGIAS " style="font-size: 0.9em;" />
-								<p:selectOneMenu id="txtInfoAdicional2" effect="fade"
-									filter="true" filterMatchMode="contains"
-									binding="#{recursosTtaguaView.txtInfoAdicional2}"
-									autoWidth="false" style="width: 160; font-size: 0.9em;"
-									required="true"
-									requiredMessage="Seleccione que tipo de tecnologia usar">
-									<f:selectItem itemLabel="Seleccione un tipo de recursos"
-										itemValue="" noSelectionOption="true" />
 
-									<f:selectItem itemLabel="LODOS ACTIVDOS" itemValue="1" />
-									<f:selectItem itemLabel="SEDI SECUNDARIO" itemValue="2" />
-									<f:selectItem itemLabel="BIODIGESTOR" itemValue="3" />
-									<f:selectItem itemLabel="FILTRO PERCOLADOR" itemValue="4" />
-									<f:selectItem itemLabel="COLECTORES" itemValue="5" />
-									<f:selectItem itemLabel=" LAGUNA DE ALTA TASA" itemValue="6" />
-									<f:selectItem itemLabel="  TANQUE SEPTICO " itemValue="7" />
-									<f:selectItem itemLabel=" UASB  " itemValue="8" />
-									
-								</p:selectOneMenu>
-								<p:outputLabel />
-								<p:outputLabel />
-								
-								
-								
-								
 								<p:outputLabel value="Clasificación: " style="font-size: 0.9em;" />
 								<p:selectOneMenu id="txtClasificacion" effect="fade"
 									filter="true" filterMatchMode="contains"
@@ -244,11 +214,120 @@
 								</p:selectOneMenu>
 								<p:outputLabel />
 								<p:outputLabel />
-								
-								<p:outputLabel value="Valor Unitario " style="font-size: 0.9em;" />
+
+								<p:outputLabel value="Valor Unitario Global" style="font-size: 0.9em;" />
 								<p:inputText id="txtValorUnitario" disabled="false"
-									style="font-size: 0.9em; " required="false"
-									binding="#{recursosTtaguaView.txtValorUnitario}" size="14">
+											 style="font-size: 0.9em; " required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+
+								<p:outputLabel />
+								<!-- Valores Unitarios-->
+								<!-- 1. Valor Unitario SED PRIMARIO -->
+								<p:outputLabel value="Valor Unitario SED PRIMARIO" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario1" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario1}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 2. Valor Unitario LAGUNA ALTA -->
+								<p:outputLabel value="Valor Unitario LAGUNA ALTA" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario2" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario2}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 3. Valor Unitario TANQUE SÉPTICO -->
+								<p:outputLabel value="Valor Unitario TANQUE SÉPTICO" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario3" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario3}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 4. Valor Unitario UASB -->
+								<p:outputLabel value="Valor Unitario UASB" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario4" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario4}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 5. Valor Unitario SED SECUNDARIO -->
+								<p:outputLabel value="Valor Unitario SED SECUNDARIO" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario5" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario5}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 6. Valor Unitario LODOS ACTIVADOS -->
+								<p:outputLabel value="Valor Unitario LODOS ACTIVADOS" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario6" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario6}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 7. Valor Unitario BIODIGESTOR -->
+								<p:outputLabel value="Valor Unitario BIODIGESTOR" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario7" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario7}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 8. Valor Unitario COLECTORES -->
+								<p:outputLabel value="Valor Unitario COLECTORES" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario8" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario8}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 9. Valor Unitario FILTRO FPERCOLADOR -->
+								<p:outputLabel value="Valor Unitario FILTRO FPERCOLADOR" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario9" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario9}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 10. Valor Unitario FILTRO ANAEROBIO -->
+								<p:outputLabel value="Valor Unitario FILTRO ANAEROBIO" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario10" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario10}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 11. Valor Unitario HUMEDAL -->
+								<p:outputLabel value="Valor Unitario HUMEDAL" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario11" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario11}" size="14">
+									<f:converter converterId="javax.faces.Double" />
+								</p:inputText>
+								<p:outputLabel />
+
+								<!-- 12. Valor Unitario LAGUNA FACULTATIVA BAFFLES -->
+								<p:outputLabel value="Valor Unitario LAGUNA FACULTATIVA BAFFLES" style="font-size: 0.9em;" />
+								<p:inputText id="txtValorUnitario12" disabled="false"
+											 style="font-size: 0.9em;" required="false"
+											 binding="#{recursosTtaguaView.txtValorUnitario12}" size="14">
 									<f:converter converterId="javax.faces.Double" />
 								</p:inputText>
 								<p:outputLabel />
@@ -262,9 +341,7 @@
 								</p:inputTextarea >
 								<p:outputLabel />
 								<p:outputLabel />
-																																
-								
-								
+
 								<p:inputText id="txtRecursosTtaguaId"
 									style="visibility:hidden"
 									binding="#{recursosTtaguaView.txtRecursosTtaguaId}">
