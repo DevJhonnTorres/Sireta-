@@ -24241,8 +24241,107 @@ public class AlternativasStaFinalView implements Serializable {
 		}
 
 	}
- 
-	// metodo para ocultar al usuario formularios
+	 private double multiplicador;
+	 private double salario_mensual_admin;
+	 private double personal_admin_calif_administrador;
+	 private double personal_vigilancia;
+	 private double personal_admin_no_calif_secretaria;
+	 private double insumos_aseo_instalaciones_administrativas;
+	 private double costos_de_hacer_recibos;
+	 private double costos_de_analisis_de_laboratorio;
+	 private double m3_de_agua;
+	 private double kw_hora;
+	 private double caudal_medio_diario;
+	 private double numero_de_subscriptores;
+	public double getSalario_mensual_admin() {
+		return salario_mensual_admin;
+	}
+
+	public void setSalario_mensual_admin(double salario_mensual_admin) {
+		this.salario_mensual_admin = salario_mensual_admin;
+	}
+
+	public double getPersonal_admin_calif_administrador() {
+		return personal_admin_calif_administrador;
+	}
+
+	public void setPersonal_admin_calif_administrador(double personal_admin_calif_administrador) {
+		this.personal_admin_calif_administrador = personal_admin_calif_administrador;
+	}
+
+	public double getPersonal_vigilancia() {
+		return personal_vigilancia;
+	}
+
+	public void setPersonal_vigilancia(double personal_vigilancia) {
+		this.personal_vigilancia = personal_vigilancia;
+	}
+
+	public double getPersonal_admin_no_calif_secretaria() {
+		return personal_admin_no_calif_secretaria;
+	}
+
+	public void setPersonal_admin_no_calif_secretaria(double personal_admin_no_calif_secretaria) {
+		this.personal_admin_no_calif_secretaria = personal_admin_no_calif_secretaria;
+	}
+
+	public double getInsumos_aseo_instalaciones_administrativas() {
+		return insumos_aseo_instalaciones_administrativas;
+	}
+
+	public void setInsumos_aseo_instalaciones_administrativas(double insumos_aseo_instalaciones_administrativas) {
+		this.insumos_aseo_instalaciones_administrativas = insumos_aseo_instalaciones_administrativas;
+	}
+
+	public double getCostos_de_hacer_recibos() {
+		return costos_de_hacer_recibos;
+	}
+
+	public void setCostos_de_hacer_recibos(double costos_de_hacer_recibos) {
+		this.costos_de_hacer_recibos = costos_de_hacer_recibos;
+	}
+
+	public double getCostos_de_analisis_de_laboratorio() {
+		return costos_de_analisis_de_laboratorio;
+	}
+
+	public void setCostos_de_analisis_de_laboratorio(double costos_de_analisis_de_laboratorio) {
+		this.costos_de_analisis_de_laboratorio = costos_de_analisis_de_laboratorio;
+	}
+
+	public double getM3_de_agua() {
+		return m3_de_agua;
+	}
+
+	public void setM3_de_agua(double m3_de_agua) {
+		this.m3_de_agua = m3_de_agua;
+	}
+
+	public double getKw_hora() {
+		return kw_hora;
+	}
+
+	public void setKw_hora(double kw_hora) {
+		this.kw_hora = kw_hora;
+	}
+
+	public double getCaudal_medio_diario() {
+		return caudal_medio_diario;
+	}
+
+	public void setCaudal_medio_diario(double caudal_medio_diario) {
+		this.caudal_medio_diario = caudal_medio_diario;
+	}
+
+	public double getNumero_de_subscriptores() {
+		return numero_de_subscriptores;
+	}
+
+	public void setNumero_de_subscriptores(double numero_de_subscriptores) {
+		this.numero_de_subscriptores = numero_de_subscriptores;
+	}
+
+		// metodo para ocultar al usuario formularios
 		public void ocultarTecnologiasTarifas() {
 			try {
 				String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
@@ -24252,6 +24351,18 @@ public class AlternativasStaFinalView implements Serializable {
 
 				cargarTarifas(tecnologia1);
 				if (tecnologia1 != null && tecnologia1.equals("laguna_altat")) {
+					personal_admin_calif_administrador =  6400000.0;
+					personal_vigilancia = 1920000;
+					personal_admin_no_calif_secretaria = 3200000;
+					insumos_aseo_instalaciones_administrativas = 1000000;
+					costos_de_hacer_recibos = 50;
+					costos_de_analisis_de_laboratorio = 3500000;
+					m3_de_agua = 2300;
+					kw_hora = 8773;
+					caudal_medio_diario = 025;
+					numero_de_subscriptores = 1500;
+					
+					multiplicador = 12;
 					ocultarLaguna = "true";
 					ocultarUasb = "false";
 					ocultarSediprimario = "false";
@@ -24279,7 +24390,18 @@ public class AlternativasStaFinalView implements Serializable {
 
 				}
 				if (tecnologia1 != null && tecnologia1.equals("uasb_circular")) {
-					 
+					personal_admin_calif_administrador =  6400000.0;
+					personal_vigilancia = 1920000;
+					personal_admin_no_calif_secretaria = 3200000;
+					insumos_aseo_instalaciones_administrativas = 1000000;
+					costos_de_hacer_recibos = 50;
+					costos_de_analisis_de_laboratorio = 3500000;
+					m3_de_agua = 2300;
+					kw_hora = 8773;
+					caudal_medio_diario = 025;
+					numero_de_subscriptores = 1500;
+					
+					multiplicador = 12;
 					ocultarLaguna = "false";
 					ocultarUasb = "true";
 					ocultarSediprimario = "false";
@@ -24304,7 +24426,18 @@ public class AlternativasStaFinalView implements Serializable {
 				}
 
 				if (tecnologia1 != null && tecnologia1.equals("sedimentador_pri")) {
-					 
+					personal_admin_calif_administrador =  6400000.0;
+					personal_vigilancia = 1920000;
+					personal_admin_no_calif_secretaria = 3200000;
+					insumos_aseo_instalaciones_administrativas = 1000000;
+					costos_de_hacer_recibos = 50;
+					costos_de_analisis_de_laboratorio = 3500000;
+					m3_de_agua = 2300;
+					kw_hora = 8773;
+					caudal_medio_diario = 025;
+					numero_de_subscriptores = 1500;
+					
+					multiplicador = 12;
 					ocultarLaguna = "false";
 					ocultarUasb = "false";
 					ocultarSediprimario = "true";
@@ -24313,7 +24446,18 @@ public class AlternativasStaFinalView implements Serializable {
 				}
 
 				if (tecnologia1 != null && tecnologia1.equals("tanque_sep")) {
-					 
+					personal_admin_calif_administrador =  6400000.0;
+					personal_vigilancia = 1920000;
+					personal_admin_no_calif_secretaria = 3200000;
+					insumos_aseo_instalaciones_administrativas = 1000000;
+					costos_de_hacer_recibos = 50;
+					costos_de_analisis_de_laboratorio = 3500000;
+					m3_de_agua = 2300;
+					kw_hora = 8773;
+					caudal_medio_diario = 025;
+					numero_de_subscriptores = 1500;
+					
+					multiplicador = 15;
 					ocultarLaguna = "false";
 					ocultarUasb = "false";
 					ocultarSediprimario = "false";
@@ -24344,7 +24488,19 @@ public class AlternativasStaFinalView implements Serializable {
 						String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecunTarifas);
 
 						if (tecnologia2 != null && tecnologia2.equals("facultiva_Bafles")) {
-							 ocultarSediprimario ="false";
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
+							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
 							 ocultarFpercolador="false";
@@ -24356,7 +24512,19 @@ public class AlternativasStaFinalView implements Serializable {
  
 						}
 						if (tecnologia2 != null && tecnologia2.equals("facultiva")) {
-							 ocultarSediprimario ="false";
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
+							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
 							 ocultarFpercolador="false";
@@ -24369,7 +24537,19 @@ public class AlternativasStaFinalView implements Serializable {
 						}
 
 						if (tecnologia2 != null && tecnologia2.equals("humedal")) {
-							 ocultarSediprimario ="false";
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
+							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
 							 ocultarFpercolador="false";
@@ -24381,7 +24561,19 @@ public class AlternativasStaFinalView implements Serializable {
 						}
 
 						if (tecnologia2 != null && tecnologia2.equals("filtro_anaero")) {
-							 ocultarSediprimario ="false";
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
+							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
 							 ocultarFpercolador="false";
@@ -24394,7 +24586,19 @@ public class AlternativasStaFinalView implements Serializable {
 						}
 
 						if (tecnologia2 != null && tecnologia2.equals("Biodigestor")) {
-							 ocultarSediprimario ="false";
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
+							ocultarSediprimario ="false";
 							 ocultarBiodigestor="true";
 							 ocultarColectores="false";
 							 ocultarFpercolador="false";
@@ -24408,7 +24612,19 @@ public class AlternativasStaFinalView implements Serializable {
 						 
 						
 						if (tecnologia2 != null && tecnologia2.equals("Colectores_Secun")) {
-							 ocultarSediprimario ="false";
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
+							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="true";
 							 ocultarFpercolador="false";
@@ -24419,6 +24635,18 @@ public class AlternativasStaFinalView implements Serializable {
 							 ocultarHumedal="false";
 						}
 						if (tecnologia2 != null && tecnologia2.equals("Fpercolador")) {
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
 							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
@@ -24430,6 +24658,18 @@ public class AlternativasStaFinalView implements Serializable {
 							 ocultarHumedal="false";
 						}
 						if (tecnologia2 != null && tecnologia2.equals("sedi_secundario")) {
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
 							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
@@ -24442,6 +24682,18 @@ public class AlternativasStaFinalView implements Serializable {
 
 						}
 						if (tecnologia2 != null && tecnologia2.equals("lodos_lactivados")) {
+							personal_admin_calif_administrador =  6400000.0;
+							personal_vigilancia = 1920000;
+							personal_admin_no_calif_secretaria = 3200000;
+							insumos_aseo_instalaciones_administrativas = 1000000;
+							costos_de_hacer_recibos = 50;
+							costos_de_analisis_de_laboratorio = 3500000;
+							m3_de_agua = 2300;
+							kw_hora = 8773;
+							caudal_medio_diario = 025;
+							numero_de_subscriptores = 1500;
+							
+							multiplicador = 12;
 							ocultarSediprimario ="false";
 							 ocultarBiodigestor="false";
 							 ocultarColectores="false";
@@ -24751,6 +25003,56 @@ public class AlternativasStaFinalView implements Serializable {
 		this.txtTotalCostosTarifa = txtTotalCostosTarifa;
 	}
 	
-	
-	
-}
+   
+
+    private double dbo;
+    private double sst;
+   
+    private double resultado;
+
+    // Getters y Setters
+    public double getDbo() {
+        return dbo;
+    }
+
+    public void setDbo(double dbo) {
+        this.dbo = dbo;
+    }
+
+    public double getSst() {
+        return sst;
+    }
+
+    public void setSst(double sst) {
+        this.sst = sst;
+    }
+
+    public double getResultado() {
+        return resultado;
+    }
+
+    public void setResultado(double resultado) {
+        this.resultado = resultado;
+    }
+
+    // Método para calcular las tarifas usando dbo, sst y multiplicador
+    public void calcularTarifas() {
+            double suma = personal_admin_calif_administrador  +
+            		personal_vigilancia  +
+                          personal_admin_no_calif_secretaria  +
+                          insumos_aseo_instalaciones_administrativas  +
+                         costos_de_hacer_recibos  +
+                          costos_de_analisis_de_laboratorio  +
+                          m3_de_agua  +
+                          kw_hora  +
+                          caudal_medio_diario  +
+                          numero_de_subscriptores + 
+                          dbo +
+                          sst ;
+
+            resultado = suma * multiplicador;
+
+            FacesContext.getCurrentInstance().addMessage(null, 
+                new FacesMessage(FacesMessage.SEVERITY_INFO, "Resultado del cálculo", "El resultado es: " + resultado));
+        }
+    }

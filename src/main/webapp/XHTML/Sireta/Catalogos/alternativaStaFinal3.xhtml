@@ -93,13 +93,7 @@
 						<p:panel id="panelTarifas"
 							header="Calculo de tarifas por tecnología de tratamiento de agua">
 							
-							    <h:panelGrid columns="2">
-            <h:outputLabel for="txtDBO" value="Ingresar el DBO:" />
-            <p:inputText id="txtDBO" value="" />
-
-            <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:" />
-            <p:inputText id="txtSST" value="" />
-            
+							    
             <h:outputText for="txtPrimarioOsecunTarifas"
 													value=" Tipo de solución:" />
 												<p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
@@ -179,7 +173,7 @@
 													binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
 												</p:inputText>
 												
-        </h:panelGrid>
+    
         
 						</p:panel>
  
@@ -189,6 +183,23 @@
 					 id="tabViewCostosTarifas">
 						<p:scrollPanel style="width:1000px; height: 650px">
 							<p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
+							
+	<h:form id="formTarifas">
+    <h:outputLabel for="dbo" value="Ingresar el DBO:" />
+    <p:inputText id="dbo" value="#{alternativasStaFinalView.dbo}" required="true" />
+
+    <h:outputLabel for="sst" value="Ingresar la cantidad de SST:" />
+    <p:inputText id="sst" value="#{alternativasStaFinalView.sst}" required="true" />
+
+    <p:commandButton id="btnCalculoTarifas" icon="ui-icon-pencil"
+                     process="@form" update="resultado"
+                     title="Calcular tarifas" value="Calcular tarifas"
+                     actionListener="#{alternativasStaFinalView.calcularTarifas}">
+    </p:commandButton>
+
+    <h:outputText id="resultado" value="Resultado: #{alternativasStaFinalView.resultado}" />
+</h:form>
+    
 
 								<p:dataTable id="tablaTarifasPrincipalTarifas"
 									value="#{alternativasStaFinalView.dataDetTarifasPrimaria}"
