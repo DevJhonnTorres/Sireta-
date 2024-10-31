@@ -1,34 +1,29 @@
 package co.com.arcosoft.modelo.control;
 
-import co.com.arcosoft.dataaccess.dao.*;
-import co.com.arcosoft.exceptions.*;
-import co.com.arcosoft.modelo.*;
+import co.com.arcosoft.dataaccess.dao.IRecursosTtaguaDAO;
+import co.com.arcosoft.dataaccess.dao.ITecnologiaTratamientoAguaDetalleDAO;
+import co.com.arcosoft.exceptions.ZMessManager;
+import co.com.arcosoft.modelo.RecursosTtagua;
+import co.com.arcosoft.modelo.TecnologiaTratamientoAguaDetalle;
 import co.com.arcosoft.modelo.dto.RecursosTtaguaDTO;
 import co.com.arcosoft.utilities.Utilities;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
 import org.springframework.beans.factory.annotation.Autowired;
-
 import org.springframework.context.annotation.Scope;
-
 import org.springframework.stereotype.Service;
-
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.w3c.dom.Entity;
 
-import java.math.BigDecimal;
-
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 
 
 /**
-* @author Zathura Code Generator http://code.google.com/p/zathura
-* www.zathuracode.org
-*
-*/
+ * @author Zathura Code Generator http://code.google.com/p/zathura
+ * www.zathuracode.org
+ */
 @Scope("singleton")
 @Service("RecursosTtaguaLogic")
 public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
@@ -36,15 +31,13 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     /**
      * DAO injected by Spring that manages RecursosTtagua entities
-     *
      */
     @Autowired
     private IRecursosTtaguaDAO recursosTtaguaDAO;
 
     /**
-    * DAO injected by Spring that manages TecnologiaTratamientoAguaDetalle entities
-    *
-    */
+     * DAO injected by Spring that manages TecnologiaTratamientoAguaDetalle entities
+     */
     @Autowired
     private ITecnologiaTratamientoAguaDetalleDAO tecnologiaTratamientoAguaDetalleDAO;
 
@@ -59,7 +52,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
         } catch (Exception e) {
             log.error("finding all RecursosTtagua failed", e);
             throw new ZMessManager().new GettingException(ZMessManager.ALL +
-                "RecursosTtagua");
+                    "RecursosTtagua");
         } finally {
         }
 
@@ -68,7 +61,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     @Transactional(readOnly = false, propagation = Propagation.REQUIRED)
     public void saveRecursosTtagua(RecursosTtagua entity)
-        throws Exception {
+            throws Exception {
         log.debug("saving RecursosTtagua instance");
         System.out.println(entity.toString());
 
@@ -88,7 +81,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     @Transactional(readOnly = false, propagation = Propagation.REQUIRED)
     public void deleteRecursosTtagua(RecursosTtagua entity)
-        throws Exception {
+            throws Exception {
         log.debug("deleting RecursosTtagua instance");
 
         if (entity == null) {
@@ -100,7 +93,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
         }
 
         List<TecnologiaTratamientoAguaDetalle> tecnologiaTratamientoAguaDetalles =
-            null;
+                null;
 
         try {
             tecnologiaTratamientoAguaDetalles = tecnologiaTratamientoAguaDetalleDAO.findByProperty("recursosTtagua.recursosTtaguaId",
@@ -108,7 +101,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
             if (Utilities.validationsList(tecnologiaTratamientoAguaDetalles) == true) {
                 throw new ZMessManager().new DeletingException(
-                    "tecnologiaTratamientoAguaDetalles");
+                        "tecnologiaTratamientoAguaDetalles");
             }
 
             recursosTtaguaDAO.delete(entity);
@@ -120,6 +113,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
         } finally {
         }
     }
+
     public void validateCamposRecursos(RecursosTtagua entity) throws Exception {
         if (entity == null) {
             throw new ZMessManager().new NullEntityExcepcion(
@@ -248,7 +242,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     @Transactional(readOnly = false, propagation = Propagation.REQUIRED)
     public void updateRecursosTtagua(RecursosTtagua entity)
-        throws Exception {
+            throws Exception {
         log.debug("updating RecursosTtagua instance");
 
         try {
@@ -266,7 +260,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     @Transactional(readOnly = true)
     public List<RecursosTtaguaDTO> getDataRecursosTtagua()
-        throws Exception {
+            throws Exception {
         try {
             List<RecursosTtagua> recursosTtagua = recursosTtaguaDAO.findAll();
 
@@ -277,34 +271,61 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
                 recursosTtaguaDTO2.setRecursosTtaguaId(recursosTtaguaTmp.getRecursosTtaguaId());
                 recursosTtaguaDTO2.setClasificacion((recursosTtaguaTmp.getClasificacion() != null)
-                    ? recursosTtaguaTmp.getClasificacion() : null);
-                
+                        ? recursosTtaguaTmp.getClasificacion() : null);
+
                 recursosTtaguaDTO2.setTipoTecnologia((recursosTtaguaTmp.getTipoTecnologia() != null)
                         ? recursosTtaguaTmp.getTipoTecnologia() : null);
-                
+
                 recursosTtaguaDTO2.setCodigo((recursosTtaguaTmp.getCodigo() != null)
-                    ? recursosTtaguaTmp.getCodigo() : null);
+                        ? recursosTtaguaTmp.getCodigo() : null);
                 recursosTtaguaDTO2.setCompania((recursosTtaguaTmp.getCompania() != null)
-                    ? recursosTtaguaTmp.getCompania() : null);
+                        ? recursosTtaguaTmp.getCompania() : null);
                 recursosTtaguaDTO2.setDescFormula((recursosTtaguaTmp.getDescFormula() != null)
-                    ? recursosTtaguaTmp.getDescFormula() : null);
+                        ? recursosTtaguaTmp.getDescFormula() : null);
                 recursosTtaguaDTO2.setDescUnidadMedida((recursosTtaguaTmp.getDescUnidadMedida() != null)
-                    ? recursosTtaguaTmp.getDescUnidadMedida() : null);
+                        ? recursosTtaguaTmp.getDescUnidadMedida() : null);
                 recursosTtaguaDTO2.setEstado((recursosTtaguaTmp.getEstado() != null)
-                    ? recursosTtaguaTmp.getEstado() : null);
+                        ? recursosTtaguaTmp.getEstado() : null);
                 recursosTtaguaDTO2.setFechaCreacion(recursosTtaguaTmp.getFechaCreacion());
                 recursosTtaguaDTO2.setFechaModificacion(recursosTtaguaTmp.getFechaModificacion());
                 recursosTtaguaDTO2.setInfoAdicional((recursosTtaguaTmp.getInfoAdicional() != null)
-                    ? recursosTtaguaTmp.getInfoAdicional() : null);
+                        ? recursosTtaguaTmp.getInfoAdicional() : null);
                 recursosTtaguaDTO2.setInfoAdicional2((recursosTtaguaTmp.getInfoAdicional2() != null)
-                    ? recursosTtaguaTmp.getInfoAdicional2() : null);
+                        ? recursosTtaguaTmp.getInfoAdicional2() : null);
                 recursosTtaguaDTO2.setNombre((recursosTtaguaTmp.getNombre() != null)
-                    ? recursosTtaguaTmp.getNombre() : null);
+                        ? recursosTtaguaTmp.getNombre() : null);
                 recursosTtaguaDTO2.setUsuarioDigitacion((recursosTtaguaTmp.getUsuarioDigitacion() != null)
-                    ? recursosTtaguaTmp.getUsuarioDigitacion() : null);
+                        ? recursosTtaguaTmp.getUsuarioDigitacion() : null);
                 recursosTtaguaDTO2.setValorUnitario((recursosTtaguaTmp.getValorUnitario() != null)
-                    ? recursosTtaguaTmp.getValorUnitario() : null);
+                        ? recursosTtaguaTmp.getValorUnitario() : null);
+//                Valores unitarios Teccnologias
+                recursosTtaguaDTO2.setValorUniSediPrima((recursosTtaguaTmp.getValorUniSediPrima() != null)
+                        ? recursosTtaguaTmp.getValorUniSediPrima() : null);
+                recursosTtaguaDTO2.setValorUniLagunaAlta((recursosTtaguaTmp.getValorUniLagunaAlta() != null)
+                        ? recursosTtaguaTmp.getValorUniLagunaAlta() : null);
+                recursosTtaguaDTO2.setValorUniTanqueSeptico((recursosTtaguaTmp.getValorUniTanqueSeptico() != null)
+                        ? recursosTtaguaTmp.getValorUniTanqueSeptico() : null);
+                recursosTtaguaDTO2.setValorUniUasb((recursosTtaguaTmp.getValorUniUasb() != null)
+                        ? recursosTtaguaTmp.getValorUniUasb() : null);
+                recursosTtaguaDTO2.setValorUniSediSecundario((recursosTtaguaTmp.getValorUniSediSecundario() != null)
+                        ? recursosTtaguaTmp.getValorUniSediSecundario() : null);
+                recursosTtaguaDTO2.setValorUniLodosActivados((recursosTtaguaTmp.getValorUniLodosActivados() != null)
+                        ? recursosTtaguaTmp.getValorUniLodosActivados() : null);
+                recursosTtaguaDTO2.setValorUniBiodigestor((recursosTtaguaTmp.getValorUniBiodigestor() != null)
+                        ? recursosTtaguaTmp.getValorUniBiodigestor() : null);
+                recursosTtaguaDTO2.setValorUniColectores((recursosTtaguaTmp.getValorUniColectores() != null)
+                        ? recursosTtaguaTmp.getValorUniColectores() : null);
+                recursosTtaguaDTO2.setValorUniFpercolador((recursosTtaguaTmp.getValorUniFpercolador() != null)
+                        ? recursosTtaguaTmp.getValorUniFpercolador() : null);
+                recursosTtaguaDTO2.setValorUniFiltroAnaerobio((recursosTtaguaTmp.getValorUniFiltroAnaerobio() != null)
+                        ? recursosTtaguaTmp.getValorUniFiltroAnaerobio() : null);
+                recursosTtaguaDTO2.setValorUniHumedal((recursosTtaguaTmp.getValorUniHumedal() != null)
+                        ? recursosTtaguaTmp.getValorUniHumedal() : null);
+                recursosTtaguaDTO2.setValorUniLagunaFacultativaBafles((recursosTtaguaTmp.getValorUniLagunaFacultativaBafles() != null)
+                        ? recursosTtaguaTmp.getValorUniLagunaFacultativaBafles() : null);
+
                 recursosTtaguaDTO.add(recursosTtaguaDTO2);
+
             }
 
             return recursosTtaguaDTO;
@@ -315,7 +336,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     @Transactional(readOnly = true)
     public RecursosTtagua getRecursosTtagua(Long recursosTtaguaId)
-        throws Exception {
+            throws Exception {
         log.debug("getting RecursosTtagua instance");
 
         RecursosTtagua entity = null;
@@ -333,8 +354,8 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
     @Transactional(readOnly = true)
     public List<RecursosTtagua> findPageRecursosTtagua(String sortColumnName,
-        boolean sortAscending, int startRow, int maxResults)
-        throws Exception {
+                                                       boolean sortAscending, int startRow, int maxResults)
+            throws Exception {
         List<RecursosTtagua> entity = null;
 
         try {
@@ -342,7 +363,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
                     startRow, maxResults);
         } catch (Exception e) {
             throw new ZMessManager().new FindingException(
-                "RecursosTtagua Count");
+                    "RecursosTtagua Count");
         } finally {
         }
 
@@ -357,7 +378,7 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
             entity = recursosTtaguaDAO.count();
         } catch (Exception e) {
             throw new ZMessManager().new FindingException(
-                "RecursosTtagua Count");
+                    "RecursosTtagua Count");
         } finally {
         }
 
@@ -365,66 +386,58 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
     }
 
     /**
-    *
-    * @param varibles
-    *            este arreglo debera tener:
-    *
-    * [0] = String variable = (String) varibles[i]; representa como se llama la
-    * variable en el pojo
-    *
-    * [1] = Boolean booVariable = (Boolean) varibles[i + 1]; representa si el
-    * valor necesita o no ''(comillas simples)usado para campos de tipo string
-    *
-    * [2] = Object value = varibles[i + 2]; representa el valor que se va a
-    * buscar en la BD
-    *
-    * [3] = String comparator = (String) varibles[i + 3]; representa que tipo
-    * de busqueda voy a hacer.., ejemplo: where nombre=william o where nombre<>william,
-        * en este campo iria el tipo de comparador que quiero si es = o <>
-            *
-            * Se itera de 4 en 4..., entonces 4 registros del arreglo representan 1
-            * busqueda en un campo, si se ponen mas pues el continuara buscando en lo
-            * que se le ingresen en los otros 4
-            *
-            *
-            * @param variablesBetween
-            *
-            * la diferencia son estas dos posiciones
-            *
-            * [0] = String variable = (String) varibles[j]; la variable ne la BD que va
-            * a ser buscada en un rango
-            *
-            * [1] = Object value = varibles[j + 1]; valor 1 para buscar en un rango
-            *
-            * [2] = Object value2 = varibles[j + 2]; valor 2 para buscar en un rango
-            * ejempolo: a > 1 and a < 5 --> 1 seria value y 5 seria value2
-                *
-                * [3] = String comparator1 = (String) varibles[j + 3]; comparador 1
-                * ejemplo: a comparator1 1 and a < 5
-                    *
-                    * [4] = String comparator2 = (String) varibles[j + 4]; comparador 2
-                    * ejemplo: a comparador1>1  and a comparador2<5  (el original: a > 1 and a <
-                            * 5) *
-                            * @param variablesBetweenDates(en
-                            *            este caso solo para mysql)
-                            *  [0] = String variable = (String) varibles[k]; el nombre de la variable que hace referencia a
-                            *            una fecha
-                            *
-                            * [1] = Object object1 = varibles[k + 2]; fecha 1 a comparar(deben ser
-                            * dates)
-                            *
-                            * [2] = Object object2 = varibles[k + 3]; fecha 2 a comparar(deben ser
-                            * dates)
-                            *
-                            * esto hace un between entre las dos fechas.
-                            *
-                            * @return lista con los objetos que se necesiten
-                            * @throws Exception
-                            */
+     * @param variables                 este arreglo debera tener:
+     *                                 <p>
+     *                                 [0] = String variable = (String) varibles[i]; representa como se llama la
+     *                                 variable en el pojo
+     *                                 <p>
+     *                                 [1] = Boolean booVariable = (Boolean) varibles[i + 1]; representa si el
+     *                                 valor necesita o no ''(comillas simples)usado para campos de tipo string
+     *                                 <p>
+     *                                 [2] = Object value = varibles[i + 2]; representa el valor que se va a
+     *                                 buscar en la BD
+     *                                 <p>
+     *                                 [3] = String comparator = (String) varibles[i + 3]; representa que tipo
+     *                                 de busqueda voy a hacer.., ejemplo: where nombre=william o where nombre<>william,
+     *                                 en este campo iria el tipo de comparador que quiero si es = o <>
+     *                                 <p>
+     *                                 Se itera de 4 en 4..., entonces 4 registros del arreglo representan 1
+     *                                 busqueda en un campo, si se ponen mas pues el continuara buscando en lo
+     *                                 que se le ingresen en los otros 4
+     * @param variablesBetween         la diferencia son estas dos posiciones
+     *                                 <p>
+     *                                 [0] = String variable = (String) varibles[j]; la variable ne la BD que va
+     *                                 a ser buscada en un rango
+     *                                 <p>
+     *                                 [1] = Object value = varibles[j + 1]; valor 1 para buscar en un rango
+     *                                 <p>
+     *                                 [2] = Object value2 = varibles[j + 2]; valor 2 para buscar en un rango
+     *                                 ejempolo: a > 1 and a < 5 --> 1 seria value y 5 seria value2
+     *                                 <p>
+     *                                 [3] = String comparator1 = (String) varibles[j + 3]; comparador 1
+     *                                 ejemplo: a comparator1 1 and a < 5
+     *                                 <p>
+     *                                 [4] = String comparator2 = (String) varibles[j + 4]; comparador 2
+     *                                 ejemplo: a comparador1>1  and a comparador2<5  (el original: a > 1 and a <
+     *                                 5) *
+     * @param variablesBetweenDates(en este caso solo para mysql)
+     *                                 [0] = String variable = (String) varibles[k]; el nombre de la variable que hace referencia a
+     *                                 una fecha
+     *                                 <p>
+     *                                 [1] = Object object1 = varibles[k + 2]; fecha 1 a comparar(deben ser
+     *                                 dates)
+     *                                 <p>
+     *                                 [2] = Object object2 = varibles[k + 3]; fecha 2 a comparar(deben ser
+     *                                 dates)
+     *                                 <p>
+     *                                 esto hace un between entre las dos fechas.
+     * @return lista con los objetos que se necesiten
+     * @throws Exception
+     */
     @Transactional(readOnly = true)
     public List<RecursosTtagua> findByCriteria(Object[] variables,
-        Object[] variablesBetween, Object[] variablesBetweenDates)
-        throws Exception {
+                                               Object[] variablesBetween, Object[] variablesBetweenDates)
+            throws Exception {
         List<RecursosTtagua> list = new ArrayList<RecursosTtagua>();
         String where = new String();
         String tempWhere = new String();
@@ -441,16 +454,16 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
 
                     if (booVariable.booleanValue()) {
                         tempWhere = (tempWhere.length() == 0)
-                            ? ("(model." + variable + " " + comparator + " \'" +
-                            value + "\' )")
-                            : (tempWhere + " AND (model." + variable + " " +
-                            comparator + " \'" + value + "\' )");
+                                ? ("(model." + variable + " " + comparator + " \'" +
+                                value + "\' )")
+                                : (tempWhere + " AND (model." + variable + " " +
+                                comparator + " \'" + value + "\' )");
                     } else {
                         tempWhere = (tempWhere.length() == 0)
-                            ? ("(model." + variable + " " + comparator + " " +
-                            value + " )")
-                            : (tempWhere + " AND (model." + variable + " " +
-                            comparator + " " + value + " )");
+                                ? ("(model." + variable + " " + comparator + " " +
+                                value + " )")
+                                : (tempWhere + " AND (model." + variable + " " +
+                                comparator + " " + value + " )");
                     }
                 }
 
@@ -471,12 +484,12 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
                     String comparator1 = (String) variablesBetween[j + 3];
                     String comparator2 = (String) variablesBetween[j + 4];
                     tempWhere = (tempWhere.length() == 0)
-                        ? ("(" + value + " " + comparator1 + " " + variable +
-                        " and " + variable + " " + comparator2 + " " + value2 +
-                        " )")
-                        : (tempWhere + " AND (" + value + " " + comparator1 +
-                        " " + variable + " and " + variable + " " +
-                        comparator2 + " " + value2 + " )");
+                            ? ("(" + value + " " + comparator1 + " " + variable +
+                            " and " + variable + " " + comparator2 + " " + value2 +
+                            " )")
+                            : (tempWhere + " AND (" + value + " " + comparator1 +
+                            " " + variable + " and " + variable + " " +
+                            comparator2 + " " + value2 + " )");
                 }
 
                 j = j + 4;
@@ -505,10 +518,10 @@ public class RecursosTtaguaLogic implements IRecursosTtaguaLogic {
                     }
 
                     tempWhere = (tempWhere.length() == 0)
-                        ? ("(model." + variable + " between \'" + value +
-                        "\' and \'" + value2 + "\')")
-                        : (tempWhere + " AND (model." + variable +
-                        " between \'" + value + "\' and \'" + value2 + "\')");
+                            ? ("(model." + variable + " between \'" + value +
+                            "\' and \'" + value2 + "\')")
+                            : (tempWhere + " AND (model." + variable +
+                            " between \'" + value + "\' and \'" + value2 + "\')");
                 }
 
                 k = k + 2;

@@ -24178,8 +24178,7 @@ public class AlternativasStaFinalView implements Serializable {
             String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
 
             String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecunTarifas);
-
-            cargarTarifas(tecnologia1, primarioOsecundaria);
+            cargarTarifas(tecnologia1, tecnologia2);
             if (tecnologia1 != null && tecnologia1.equals("laguna_altat")) {
                 ocultarLaguna = "true";
                 ocultarUasb = "false";
@@ -24263,6 +24262,7 @@ public class AlternativasStaFinalView implements Serializable {
 
             String primarioOsecundaria = FacesUtils.checkString(txtPrimarioOsecunTarifas);
 
+            cargarTarifas(tecnologia1, tecnologia2);
             if (tecnologia2 != null && tecnologia2.equals("facultiva_Bafles")) {
                 ocultarSediprimario = "false";
                 ocultarBiodigestor = "false";
@@ -24388,25 +24388,15 @@ public class AlternativasStaFinalView implements Serializable {
 
     public void cargarTarifas(String tecnologia, String tecnologia2) throws Exception {
         if (tecnologia != null) {
-
-            if (tecnologia.equals("laguna_altat")) {
-                cargarTarifasLagunaAlta();
-            }
-            if (tecnologia.equals("uasb_circular")) {
-                cargarTarifasUasb();
-            }
-            if (tecnologia.equals("sedimentador_pri")) {
-                cargarTarifasSedi();
-            }
-            if (tecnologia.equals("tanque_sep")) {
-                cargarTarifas_tanque_septico();
-            }
+            cargarTarifasPorTecnologia(tecnologia, false);
         }
-
-
+        if (tecnologia2 != null)
+        {
+            cargarTarifasPorTecnologia(tecnologia2,true);
+        }
     }
 
-    private void limpiarDatosAnteriores() {
+    private void limpiarDatosAnteriores(boolean esSecundaria) {
         if (dataDetTarifasPrimaria != null && !dataDetTarifasPrimaria.isEmpty()) {
             dataDetTarifasPrimaria.clear();
         }
@@ -24447,6 +24437,38 @@ public class AlternativasStaFinalView implements Serializable {
         }
     }
 
+    private void procesarRecursosTecnologia2(List<ListaRecursosTtaguaDTO> listaRecursos) {
+        for (ListaRecursosTtaguaDTO data : listaRecursos) {
+            if (dataDetTarifasSecundaria == null) {
+                dataDetTarifasSecundaria = new ArrayList<>();
+            }
+
+            if ("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso()) ||
+                    "COSTO MEDIO DE INVERSION".equals(data.getTipoRecurso())) {
+
+                TecnologiaTratamientoAguaDetalleDTO dto = new TecnologiaTratamientoAguaDetalleDTO();
+                dto.setTipoRecurso(data.getTipoRecurso());
+                if ("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso())) {
+                    dto.setColorTipoCosto("#eccdf4");
+                } else if ("COSTO MEDIO DE INVERSION".equals(data.getTipoRecurso())) {
+                    dto.setColorTipoCosto("#cdf4de");
+                }
+
+                dto.setDescUnidadMedida(data.getDescUnidadMedida());
+                dto.setCodigoRecurso(data.getCodigo());
+                dto.setRecursosTtaguaId_RecursosTtagua(data.getRecursosTtaguaId());
+                dto.setNombreRecurso(data.getNombre());
+                dto.setObservacion("");
+                dto.setClasificacion(data.getClasificacion());
+
+
+                Double valorUnitario = data.getValorUnitario() != null ? data.getValorunilaguna().doubleValue() : 0.0;
+                dto.setValorUnitario(valorUnitario);
+                dto.setValorTotal(valorUnitario);  // En este caso no se usa cantidad
+                dataDetTarifasSecundaria.add(dto);
+            }
+        }
+    }
     private void calcularSubtotales() {
         Double subTotalCostosAdministrativos = 0.0;
         Double subTotalCostosInversion = 0.0;
@@ -24484,53 +24506,26 @@ public class AlternativasStaFinalView implements Serializable {
         txtTotalCostosTarifa.setReadonly(true);
     }
 
-    public void cargarTarifasLagunaAlta() throws Exception {
+    public void cargarTarifasPorTecnologia(String tecnologia, boolean esSecundaria) throws Exception {
         // Dato proveniente de base de datos
         Long companiaId = new Long(getCompaniaIdSession());
-        limpiarDatosAnteriores();
-        listaRecursosTtagua = cargarDatosDesdeDB(companiaId, "laguna_alta");
+        limpiarDatosAnteriores(esSecundaria);
+
+        // Cargar datos específicos de la tecnología desde la base de datos
+        listaRecursosTtagua = cargarDatosDesdeDB(companiaId, tecnologia);
 
         if (listaRecursosTtagua != null && !listaRecursosTtagua.isEmpty()) {
             procesarRecursos(listaRecursosTtagua);
             calcularSubtotales();
         }
-    }
 
-    public void cargarTarifasUasb() throws Exception {
-        // Dato proveniente de base de datos
-        Long companiaId = new Long(getCompaniaIdSession());
-        limpiarDatosAnteriores();
-        listaRecursosTtagua = cargarDatosDesdeDB(companiaId, "uasb_circular");
-
-        if (listaRecursosTtagua != null && !listaRecursosTtagua.isEmpty()) {
-            procesarRecursos(listaRecursosTtagua);
-            calcularSubtotales();
+        if (esSecundaria) {
+            listaRecursosTtagua = cargarDatosDesdeDB(companiaId, tecnologia);
+            procesarRecursosTecnologia2(listaRecursosTtagua);
         }
+
     }
 
-    public void cargarTarifasSedi() throws Exception {
-        // Dato proveniente de base de datos
-        Long companiaId = new Long(getCompaniaIdSession());
-        limpiarDatosAnteriores();
-        listaRecursosTtagua = cargarDatosDesdeDB(companiaId, "sedimentador_pri");
-
-        if (listaRecursosTtagua != null && !listaRecursosTtagua.isEmpty()) {
-            procesarRecursos(listaRecursosTtagua);
-            calcularSubtotales();
-        }
-    }
-
-    public void cargarTarifas_tanque_septico() throws Exception {
-        // Dato proveniente de base de datos
-        Long companiaId = new Long(getCompaniaIdSession());
-        limpiarDatosAnteriores();
-        listaRecursosTtagua = cargarDatosDesdeDB(companiaId, "tanque_sep");
-
-        if (listaRecursosTtagua != null && !listaRecursosTtagua.isEmpty()) {
-            procesarRecursos(listaRecursosTtagua);
-            calcularSubtotales();
-        }
-    }
 
     public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasSecundaria() {
         return dataDetTarifasSecundaria;

@@ -52,10 +52,6 @@
             <column name="tipo_tecnologia" length="100"/>
         </property>
 
-        <property name="valorUnitario" type="java.lang.Double">
-            <column name="valor_unitario" precision="20" scale="8"/>
-        </property>
-
         <property name="valorUniSediPrima" type="java.lang.Double">
             <column name="valor_uni_sedi_prima" precision="20" scale="8"/>
         </property>
