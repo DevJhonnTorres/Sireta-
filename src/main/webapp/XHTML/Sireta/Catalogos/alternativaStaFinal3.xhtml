@@ -80,7 +80,7 @@
 		</h:form>
 
 
-
+ 
 		<p:dialog id="dialogCalcularTarifas" appendTo="@(body)" draggable="true"
 			closable="true" visible="#{alternativasStaFinalView.showDialog}"
 			resizable="false" modal="true" width="1200">
@@ -88,12 +88,13 @@
 				<p:messages id="msgTarifas" />
 				<p:tabView style="margin:1px;" id="tabMapaTarifas"
 					activeIndex="#{alternativasStaFinalView.activeTapIndex}">
+					
 
 					<p:tab title="Formulaciones">
 						<p:panel id="panelTarifas"
 							header="Calculo de tarifas por tecnología de tratamiento de agua">
 							
-							    
+							    <h:panelGrid columns="2">
             <h:outputText for="txtPrimarioOsecunTarifas"
 													value=" Tipo de solución:" />
 												<p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
@@ -172,19 +173,8 @@
 													id="txtAlternativaStaIdTarifas"
 													binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
 												</p:inputText>
-												
-    
-        
-						</p:panel>
- 
-					</p:tab>
-
-					<p:tab title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
-					 id="tabViewCostosTarifas">
-						<p:scrollPanel style="width:1000px; height: 650px">
-							<p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
-							
-	<h:form id="formTarifas">
+												<h:form id="formTarifas">
+												 
     <h:outputLabel for="dbo" value="Ingresar el DBO:" />
     <p:inputText id="dbo" value="#{alternativasStaFinalView.dbo}" required="true" />
 
@@ -199,6 +189,20 @@
 
     <h:outputText id="resultado" value="Resultado: #{alternativasStaFinalView.resultado}" />
 </h:form>
+
+												</h:panelGrid>
+    
+        
+						</p:panel>
+ 
+					
+
+					<p:panel title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
+					 id="tabViewCostosTarifas">
+						<p:scrollPanel style="width:1000px; height: 650px">
+							<p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
+							
+	
     
 
 								<p:dataTable id="tablaTarifasPrincipalTarifas"
@@ -559,14 +563,13 @@
 									</p:row>
 								</p:panelGrid>
 							</p:panel>
-
-						</p:scrollPanel>
-					</p:tab>
-
-				</p:tabView>
-			</h:form>
-		</p:dialog>
-
-
-	</ui:define>
-</ui:composition>
+							</p:scrollPanel>
+							</p:panel>
+</p:tab>
+						</p:tabView>
+						</h:form>
+						
+						</p:dialog>
+						</ui:define>
+						</ui:composition>
+						
