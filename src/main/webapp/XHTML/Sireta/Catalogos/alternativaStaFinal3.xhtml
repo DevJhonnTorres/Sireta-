@@ -131,7 +131,9 @@
                                     <p:ajax
                                             process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
                                             listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
-                                            update=":formDialogTarifas:tabMapaTarifas:tabCostosTarifas "/>
+                                            :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
+
+                                    />
 
                                 </p:selectOneMenu>
 
@@ -182,7 +184,7 @@
 
                     <p:tab title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
                            id="tabViewCostosTarifas">
-                        <p:scrollPanel style="width:1000px; height: 650px">
+                        <p:scrollPanel style=" width: 100%;height: 650px">
                             <p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
 
                                 <p:dataTable id="tablaTarifasPrincipalTarifas"
@@ -249,7 +251,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Unidad de medida" width="60">
+                                    <p:column headerText="Unidad de medida" width="60" style="background-color: #{listaRecursos.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -275,7 +277,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Precio unitario" width="150">
+                                    <p:column headerText="Precio unitario" width="150" style="background-color: #{listaRecursos.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <p:inputNumber style="font-size: 0.9em;" readonly="true"
@@ -288,7 +290,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Cantidad" width="60">
+                                    <p:column headerText="Cantidad" width="60" style="background-color: #{listaRecursos.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -301,7 +303,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Valor total:" width="150">
+                                    <p:column headerText="Valor total:" width="150" style="background-color: #{listaRecursos.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <p:inputNumber style="font-size: 0.9em;" readonly="true"
@@ -314,7 +316,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Observación:" width="150">
+                                    <p:column headerText="Observación:" width="150" style="background-color: #{listaRecursos.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -406,7 +408,7 @@
                                      header="Costos Tecnologia secundaria: ">
 
                                 <p:dataTable id="tablaTarifasSecundariaTarifas"
-                                             value="#{alternativasStaFinalView.dataDetalle2}"
+                                             value="#{alternativasStaFinalView.dataDetTarifasSecundaria}"
                                              var="listaRecursos2" scrollable="true" resizableColumns="true"
                                              style="margin-bottom:20px" paginator="true" rows="5"
                                              rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
