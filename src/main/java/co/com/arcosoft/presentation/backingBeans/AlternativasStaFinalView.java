@@ -51,11 +51,6 @@ public class AlternativasStaFinalView implements Serializable {
     private List<RecursosTtaguaDTO> recursosTtagua;
 
     private List<ListaRecursosTtaguaDTO> listaRecursosTtagua;
-    private List<String> fields;
-    private Map<String, String> fieldValues = new HashMap<String, String>();
-    private Map<String, Double> salarioValues = new HashMap<String, Double>();
-    private Map<String, Double> prestacionesValues = new HashMap<String, Double>();
-    private Map<String, Double> totalMensualValues = new HashMap<String, Double>();
     private Double calculoAreafinal;
     private InputText txtDistanciaLinderosParaArea;
     private InputText txtDistanciaLinderosParaAreaUnificado;
@@ -24395,18 +24390,19 @@ public class AlternativasStaFinalView implements Serializable {
     }
 
     private void limpiarDatosAnteriores(boolean esSecundaria) {
-        if (esSecundaria) {
-            if (dataDetTarifasSecundaria != null && !dataDetTarifasSecundaria.isEmpty()) {
-                dataDetTarifasSecundaria.clear();
-            }
-            dataDetTarifasSecundaria = null;
+        List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifas = esSecundaria ? dataDetTarifasSecundaria : dataDetTarifasPrimaria;
+
+        if (dataDetTarifas == null) {
+            dataDetTarifas = new ArrayList<>();
         } else {
-            if (dataDetTarifasPrimaria != null && !dataDetTarifasPrimaria.isEmpty()) {
-                dataDetTarifasPrimaria.clear();
-            }
-            dataDetTarifasPrimaria = null;
+            dataDetTarifas.clear();
         }
-        listaRecursosTtagua = null;
+
+        if (esSecundaria) {
+            dataDetTarifasSecundaria = dataDetTarifas;
+        } else {
+            dataDetTarifasPrimaria = dataDetTarifas;
+        }
     }
 
     private Double obtenerValorUnitarioPorTecnologia(String tipoTecnologia, ListaRecursosTtaguaDTO data) {
@@ -24447,66 +24443,54 @@ public class AlternativasStaFinalView implements Serializable {
         }
     }
 
-    private void procesarRecursos(List<ListaRecursosTtaguaDTO> listaRecursos, String tecnologia) {
-        for (ListaRecursosTtaguaDTO data : listaRecursos) {
-            if (dataDetTarifasPrimaria == null) {
-                dataDetTarifasPrimaria = new ArrayList<>();
-            }
+    public void cargarTarifasPorTecnologia(String tecnologia, boolean esSecundaria) throws Exception {
+        Long companiaId = new Long(getCompaniaIdSession());
+        limpiarDatosAnteriores(esSecundaria);
 
-            if ("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso()) ||
-                    "COSTO MEDIO DE INVERSION".equals(data.getTipoRecurso())) {
+        // Cargar datos específicos de la tecnología desde la base de datos
+        List<ListaRecursosTtaguaDTO> listaRecursos = cargarDatosDesdeDB(companiaId, tecnologia);
 
-                TecnologiaTratamientoAguaDetalleDTO dto = new TecnologiaTratamientoAguaDetalleDTO();
-                dto.setTipoRecurso(data.getTipoRecurso());
-                if ("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso())) {
-                    dto.setColorTipoCosto("#eccdf4");
-                } else if ("COSTO MEDIO DE INVERSION".equals(data.getTipoRecurso())) {
-                    dto.setColorTipoCosto("#cdf4de");
-                }
-
-                dto.setDescUnidadMedida(data.getDescUnidadMedida());
-                dto.setCodigoRecurso(data.getCodigo());
-                dto.setRecursosTtaguaId_RecursosTtagua(data.getRecursosTtaguaId());
-                dto.setNombreRecurso(data.getNombre());
-                dto.setObservacion("");
-                dto.setClasificacion(data.getClasificacion());
-
-                Double valorUnitario = obtenerValorUnitarioPorTecnologia(tecnologia, data);
-                dto.setValorUnitario(valorUnitario);
-                dto.setValorTotal(valorUnitario);
-                dataDetTarifasPrimaria.add(dto);
+        if (listaRecursos != null && !listaRecursos.isEmpty()) {
+            if (esSecundaria) {
+                procesarRecursosGenerico(listaRecursos, tecnologia, true);
+            } else {
+                procesarRecursosGenerico(listaRecursos, tecnologia, false);
+                calcularSubtotales();
             }
         }
     }
 
-    private void procesarRecursosTecnologia2(List<ListaRecursosTtaguaDTO> listaRecursos, String tecnologia) {
+    private void procesarRecursosGenerico(List<ListaRecursosTtaguaDTO> listaRecursos, String tecnologia, boolean esSecundaria) {
+        List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifas = esSecundaria ? dataDetTarifasSecundaria : dataDetTarifasPrimaria;
+
+        if (dataDetTarifas == null) {
+            dataDetTarifas = new ArrayList<>();
+            if (esSecundaria) {
+                dataDetTarifasSecundaria = dataDetTarifas;
+            } else {
+                dataDetTarifasPrimaria = dataDetTarifas;
+            }
+        }
 
         for (ListaRecursosTtaguaDTO data : listaRecursos) {
-            if (dataDetTarifasSecundaria == null) {
-                dataDetTarifasSecundaria = new ArrayList<>();
-            }
             if ("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso()) ||
                     "COSTO MEDIO DE INVERSION".equals(data.getTipoRecurso())) {
+
                 TecnologiaTratamientoAguaDetalleDTO dto = new TecnologiaTratamientoAguaDetalleDTO();
                 dto.setTipoRecurso(data.getTipoRecurso());
-
-                if ("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso())) {
-                    dto.setColorTipoCosto("#eccdf4");
-                } else if ("COSTO MEDIO DE INVERSION".equals(data.getTipoRecurso())) {
-                    dto.setColorTipoCosto("#cdf4de");
-                }
-
+                dto.setColorTipoCosto("COSTOS ADMINISTRATIVOS".equals(data.getTipoRecurso()) ? "#eccdf4" : "#cdf4de");
                 dto.setDescUnidadMedida(data.getDescUnidadMedida());
                 dto.setCodigoRecurso(data.getCodigo());
                 dto.setRecursosTtaguaId_RecursosTtagua(data.getRecursosTtaguaId());
                 dto.setNombreRecurso(data.getNombre());
                 dto.setObservacion("");
                 dto.setClasificacion(data.getClasificacion());
+
                 Double valorUnitario = obtenerValorUnitarioPorTecnologia(tecnologia, data);
                 dto.setValorUnitario(valorUnitario);
                 dto.setValorTotal(valorUnitario);
 
-                dataDetTarifasSecundaria.add(dto);
+                dataDetTarifas.add(dto);
             }
         }
     }
@@ -24546,23 +24530,6 @@ public class AlternativasStaFinalView implements Serializable {
         txtSubTotalCostosReposicion.setReadonly(true);
         txtSubTotalCostosTasasAmbiental.setReadonly(true);
         txtTotalCostosTarifa.setReadonly(true);
-    }
-
-    public void cargarTarifasPorTecnologia(String tecnologia, boolean esSecundaria) throws Exception {
-        Long companiaId = new Long(getCompaniaIdSession());
-        limpiarDatosAnteriores(esSecundaria);
-
-        // Cargar datos específicos de la tecnología desde la base de datos
-        List<ListaRecursosTtaguaDTO> listaRecursos = cargarDatosDesdeDB(companiaId, tecnologia);
-
-        if (listaRecursos != null && !listaRecursos.isEmpty()) {
-            if (esSecundaria) {
-                procesarRecursosTecnologia2(listaRecursos, tecnologia);
-            } else {
-                procesarRecursos(listaRecursos, tecnologia);
-                calcularSubtotales();
-            }
-        }
     }
 
     public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasSecundaria() {

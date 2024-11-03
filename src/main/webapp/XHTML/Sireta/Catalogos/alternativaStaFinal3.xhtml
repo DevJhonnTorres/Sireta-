@@ -131,6 +131,7 @@
                                     <p:ajax
                                             process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
                                             listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
+                                            update=":formDialogTarifas"
                                             :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
 
                                     />
@@ -164,7 +165,7 @@
                                                   itemValue="lodos_lactivados"/>
                                     <p:ajax process="@this,txtTipoTecnologia2Tarifas"
                                             listener="#{alternativasStaFinalView.ocultarTecnologiasSecundariasTarifas}"
-                                            update=" "/>
+                                            update=":formDialogTarifas"/>
                                 </p:selectOneMenu>
 
 
