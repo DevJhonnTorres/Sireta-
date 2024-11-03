@@ -603,7 +603,6 @@ public class RecursosTtaguaView implements Serializable {
 			entity.setValorUniHumedal(FacesUtils.checkDouble(txtValorUnitario11));
 			entity.setValorUniLagunaFacultativaBafles(FacesUtils.checkDouble(txtValorUnitario12));
 
-
 			businessDelegator2View.updateRecursosTtagua(entity);
 			FacesUtils.addInfoMessage(ZMessManager.ENTITY_SUCCESFULLYMODIFIED);
 		} catch (Exception e) {

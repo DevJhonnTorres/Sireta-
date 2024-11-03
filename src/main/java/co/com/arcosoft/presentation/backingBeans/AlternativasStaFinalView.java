@@ -49,6 +49,11 @@ public class AlternativasStaFinalView implements Serializable {
     private List<TecnologiaTratamientoAguaDetalleDTO> dataDetalle;
     private TecnologiaTratamientoAguaDetalleDTO selectTecDetalle;
     private List<RecursosTtaguaDTO> recursosTtagua;
+    private double totalAdministracion;
+
+    // Para calcular egresos
+    private List<ListaRecursosCalculadosDTO> recursosCalculadosSecundaria;
+    private List<ListaRecursosCalculadosDTO> recursosCalculadosPrimaria;
 
     private List<ListaRecursosTtaguaDTO> listaRecursosTtagua;
     private Double calculoAreafinal;
@@ -970,6 +975,8 @@ public class AlternativasStaFinalView implements Serializable {
 
     public AlternativasStaFinalView() {
         super();
+        recursosCalculadosSecundaria = new ArrayList<>();
+        recursosCalculadosPrimaria = new ArrayList<>();
     }
 
     public String action_new() {
@@ -24405,39 +24412,37 @@ public class AlternativasStaFinalView implements Serializable {
         }
     }
 
+    // Original method for ListaRecursosTtaguaDTO
     private Double obtenerValorUnitarioPorTecnologia(String tipoTecnologia, ListaRecursosTtaguaDTO data) {
         if (data == null) {
-            return 0.0;
+            return 0.0; // Return a default value if data is null
         }
 
         switch (tipoTecnologia) {
             case "uasb_circular":
-                return data.getValoruniuasb().doubleValue();
+                return data.getValoruniuasb() != null ? data.getValoruniuasb().doubleValue() : 0.0;
             case "sedimentador_pri":
-                return data.getValorunisedeprimario().doubleValue();
+                return data.getValorunisedeprimario() != null ? data.getValorunisedeprimario().doubleValue() : 0.0;
             case "laguna_altat":
-                return data.getValorunilaguna().doubleValue();
+                return data.getValorunilaguna() != null ? data.getValorunilaguna().doubleValue() : 0.0;
             case "tanque_sep":
-                return data.getValoruniseptico().doubleValue();
+                return data.getValoruniseptico() != null ? data.getValoruniseptico().doubleValue() : 0.0;
             case "facultiva_Bafles":
-                return data.getValorunilagunafacultativabafles().doubleValue();
-            case "facultiva":
-//                Revisar No Existe en la db
-                return 0.0;
+                return data.getValorunilagunafacultativabafles() != null ? data.getValorunilagunafacultativabafles().doubleValue() : 0.0;
             case "humedal":
-                return data.getValorunihumedal().doubleValue();
+                return data.getValorunihumedal() != null ? data.getValorunihumedal().doubleValue() : 0.0;
             case "filtro_anaero":
-                return data.getValorunianaerobios().doubleValue();
+                return data.getValorunianaerobios() != null ? data.getValorunianaerobios().doubleValue() : 0.0;
             case "Biodigestor":
-                return data.getValorunibiodigestor().doubleValue();
+                return data.getValorunibiodigestor() != null ? data.getValorunibiodigestor().doubleValue() : 0.0;
             case "Colectores_Secun":
-                return data.getValorunicolectores().doubleValue();
+                return data.getValorunicolectores() != null ? data.getValorunicolectores().doubleValue() : 0.0;
             case "Fpercolador":
-                return data.getValorunifpercolador().doubleValue();
+                return data.getValorunifpercolador() != null ? data.getValorunifpercolador().doubleValue() : 0.0;
             case "sedi_secundario":
-                return data.getValorunisedisecunedario().doubleValue();
+                return data.getValorunisedisecunedario() != null ? data.getValorunisedisecunedario().doubleValue() : 0.0;
             case "lodos_lactivados":
-                return data.getValorunilodos().doubleValue();
+                return data.getValorunilodos() != null ? data.getValorunilodos().doubleValue() : 0.0;
             default:
                 return 0.0;
         }
@@ -24532,6 +24537,49 @@ public class AlternativasStaFinalView implements Serializable {
         txtTotalCostosTarifa.setReadonly(true);
     }
 
+    public void calcularTarifas() throws Exception  {
+        if (recursosCalculadosSecundaria == null) {
+            recursosCalculadosSecundaria = new ArrayList<>();
+        }
+        if (recursosCalculadosPrimaria == null) {
+            recursosCalculadosPrimaria = new ArrayList<>();
+        }
+
+
+        String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
+        String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
+
+        if (dataDetTarifasPrimaria != null && !dataDetTarifasPrimaria.isEmpty() && tecnologia1 != null) {
+            recursosCalculadosPrimaria.clear();
+
+            for (TecnologiaTratamientoAguaDetalleDTO recurso : dataDetTarifasPrimaria) {
+                ListaRecursosCalculadosDTO recursoCalculado = new ListaRecursosCalculadosDTO(
+                        recurso.getNombreRecurso(),
+                        recurso.getValorUnitario(),
+                        tecnologia1,
+                        1
+                );
+                recursosCalculadosPrimaria.add(recursoCalculado);
+            }
+        }
+
+        if (dataDetTarifasSecundaria != null && !dataDetTarifasSecundaria.isEmpty() && tecnologia2 != null) {
+            recursosCalculadosSecundaria.clear();
+
+            for (TecnologiaTratamientoAguaDetalleDTO recurso: dataDetTarifasSecundaria) {
+                ListaRecursosCalculadosDTO recursoCalculado = new ListaRecursosCalculadosDTO(
+                        recurso.getNombreRecurso(),
+                        recurso.getValorUnitario(),
+                        tecnologia2,
+                        1
+                );
+                recursosCalculadosSecundaria.add(recursoCalculado);
+            }
+
+        }
+    }
+
+
     public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasSecundaria() {
         return dataDetTarifasSecundaria;
     }
@@ -24593,4 +24641,20 @@ public class AlternativasStaFinalView implements Serializable {
         this.txtTotalCostosTarifa = txtTotalCostosTarifa;
     }
 
+    public double getTotalAdministracion() {
+        return totalAdministracion;
+    }
+
+    public void setTotalAdministracion(double totalAdministracion) {
+        this.totalAdministracion = totalAdministracion;
+    }
+
+    // Getters para las listas calculadas
+    public List<ListaRecursosCalculadosDTO> getRecursosCalculadosSecundaria() {
+        return recursosCalculadosSecundaria;
+    }
+
+    public List<ListaRecursosCalculadosDTO> getRecursosCalculadosPrimaria() {
+        return recursosCalculadosPrimaria;
+    }
 }

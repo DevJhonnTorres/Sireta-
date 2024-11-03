@@ -416,7 +416,7 @@
                                              widgetVar="cellEventos2">
 
 
-                                    <p:column headerText="Nombre" width="250">
+                                    <p:column headerText="Nombre" width="250" style="background-color: #{listaRecursos.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -533,7 +533,6 @@
                                         </p:cellEditor>
                                     </p:column>
 
-
                                 </p:dataTable>
                                 <p:panelGrid id="panelGridSubTotales2Tarifas">
                                     <p:row>
@@ -541,7 +540,77 @@
 
                                     </p:row>
                                 </p:panelGrid>
+
+
+                                <!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
+                                <p:dataTable id="tablaCostoFinalTarifasPrimaria"
+                                             value="#{alternativasStaFinalView.recursosCalculadosPrimaria}"
+                                             var="listaRecursos2" scrollable="true" resizableColumns="true"
+                                             style="margin-bottom:20px" paginator="true" rows="5"
+                                             rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
+                                             widgetVar="cellEventosPrimaria">
+
+                                    <p:column headerText="Nombre" width="250">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.nombreRecurso}" />
+                                    </p:column>
+
+                                    <p:column headerText="Dedicacion" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.dedicacion}" />
+                                    </p:column>
+
+                                    <p:column headerText="Cantidad" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.cantidad}" />
+                                    </p:column>
+
+                                    <p:column headerText="Vr/mes" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrMes}" />
+                                    </p:column>
+
+                                    <p:column headerText="Vr/año" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrAnio}" />
+                                    </p:column>
+                                </p:dataTable>
+
+                                <!-- Tabla para mostrar tarifas calculadas para tecnología Secundaria -->
+                                <p:dataTable id="tablaCostoFinalTarifasSecundaria"
+                                             value="#{alternativasStaFinalView.recursosCalculadosSecundaria}"
+                                             var="listaRecursos2" scrollable="true" resizableColumns="true"
+                                             style="margin-bottom:20px" paginator="true" rows="5"
+                                             rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
+                                             widgetVar="cellEventosPrimaria">
+
+                                    <p:column headerText="Nombre" width="250">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.nombreRecurso}" />
+                                    </p:column>
+
+                                    <p:column headerText="Dedicacion" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.dedicacion}" />
+                                    </p:column>
+
+                                    <p:column headerText="Cantidad" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.cantidad}" />
+                                    </p:column>
+
+                                    <p:column headerText="Vr/mes" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrMes}" />
+                                    </p:column>
+
+                                    <p:column headerText="Vr/año" width="150">
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrAnio}" />
+                                    </p:column>
+                                </p:dataTable>
+
+                                <!-- Botón para calcular tarifas -->
+                                <p:commandButton value="Calcular Tarifas"
+                                                 action="#{alternativasStaFinalView.calcularTarifas}"
+                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
+                                                 process="@this"
+                                                 icon="pi pi-check" style="margin-top:10px;" />
+
+
                             </p:panel>
+
+
 
                         </p:scrollPanel>
                     </p:tab>
