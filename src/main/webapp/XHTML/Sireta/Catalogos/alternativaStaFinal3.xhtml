@@ -7,6 +7,7 @@
 
 
     <ui:define name="content">
+    
         <p:breadCrumb>
             <p:menuitem value="Categories" url="#"/>
             <p:menuitem value="Catálogos" url="#"/>
@@ -77,23 +78,22 @@
 
         <p:dialog id="dialogCalcularTarifas" appendTo="@(body)" draggable="true"
                   closable="true" visible="#{alternativasStaFinalView.showDialog}"
-                  resizable="false" modal="true" width="1200">
+                  resizable="false" modal="true" width="1800">
             <h:form id="formDialogTarifas">
                 <p:messages id="msgTarifas"/>
                 <p:tabView style="margin:1px;" id="tabMapaTarifas"
                            activeIndex="#{alternativasStaFinalView.activeTapIndex}">
 
                     <p:tab title="Formulaciones">
-                        <p:panel id="panelTarifas"
+                    <div class="card">
+        <h5>BIENVENIDO</h5>
+<p:accordionPanel multiple="true" widgetVar="multiple" scrollIntoView="center" style="max-height: 500px; overflow-y: auto;">
+            <p:tab title="SELECCIONA TU TECNOLOGIA">
+                 <p:panel id="panelTarifas"
                                  header="Calculo de tarifas por tecnología de tratamiento de agua">
 
                             <h:panelGrid columns="2">
-                                <h:outputLabel for="txtDBO" value="Ingresar el DBO:"/>
-                                <p:inputText id="txtDBO" value=""/>
-
-                                <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:"/>
-                                <p:inputText id="txtSST" value=""/>
-
+                               
                                 <h:outputText for="txtPrimarioOsecunTarifas"
                                               value=" Tipo de solución:"/>
                                 <p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
@@ -167,6 +167,7 @@
                                             listener="#{alternativasStaFinalView.ocultarTecnologiasSecundariasTarifas}"
                                             update=":formDialogTarifas"/>
                                 </p:selectOneMenu>
+                                 
 
 
                                 <p:inputText style="visibility:hidden"
@@ -175,15 +176,45 @@
                                 </p:inputText>
 
                             </h:panelGrid>
+                            
+                            
 
                         </p:panel>
 
                         <p:panel id="panelInformacion">
 
-                        </p:panel>
-                    </p:tab>
+                       
+                        
+                    </p:panel>
+                      
+    
+            </p:tab>
+            <p:tab title="INGRESA TUS DATOS">
+            
+            <p:panel id="panelCostoFinalTarifas" header="Costo Final Tarifas Primaria">
+    <h:panelGrid id="tablaCostoFinalTarifasPrimaria" columns="2">
+          <h:outputLabel for="txtDBO" value="Ingresar el DBO:"/>
+                                <p:inputText id="txtDBO" value=""/>
 
-                    <p:tab title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
+                                <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:"/>
+                                <p:inputText id="txtSST" value=""/>
+                                 <p:commandButton value="Calcular Tarifas"
+                                                 action="#{alternativasStaFinalView.calcularTarifas}"
+                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
+                                                 process="@this"
+                                                 icon="pi pi-check" style="margin-top:10px;" />
+                                
+                                
+    </h:panelGrid>
+   
+</p:panel>
+            
+                     
+                                
+              
+            </p:tab>
+            <p:tab title="TABLA DE COSTOS">
+                 <p:panel title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
                            id="tabViewCostosTarifas">
                         <p:scrollPanel style=" width: 100%;height: 650px">
                             <p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
@@ -543,7 +574,7 @@
 
 
                                 <!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
-                                <p:dataTable id="tablaCostoFinalTarifasPrimaria"
+                                <p:dataTable id="tablaCostoFinalTarifasPrimarias"
                                              value="#{alternativasStaFinalView.recursosCalculadosPrimaria}"
                                              var="listaRecursos2" scrollable="true" resizableColumns="true"
                                              style="margin-bottom:20px" paginator="true" rows="5"
@@ -600,25 +631,22 @@
                                     </p:column>
                                 </p:dataTable>
 
-                                <!-- Botón para calcular tarifas -->
-                                <p:commandButton value="Calcular Tarifas"
-                                                 action="#{alternativasStaFinalView.calcularTarifas}"
-                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
-                                                 process="@this"
-                                                 icon="pi pi-check" style="margin-top:10px;" />
-
+                              
 
                             </p:panel>
+                            </p:scrollPanel>
+</p:panel>
 
-
-
-                        </p:scrollPanel>
-                    </p:tab>
-
-                </p:tabView>
-            </h:form>
-        </p:dialog>
-
-
-    </ui:define>
+</p:tab>
+</p:accordionPanel>
+     </div>
+     </p:tab>
+     </p:tabView>
+     </h:form>
+     </p:dialog>
+     </ui:define>
 </ui:composition>
+
+
+                       
+                    
