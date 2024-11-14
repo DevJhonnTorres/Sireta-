@@ -24657,4 +24657,22 @@ public class AlternativasStaFinalView implements Serializable {
     public List<ListaRecursosCalculadosDTO> getRecursosCalculadosPrimaria() {
         return recursosCalculadosPrimaria;
     }
-}
+    public class TabBean implements Serializable {
+
+        private boolean mostrarTab = false;
+
+        // Método para mostrar el tab
+        public void mostrarTab() {
+            this.mostrarTab = true;
+        }
+
+        // Getter para la visibilidad del tab
+        public boolean isMostrarTab() {
+            return mostrarTab;
+        }
+
+        // Setter para la visibilidad del tab (opcional)
+        public void setMostrarTab(boolean mostrarTab) {
+            this.mostrarTab = mostrarTab;
+        }
+}}
