@@ -28,6 +28,8 @@ import javax.faces.bean.ViewScoped;
 import javax.faces.context.FacesContext;
 import javax.faces.event.ActionEvent;
 import javax.faces.model.SelectItem;
+import javax.inject.Named;
+
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -18406,6 +18408,7 @@ public class AlternativasStaFinalView implements Serializable {
                         valorTotal = (double) Math.round((valorTotal) * 1000) / 1000;
                         entityTecnologiaTratamientoAguaDetalle.setValorTotal(valorTotal);
                     }
+                    
 
                     if (columnaCell.equals("Observacionn")) {
 
@@ -23496,6 +23499,7 @@ public class AlternativasStaFinalView implements Serializable {
 
     }
 
+    
     public void DiasDeBombeoDeAgua() {
         Double c29 = FacesUtils.checkDouble(txtLcolectoresPorcDeLongitudDeExcavacionBajoAgua);
         Double c1 = FacesUtils.checkDouble(txtLcolectoresDistDelPfinalDeRecoleccionASitioDePlanta);
@@ -24023,6 +24027,7 @@ public class AlternativasStaFinalView implements Serializable {
 
     }
 
+    
     /**************** actualizacion 09-10-2024: metodos de ocultar tab ***/
     public String action_calcular_tarifas(ActionEvent evt) {
         selectedAlternativaSta = (AlternativaStaDTO) (evt.getComponent().getAttributes().get("selectedAlternativaSta"));
@@ -24578,6 +24583,27 @@ public class AlternativasStaFinalView implements Serializable {
 
         }
     }
+    
+
+        private ListaRecursosCalculadosDTO recursoSeleccionado;
+
+        // Método para obtener la cantidad del recurso seleccionado
+        public Double getCantidadRecursoSeleccionado() {
+            if (recursoSeleccionado != null) {
+                return recursoSeleccionado.getCantidad();
+            }
+            return 0.0; // Valor predeterminado si no hay recurso seleccionado
+        }
+
+        // Getter y Setter del recurso seleccionado
+        public ListaRecursosCalculadosDTO getRecursoSeleccionado() {
+            return recursoSeleccionado;
+        }
+
+        public void setRecursoSeleccionado(ListaRecursosCalculadosDTO recursoSeleccionado) {
+            this.recursoSeleccionado = recursoSeleccionado;
+        }
+    
 
 
     public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasSecundaria() {
@@ -24632,6 +24658,61 @@ public class AlternativasStaFinalView implements Serializable {
     public void setTxtSubTotalCostosTasasAmbiental(InputNumber txtSubTotalCostosTasasAmbiental) {
         this.txtSubTotalCostosTasasAmbiental = txtSubTotalCostosTasasAmbiental;
     }
+    private double dbo;
+    private double sst;
+    private double consumo;
+    private double subTotalCostosTasasAmbiental;
+
+    // Getters y Setters
+    public double getDbo() {
+        return dbo;
+    }
+
+    public void setDbo(double dbo) {
+        this.dbo = dbo;
+    }
+
+    public double getSst() {
+        return sst;
+    }
+
+    public void setSst(double sst) {
+        this.sst = sst;
+    }
+
+    public double getConsumo() {
+        return consumo;
+    }
+
+    public void setConsumo(double consumo) {
+        this.consumo = consumo;
+    }
+
+    public double getSubTotalCostosTasasAmbiental() {
+        return subTotalCostosTasasAmbiental;
+    }
+
+    public void setSubTotalCostosTasasAmbiental(double subTotalCostosTasasAmbiental) {
+        this.subTotalCostosTasasAmbiental = subTotalCostosTasasAmbiental;
+    }
+
+    // Métodos
+    public void calcularTarifasA() {
+        // Lógica para calcular tarifas
+        subTotalCostosTasasAmbiental = (dbo * 205.17 + sst * 87.73) / (consumo != 0 ? consumo : 1);
+    }
+    public void actualizarSubTotalTasasAmbiental() {
+        calcularTarifasA(); // Primero calcula el valor
+        txtSubTotalCostosTasasAmbiental.setValue(subTotalCostosTasasAmbiental); // Actualiza el campo con el nuevo valor
+        txtSubTotalCostosTasasAmbiental.setReadonly(true); // Hacer que sea de solo lectura
+    }
+    public void onCalcularTarifasButtonClick() {
+        actualizarSubTotalTasasAmbiental();
+    }
+
+    public void buscarDatos() {
+        // Lógica para buscar datos
+    }
 
     public InputNumber getTxtTotalCostosTarifa() {
         return txtTotalCostosTarifa;
@@ -24657,22 +24738,5 @@ public class AlternativasStaFinalView implements Serializable {
     public List<ListaRecursosCalculadosDTO> getRecursosCalculadosPrimaria() {
         return recursosCalculadosPrimaria;
     }
-    public class TabBean implements Serializable {
-
-        private boolean mostrarTab = false;
-
-        // Método para mostrar el tab
-        public void mostrarTab() {
-            this.mostrarTab = true;
-        }
-
-        // Getter para la visibilidad del tab
-        public boolean isMostrarTab() {
-            return mostrarTab;
-        }
-
-        // Setter para la visibilidad del tab (opcional)
-        public void setMostrarTab(boolean mostrarTab) {
-            this.mostrarTab = mostrarTab;
-        }
-}}
+    
+}

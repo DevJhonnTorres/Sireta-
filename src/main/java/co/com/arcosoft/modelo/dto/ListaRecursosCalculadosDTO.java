@@ -15,6 +15,7 @@ public class ListaRecursosCalculadosDTO {
     private Double dedicacion;
     private Integer numeroSuscriptores = 1500;
     private Double cantidadOriginal;
+	private double valorUnidad;
 
     //Manejar esto de otra forma por categoria
     private static final List<String> EXCEPCIONES = Arrays.asList(
@@ -29,6 +30,7 @@ public class ListaRecursosCalculadosDTO {
         this.cantidadOriginal = cantidadOriginal;
         calcularDedicacion();
         calcularCantidad();
+        calcularPapeleria();
         calcularValores();
     }
 
@@ -116,6 +118,74 @@ public class ListaRecursosCalculadosDTO {
             cantidad = 1.0;
         }
     }
+    private void calcularPapeleria() {
+        //  recursos específicos para los que se aplica
+        List<String> recursosEspecificos = Arrays.asList("tanque sep", "laat", "uasb", "sed primario");
+        
+        if (recursosEspecificos.contains(nombreRecurso.toLowerCase())) {
+            this.cantidad = numeroSuscriptores.doubleValue(); // Número de suscriptores
+            this.valorUnidad = 50.0; // Valor unidad fijo
+            this.vrMes = this.cantidad * this.valorUnidad; // Valor mensual
+            this.vrAnio = String.valueOf(this.vrMes * 12); // Valor anual
+        }
+    }
+   
+
+    private static final long serialVersionUID = 1L;
+
+    private double dbo = 50; // Valor inicial para DBO
+    private double sst = 30; // Valor inicial para SST
+    private double consumo = 100; // Valor inicial para Consumo
+    private double subTotalCostosTasasAmbiental;
+
+    
+    public void init() {
+        calcularTasaAmbiental();
+    }
+
+    public void calcularTasaAmbiental() {
+        if (consumo != 0) {
+            subTotalCostosTasasAmbiental = ((dbo * 205.17) + 1 + (sst * 87.73)) / consumo;
+        } else {
+            subTotalCostosTasasAmbiental = 0; // Evitar división por cero
+        }
+    }
+
+    // Getters y Setters
+    public double getDbo() {
+        return dbo;
+    }
+
+    public void setDbo(double dbo) {
+        this.dbo = dbo;
+        calcularTasaAmbiental(); // Recalcular al cambiar el valor
+    }
+
+    public double getSst() {
+        return sst;
+    }
+
+    public void setSst(double sst) {
+        this.sst = sst;
+        calcularTasaAmbiental(); // Recalcular al cambiar el valor
+    }
+
+    public double getConsumo() {
+        return consumo;
+    }
+
+    public void setConsumo(double consumo) {
+        this.consumo = consumo;
+        calcularTasaAmbiental(); // Recalcular al cambiar el valor
+    }
+
+    public double getSubTotalCostosTasasAmbiental() {
+        return subTotalCostosTasasAmbiental;
+    }
+
+    public void setSubTotalCostosTasasAmbiental(double subTotalCostosTasasAmbiental) {
+        this.subTotalCostosTasasAmbiental = subTotalCostosTasasAmbiental;
+    }
 
 
     // Getters y Setters
@@ -150,4 +220,7 @@ public class ListaRecursosCalculadosDTO {
     public double getCantidadOriginal() {
         return cantidadOriginal;
     }
+    
 }
+
+

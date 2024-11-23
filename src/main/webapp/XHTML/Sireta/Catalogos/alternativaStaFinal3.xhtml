@@ -89,32 +89,38 @@
                     <p:tab title="Formulaciones">
                     <div class="card">
         <h5>BIENVENIDO</h5>
- <p:accordionPanel multiple="true" widgetVar="multiple" scrollIntoView="center" style="max-height: 450px; overflow-y: auto;">
+ <p:accordionPanel multiple="true" widgetVar="multiple" scrollIntoView="center" style="max-height: 400px; overflow-y: auto;">
             
-             <p:tab title="INGRESA TUS DATOS" >
-            
-            <p:panel id="panelCostoFinalTarifas" header="Costo Final Tarifas Primaria">
-    <h:panelGrid id="tablaCostoFinalTarifasPrimaria" columns="2">
-          <h:outputLabel for="txtDBO" value="Ingresar el DBO:"/>
-                                <p:inputText id="txtDBO" value=""/>
+             <p:tab title="INGRESA TUS DATOS">
+<p:panel id="panelCostoFinalTarifas" header="Costo Final Tarifas Primaria">
+        <h:panelGrid id="tablaCostoFinalTarifasPrimaria" columns="2">
+            <h:outputLabel for="txtDBO" value="Ingresar el Kg DBO:" />
+            <p:inputText id="txtDBO" value="#{tasaAmbientalBean.dbo}">
+                <p:ajax event="blur" update="costoFinal" listener="#{tasaAmbientalBean.calcularTasaAmbiental}" />
+            </p:inputText>
 
-                                <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:"/>
-                                <p:inputText id="txtSST" value=""/>
-                                   <h:outputLabel for="txtExtra" value="Campo adicional:"/>
-                    <p:inputText id="txtExtra" value="" />
-                                
-                                
-                               
+            <h:outputLabel for="txtSST" value="Ingresar la cantidad de Kg SST:" />
+            <p:inputText id="txtSST" value="#{tasaAmbientalBean.sst}">
+                <p:ajax event="blur" update="costoFinal" listener="#{tasaAmbientalBean.calcularTasaAmbiental}" />
+            </p:inputText>
 
-                                
-    </h:panelGrid>
-   
-</p:panel>
-            
-                     
-                                
-              
-            </p:tab>
+            <h:outputLabel for="txtExtra" value="Consumo:" />
+            <p:inputText id="txtExtra" value="#{tasaAmbientalBean.consumo}">
+                <p:ajax event="blur" update="costoFinal" listener="#{tasaAmbientalBean.calcularTasaAmbiental}" />
+            </p:inputText>
+
+            <p:commandButton value="Calcular Costo Ambiental" actionListener="#{tasaAmbientalBean.calcularTasaAmbiental}" update="tablaCostoFinalTarifasPrimaria costoFinal" />
+
+            <h:outputLabel value="Costo Ambiental:" />
+            <h:outputText id="costoFinal" value="#{tasaAmbientalBean.subTotalCostosTasasAmbiental}" />
+
+            <p:message for="txtDBO" />
+            <p:message for="txtSST" />
+            <p:message for="txtExtra" />
+        </h:panelGrid>
+    </p:panel>
+
+</p:tab>
           
             <p:tab title="SELECCIONA TU TECNOLOGIA">
                  <p:panel id="panelTarifas"
@@ -197,11 +203,11 @@
                                 </p:selectOneMenu>
                                  
 <p:commandButton value="Calcular Tarifas"
-                                                 action="#{alternativasStaFinalView.calcularTarifas}"
-                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
-                                                 process="@this"
-                                                 icon="pi pi-check" style="margin-top:10px;" 
-                                                  oncomplete="PF('tab2').show(); PF('tab3').show(); PF('tab1').hide();" />
+                 action="#{alternativasStaFinalView.calcularTarifas}"
+                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
+                 process="@this"
+                 icon="pi pi-check" style="margin-top:10px;" 
+                 oncomplete="PF('tab2').show(); PF('tab3').show(); PF('tab1').hide();" />
 
 
                                 <p:inputText style="visibility:hidden"
@@ -386,7 +392,18 @@
                                                                size="14">
 
                                                 </p:inputNumber>
+                                                                                <p:commandButton id="btn344" icon="pi pi-search"
+                 title="Buscar"
+                 style="margin-top: 5px; display: inline-block;">
+</p:commandButton>
                                             </h:panelGrid>
+           
+
+
+
+
+
+
                                         </p:column>
 
                                         <p:column style="text-align:right">
@@ -397,8 +414,14 @@
                                                                binding="#{alternativasStaFinalView.txtSubTotalCostosInversion}"
                                                                size="14">
                                                 </p:inputNumber>
+															<p:commandButton id="btn314" icon="pi pi-search"
+                 title="Buscar"
+                 style="margin-top: 5px; display: inline-block;">
+</p:commandButton>
 
-                                            </h:panelGrid>
+
+
+														</h:panelGrid>
                                         </p:column>
 
                                         <p:column style="text-align:right">
@@ -409,22 +432,27 @@
                                                                binding="#{alternativasStaFinalView.txtSubTotalCostosReposicion}"
                                                                size="14">
                                                 </p:inputNumber>
-
+                                <p:commandButton id="btn34" icon="pi pi-search"
+                 title="Buscar"
+                 style="margin-top: 5px; display: inline-block;">
+</p:commandButton>
                                             </h:panelGrid>
                                         </p:column>
+                                        <p:commandButton value="Calcular Tarifas" icon="ui-icon-calculator" actionListener="#{tuBean.onCalcularTarifasButtonClick}" update="txtSubTotalCostosTasasAmbiental" />
+
 
 
                                         <p:column style="text-align:right">
-                                            <h:panelGrid columns="1">
-                                                <p:outputLabel value="SubTotal Costos Tasa Ambiental"></p:outputLabel>
-                                                <p:inputNumber id="txtSubTotalCostosTasasAmbiental" disabled="false"
-                                                               style="font-size: 0.9em; " required="false"
-                                                               binding="#{alternativasStaFinalView.txtSubTotalCostosTasasAmbiental}"
-                                                               size="14">
-                                                </p:inputNumber>
+                                               <h:panelGrid columns="1">
+                                                         <p:outputLabel value="SubTotal Costos Tasa Ambiental" />
+                    <p:inputNumber id="txtSubTotalCostosTasasAmbiental" disabled="true"
+                                   style="font-size: 0.9em;"
+                                   binding="#{alternativasStaFinalView.txtSubTotalCostosTasasAmbiental}"
+                                   size="14" />
 
-                                            </h:panelGrid>
-                                        </p:column>
+                    <!-- Botón Buscar -->
+                    
+                </h:panelGrid>                                      </p:column>
 
 
                                         <p:column style="text-align:right">
@@ -436,7 +464,10 @@
                                                                binding="#{alternativasStaFinalView.txtTotalCostosTarifa}"
                                                                size="14">
                                                 </p:inputNumber>
-
+                                <p:commandButton id="btn3" icon="pi pi-search"
+                 title="Buscar"
+                 style="margin-top: 5px; display: inline-block;">
+</p:commandButton>
                                             </h:panelGrid>
                                         </p:column>
 
@@ -652,7 +683,7 @@
      </div>
      </p:tab>
      </p:tabView>
-     </h:form>
+     </h:form> 
      </p:dialog>
      </ui:define>
 </ui:composition>
