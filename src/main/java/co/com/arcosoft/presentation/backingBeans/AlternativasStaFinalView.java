@@ -24528,7 +24528,7 @@ public class AlternativasStaFinalView implements Serializable {
             }
         }
 
-        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
+        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos/12/1500);
         txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
         txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
         txtSubTotalCostosTasasAmbiental.setValue(subTotalCostosTasasAmbiental);
@@ -24790,11 +24790,6 @@ public class AlternativasStaFinalView implements Serializable {
                 costoOperacionMantenimientoMedio = 0; // Si no hay consumo, no hay costo medio
             }
         }
-    }
-    public void calcularTodosLosCostos() {
-        calcularTasaAmbiental(); // Calcula el Costo Medio Ambiental
-        calcularCostoInversionMedio(); // Calcula el Costo de Inversión Medio
-        calcularCostoOperacionMantenimientoMedio(); // Calcula el Costo de Operación y Mantenimiento Medio
     }
 
     

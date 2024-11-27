@@ -118,17 +118,7 @@ public class ListaRecursosCalculadosDTO {
             cantidad = 1.0;
         }
     }
-    private void calcularPapeleria() {
-        //  recursos específicos para los que se aplica
-        List<String> recursosEspecificos = Arrays.asList("tanque sep", "laat", "uasb", "sed primario");
-        
-        if (recursosEspecificos.contains(nombreRecurso.toLowerCase())) {
-            this.cantidad = numeroSuscriptores.doubleValue(); // Número de suscriptores
-            this.valorUnidad = 50.0; // Valor unidad fijo
-            this.vrMes = this.cantidad * this.valorUnidad; // Valor mensual
-            this.vrAnio = String.valueOf(this.vrMes * 12); // Valor anual
-        }
-    }
+   
    
 
     private static final long serialVersionUID = 1L;
