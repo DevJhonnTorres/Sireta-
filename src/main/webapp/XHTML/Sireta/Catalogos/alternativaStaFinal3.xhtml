@@ -174,6 +174,13 @@
                                              binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
                                 </p:inputText>
 
+
+                                <!-- Botón para calcular tarifas -->
+                                <p:commandButton value="Calcular Tarifas"
+                                                 action="#{alternativasStaFinalView.calcularTarifas}"
+                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
+                                                 process="@this"
+                                                 icon="pi pi-check" style="margin-top:10px;" />
                             </h:panelGrid>
 
                         </p:panel>
@@ -542,7 +549,10 @@
                                 </p:panelGrid>
 
 
+
+
                                 <!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
+                                <h:outputLabel for="txtDBO" value="Tarifas Primaria"/>
                                 <p:dataTable id="tablaCostoFinalTarifasPrimaria"
                                              value="#{alternativasStaFinalView.recursosCalculadosPrimaria}"
                                              var="listaRecursos2" scrollable="true" resizableColumns="true"
@@ -563,50 +573,56 @@
                                     </p:column>
 
                                     <p:column headerText="Vr/mes" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrMes}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrMes}">
+                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
+                                                             thousandSeparator="." decimalSeparator="," />
+                                        </h:outputText>
                                     </p:column>
 
                                     <p:column headerText="Vr/año" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrAnio}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrAnio}">
+                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
+                                                             thousandSeparator="." decimalSeparator="," />
+                                        </h:outputText>
                                     </p:column>
                                 </p:dataTable>
 
+
+                                <h:outputLabel for="txtDBO" value="Tarifas Secundaria"/>
                                 <!-- Tabla para mostrar tarifas calculadas para tecnología Secundaria -->
                                 <p:dataTable id="tablaCostoFinalTarifasSecundaria"
                                              value="#{alternativasStaFinalView.recursosCalculadosSecundaria}"
-                                             var="listaRecursos2" scrollable="true" resizableColumns="true"
+                                             var="listaRecursos3" scrollable="true" resizableColumns="true"
                                              style="margin-bottom:20px" paginator="true" rows="5"
                                              rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
                                              widgetVar="cellEventosPrimaria">
 
                                     <p:column headerText="Nombre" width="250">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.nombreRecurso}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.nombreRecurso}" />
                                     </p:column>
 
                                     <p:column headerText="Dedicacion" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.dedicacion}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.dedicacion}" />
                                     </p:column>
 
                                     <p:column headerText="Cantidad" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.cantidad}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.cantidad}" />
                                     </p:column>
 
                                     <p:column headerText="Vr/mes" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrMes}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrMes}">
+                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
+                                                             thousandSeparator="." decimalSeparator="," />
+                                        </h:outputText>
                                     </p:column>
 
                                     <p:column headerText="Vr/año" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrAnio}" />
+                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrAnio}">
+                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
+                                                             thousandSeparator="." decimalSeparator="," />
+                                        </h:outputText>
                                     </p:column>
                                 </p:dataTable>
-
-                                <!-- Botón para calcular tarifas -->
-                                <p:commandButton value="Calcular Tarifas"
-                                                 action="#{alternativasStaFinalView.calcularTarifas}"
-                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
-                                                 process="@this"
-                                                 icon="pi pi-check" style="margin-top:10px;" />
-
 
                             </p:panel>
 

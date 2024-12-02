@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+"http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated 13/07/2023 04:34:51 PM by Hibernate Tools 4.0.0 -->
+<hibernate-mapping>
+	<class name="co.com.arcosoft.modelo.Tarifas"
+		table="tarifas_proyectos" >
+        <id name="idTarifa" column="id_tarifa" type="integer">
+            <generator class="identity"/>
+        </id>
+
+        <property name="nombreRecurso" column="nombre_recurso" type="string"/>
+        <property name="descripcion" column="descripcion" type="string"/>
+        <property name="fechaIngreso" column="fecha_ingreso" type="date"/>
+        <property name="usuarioIngreso" column="usuario_ingreso" type="string"/>
+        <property name="cantidad" column="cantidad" type="double"/>
+        <property name="unidadMedida" column="unidad_medida" type="string"/>
+        <property name="valorUnitario" column="valor_unitario" type="double"/>
+        <property name="tipoRecurso" column="tipo_recurso" type="string"/>
+        <property name="proyectoRelacionado" column="proyecto_relacionado" type="string"/>
+
+        <many-to-one name="proyectoId" class="co.com.arcosoft.modelo.Proyecto" column="proyecto_alternativa_sta_id" not-null="true"/>
+
+    </class>
+</hibernate-mapping>

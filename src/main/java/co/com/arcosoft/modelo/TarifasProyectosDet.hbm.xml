@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="co.com.arcosoft.modelo.TarifasProyectosDet" table="tarifas_proyectos_detalles">
+        <id name="nombreRecurso" column="nombre_tecnologia" type="string">
+            <generator class="assigned"/>
+        </id>
+
+        <property name="valorUnitario" column="valor_unitario" type="double"/>
+        <property name="cantidad" column="cantidad" type="double"/>
+        <property name="tipoRecurso" column="tipo_recurso" type="string"/>
+        <property name="vrMes" column="tarifa_mensual" type="double"/>
+        <property name="vrAnio" column="tarifa_anual" type="double"/>
+        <property name="caudalValor" column="caudal_valor" type="double"/>
+        <property name="dedicacion" column="dedicacion" type="double"/>
+        <property name="numeroSuscriptores" column="numero_suscriptores" type="integer"/>
+        <property name="cantidadOriginal" column="cantidad_original" type="double"/>
+        <property name="costoPorKgDBO" column="costo_por_kg_dbo" type="double"/>
+        <property name="costoPorKgSST" column="costo_por_kg_sst" type="double"/>
+
+        <many-to-one name="idTarifa" class="co.com.arcosoft.modelo.Tarifas" column="id_tarifa" not-null="true"/>
+    </class>
+</hibernate-mapping>
