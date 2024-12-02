@@ -20,6 +20,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import co.com.arcosoft.utilities.CalculoRecursosService;
 
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -52,8 +53,8 @@ public class AlternativasStaFinalView implements Serializable {
     private double totalAdministracion;
 
     // Para calcular egresos
-    private List<ListaRecursosCalculadosDTO> recursosCalculadosSecundaria;
-    private List<ListaRecursosCalculadosDTO> recursosCalculadosPrimaria;
+    private List<TarifasProyectosDetDTO> recursosCalculadosSecundaria;
+    private List<TarifasProyectosDetDTO> recursosCalculadosPrimaria;
 
     private List<ListaRecursosTtaguaDTO> listaRecursosTtagua;
     private Double calculoAreafinal;
@@ -24545,37 +24546,19 @@ public class AlternativasStaFinalView implements Serializable {
             recursosCalculadosPrimaria = new ArrayList<>();
         }
 
-
         String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
         String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
 
-        if (dataDetTarifasPrimaria != null && !dataDetTarifasPrimaria.isEmpty() && tecnologia1 != null) {
-            recursosCalculadosPrimaria.clear();
+        CalculoRecursosService calculoTarifasService = new CalculoRecursosService();
 
-            for (TecnologiaTratamientoAguaDetalleDTO recurso : dataDetTarifasPrimaria) {
-                ListaRecursosCalculadosDTO recursoCalculado = new ListaRecursosCalculadosDTO(
-                        recurso.getNombreRecurso(),
-                        recurso.getValorUnitario(),
-                        tecnologia1,
-                        1
-                );
-                recursosCalculadosPrimaria.add(recursoCalculado);
-            }
+        // Cálculo de recursos primarios
+        if (dataDetTarifasPrimaria != null && tecnologia1 != null) {
+            recursosCalculadosPrimaria = calculoTarifasService.calcularRecursos(dataDetTarifasPrimaria, tecnologia1);
         }
 
-        if (dataDetTarifasSecundaria != null && !dataDetTarifasSecundaria.isEmpty() && tecnologia2 != null) {
-            recursosCalculadosSecundaria.clear();
-
-            for (TecnologiaTratamientoAguaDetalleDTO recurso: dataDetTarifasSecundaria) {
-                ListaRecursosCalculadosDTO recursoCalculado = new ListaRecursosCalculadosDTO(
-                        recurso.getNombreRecurso(),
-                        recurso.getValorUnitario(),
-                        tecnologia2,
-                        1
-                );
-                recursosCalculadosSecundaria.add(recursoCalculado);
-            }
-
+        // Cálculo de recursos secundarios
+        if (dataDetTarifasSecundaria != null && tecnologia2 != null) {
+            recursosCalculadosSecundaria = calculoTarifasService.calcularRecursos(dataDetTarifasSecundaria, tecnologia2);
         }
     }
 
@@ -24650,11 +24633,11 @@ public class AlternativasStaFinalView implements Serializable {
     }
 
     // Getters para las listas calculadas
-    public List<ListaRecursosCalculadosDTO> getRecursosCalculadosSecundaria() {
+    public List<TarifasProyectosDetDTO> getRecursosCalculadosSecundaria() {
         return recursosCalculadosSecundaria;
     }
 
-    public List<ListaRecursosCalculadosDTO> getRecursosCalculadosPrimaria() {
+    public List<TarifasProyectosDetDTO> getRecursosCalculadosPrimaria() {
         return recursosCalculadosPrimaria;
     }
 }

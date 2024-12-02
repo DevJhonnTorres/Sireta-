@@ -1282,9 +1282,6 @@ public class AlternativaSta  implements java.io.Serializable {
 		this.caudalMaximoMensual = caudalMaximoMensual;
 	}
 
-	
-	
-	
 }
 
 
