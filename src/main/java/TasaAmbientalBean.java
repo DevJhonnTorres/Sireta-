@@ -17,6 +17,9 @@ public class TasaAmbientalBean implements Serializable {
     private double costoInversionMedio;
     private double costoOperacionMantenimientoMedio;
 
+    private double subTotalCostosAdministrativos = 0; // Nuevo atributo
+    private double totalCostosTarifa; // Atributo para el total
+
     public TasaAmbientalBean() {
     }
 
@@ -28,6 +31,7 @@ public class TasaAmbientalBean implements Serializable {
     public void setDbo(double dbo) {
         this.dbo = dbo;
         calcularTasaAmbiental();
+        calcularTotalCostosTarifa();
     }
 
     public double getSst() {
@@ -37,6 +41,7 @@ public class TasaAmbientalBean implements Serializable {
     public void setSst(double sst) {
         this.sst = sst;
         calcularTasaAmbiental();
+        calcularTotalCostosTarifa();
     }
 
     public double getConsumo() {
@@ -45,6 +50,10 @@ public class TasaAmbientalBean implements Serializable {
 
     public void setConsumo(double consumo) {
         this.consumo = consumo;
+        calcularTasaAmbiental();
+        calcularCostoInversionMedio();
+        calcularCostoOperacionMantenimientoMedio();
+        calcularTotalCostosTarifa();
     }
 
     public double getCostoInversion() {
@@ -53,6 +62,8 @@ public class TasaAmbientalBean implements Serializable {
 
     public void setCostoInversion(double costoInversion) {
         this.costoInversion = costoInversion;
+        calcularCostoInversionMedio();
+        calcularTotalCostosTarifa();
     }
 
     public double getCostoOperacionMantenimiento() {
@@ -61,6 +72,8 @@ public class TasaAmbientalBean implements Serializable {
 
     public void setCostoOperacionMantenimiento(double costoOperacionMantenimiento) {
         this.costoOperacionMantenimiento = costoOperacionMantenimiento;
+        calcularCostoOperacionMantenimientoMedio();
+        calcularTotalCostosTarifa();
     }
 
     public double getSubTotalCostosTasasAmbiental() {
@@ -75,32 +88,53 @@ public class TasaAmbientalBean implements Serializable {
         return costoOperacionMantenimientoMedio;
     }
 
+    public double getSubTotalCostosAdministrativos() {
+        return subTotalCostosAdministrativos;
+    }
+
+    public void setSubTotalCostosAdministrativos(double subTotalCostosAdministrativos) {
+        this.subTotalCostosAdministrativos = subTotalCostosAdministrativos;
+        calcularTotalCostosTarifa();
+    }
+
+    public double getTotalCostosTarifa() {
+        return totalCostosTarifa;
+    }
+
     // Métodos de cálculo
 
     // Cálculo de la Tasa Ambiental
     public void calcularTasaAmbiental() {
-        if (consumo > 0) { // Verifica que el consumo sea positivo
+        if (consumo > 0) {
             subTotalCostosTasasAmbiental = ((dbo * 205.17) + (sst * 87.73)) / consumo;
         } else {
-            subTotalCostosTasasAmbiental = 0; // Si no hay consumo, no hay tasa ambiental
+            subTotalCostosTasasAmbiental = 0;
         }
     }
 
     // Cálculo del Costo Medio de Inversión
     public void calcularCostoInversionMedio() {
-        if (consumo > 0) { // Verifica que el consumo sea positivo
+        if (consumo > 0) {
             costoInversionMedio = costoInversion / consumo;
         } else {
-            costoInversionMedio = 0; // Si no hay consumo, no hay costo medio
+            costoInversionMedio = 0;
         }
     }
 
     // Cálculo del Costo Medio de Operación y Mantenimiento
     public void calcularCostoOperacionMantenimientoMedio() {
-        if (consumo > 0) { // Verifica que el consumo sea positivo
+        if (consumo > 0) {
             costoOperacionMantenimientoMedio = costoOperacionMantenimiento / consumo;
         } else {
-            costoOperacionMantenimientoMedio = 0; // Si no hay consumo, no hay costo medio
+            costoOperacionMantenimientoMedio = 0;
         }
+    }
+
+    // Cálculo del Total de Tarifas
+    public void calcularTotalCostosTarifa() {
+        totalCostosTarifa = subTotalCostosTasasAmbiental 
+                + costoOperacionMantenimientoMedio 
+                + costoInversionMedio 
+                + subTotalCostosAdministrativos;
     }
 }
