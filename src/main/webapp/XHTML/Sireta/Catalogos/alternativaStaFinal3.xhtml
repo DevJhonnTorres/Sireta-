@@ -221,12 +221,12 @@
 												<f:selectItem itemLabel="Tanque septico"
 													itemValue="tanque_sep" />
 
-												<p:ajax
-													process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
-													listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
-													update=":formDialogTarifas"
-													:update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas" />
+												      <p:ajax
+                                            process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
+                                            listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
+                                            :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
 
+                                    />
 											</p:selectOneMenu>
 
 
