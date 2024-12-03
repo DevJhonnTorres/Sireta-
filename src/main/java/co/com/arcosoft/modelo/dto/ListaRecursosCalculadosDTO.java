@@ -30,7 +30,7 @@ public class ListaRecursosCalculadosDTO {
         this.cantidadOriginal = cantidadOriginal;
         calcularDedicacion();
         calcularCantidad();
-        calcularPapeleria();
+      
         calcularValores();
     }
 
