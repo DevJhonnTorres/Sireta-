@@ -10,8 +10,8 @@ public class DriverManagerDataSourceUtils {
 
 	public static DriverManagerDataSource getDatasource() {
 		datasource = new DriverManagerDataSource();
-		datasource.setUsername("arcosoft");
-		datasource.setPassword("arcosoft");
+		datasource.setUsername("root");
+		datasource.setPassword("ascent");
 		datasource.setUrl("jdbc:mariadb://localhost:3306/bdsireta");
 		datasource.setDriverClassName("org.mariadb.jdbc.Driver");
 		return datasource;

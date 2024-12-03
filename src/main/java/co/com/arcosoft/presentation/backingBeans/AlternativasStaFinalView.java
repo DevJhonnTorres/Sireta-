@@ -34,6 +34,8 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.*;
 
 /**
@@ -52,10 +54,15 @@ public class AlternativasStaFinalView implements Serializable {
     private List<RecursosTtaguaDTO> recursosTtagua;
     private double totalAdministracion;
 
+    private String descripcion1;
+    private String descripcion2;
+    private boolean mostrarDescripciones;
     // Para calcular egresos
     private List<TarifasProyectosDetDTO> recursosCalculadosSecundaria;
     private List<TarifasProyectosDetDTO> recursosCalculadosPrimaria;
 
+    private Tarifas entityTarifa;
+    private TarifasProyectosDet entityTarifaDet;
     private List<ListaRecursosTtaguaDTO> listaRecursosTtagua;
     private Double calculoAreafinal;
     private InputText txtDistanciaLinderosParaArea;
@@ -24101,21 +24108,18 @@ public class AlternativasStaFinalView implements Serializable {
 
         if (priamrioSecun.equals("Primaria")) {
             txtTipoTecnologiaTarifas.setDisabled(false);
-
             txtTipoTecnologia2Tarifas.setValue(null);
             txtTipoTecnologia2Tarifas.setDisabled(true);
-
             disable_facultiva = "true";
             disable_filtroAnaero = "true";
             disable_humedal = "true";
             activeTapIndex = 0;
+            setMostrarDescripciones(false);
 
         } else {
-
             txtTipoTecnologiaTarifas.setDisabled(false);
-
             txtTipoTecnologia2Tarifas.setDisabled(false);
-
+            setMostrarDescripciones(true);
         }
 
         ocultarTecnologiasTarifas();
@@ -24390,10 +24394,12 @@ public class AlternativasStaFinalView implements Serializable {
     public void cargarTarifas(String tecnologia, String tecnologia2) throws Exception {
         if (tecnologia != null) {
             cargarTarifasPorTecnologia(tecnologia, false);
+//            setMostrarDescripciones(false);
         }
         if (tecnologia2 != null)
         {
             cargarTarifasPorTecnologia(tecnologia2,true);
+//            setMostrarDescripciones(true);
         }
     }
 
@@ -24538,6 +24544,81 @@ public class AlternativasStaFinalView implements Serializable {
         txtTotalCostosTarifa.setReadonly(true);
     }
 
+    private void guardarDetalleTarifa(TarifasProyectosDetDTO recurso, Tarifas tarifa, String tipo) throws Exception {
+        try {
+            TarifasProyectosDet detalle = new TarifasProyectosDet();
+            detalle.setIdTarifa(null);
+            detalle.setIdTarifa(tarifa);
+            detalle.setNombreRecurso(recurso.getNombreRecurso());
+            detalle.setDedicacion(recurso.getDedicacion());
+            detalle.setNumeroSuscriptores(recurso.getNumeroSuscriptores());
+            detalle.setVrAnio(recurso.getVrAnio());
+            detalle.setValorUnitario(recurso.getValorUnitario());
+            detalle.setVrMes(recurso.getVrMes());
+            detalle.setCantidad(recurso.getCantidad());
+            detalle.setCaudalValor(recurso.getCaudalValor());
+            detalle.setTipoRecurso(tipo);
+
+            businessDelegator2View.saveTarifasProyectosDet(detalle);
+        } catch (Exception e) {
+            System.err.println("Error al guardar detalle de tarifa: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    private void guardarTarifa(String tecnologia, String tipo, String descripcion) throws Exception {
+        Tarifas entityTarifa = new Tarifas();
+        entityTarifa.setIdTarifa(null);
+        entityTarifa.setNombreRecurso(entity.getNombre());
+        entityTarifa.setUsuarioIngreso("Juan");
+        entityTarifa.setDescripcion(descripcion);
+
+        LocalDateTime now = LocalDateTime.now();
+        Date date = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
+        entityTarifa.setFechaIngreso(date);
+
+        entityTarifa.setTipoTecnologia(tecnologia);
+        entityTarifa.setAlternativaStaId(entity);
+
+        businessDelegator2View.saveTarifas(entityTarifa);
+
+        if ("Primaria".equals(tipo) && recursosCalculadosPrimaria != null && !recursosCalculadosPrimaria.isEmpty()) {
+            for (TarifasProyectosDetDTO recurso : recursosCalculadosPrimaria) {
+                guardarDetalleTarifa(recurso, entityTarifa, "Primaria");
+            }
+        }
+
+        if ("Secundaria".equals(tipo) && recursosCalculadosSecundaria != null && !recursosCalculadosSecundaria.isEmpty()) {
+            for (TarifasProyectosDetDTO recurso : recursosCalculadosSecundaria) {
+                guardarDetalleTarifa(recurso, entityTarifa, "Secundaria");
+            }
+        }
+    }
+
+    public String guardarTarifas() throws Exception {
+        try {
+            String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
+            String tecnologia2 = FacesUtils.checkString(txtTipoTecnologia2Tarifas);
+
+            if (tecnologia1 != null && !tecnologia1.isEmpty()) {
+                guardarTarifa(tecnologia1, "Primaria", descripcion1);
+            }
+
+            if (tecnologia2 != null && !tecnologia2.isEmpty()) {
+                guardarTarifa(tecnologia2, "Secundaria", descripcion2);
+            }
+
+            FacesUtils.addInfoMessage(ZMessManager.ENTITY_SUCCESFULLYSAVED);
+        } catch (Exception e) {
+            System.err.println("Error al guardar las tarifas: " + e.getMessage());
+            FacesUtils.addErrorMessage(e.getMessage());
+            throw e;
+        }
+
+        return "";
+    }
+
+
     public void calcularTarifas() throws Exception  {
         if (recursosCalculadosSecundaria == null) {
             recursosCalculadosSecundaria = new ArrayList<>();
@@ -24551,15 +24632,14 @@ public class AlternativasStaFinalView implements Serializable {
 
         CalculoRecursosService calculoTarifasService = new CalculoRecursosService();
 
-        // Cálculo de recursos primarios
         if (dataDetTarifasPrimaria != null && tecnologia1 != null) {
             recursosCalculadosPrimaria = calculoTarifasService.calcularRecursos(dataDetTarifasPrimaria, tecnologia1);
         }
 
-        // Cálculo de recursos secundarios
         if (dataDetTarifasSecundaria != null && tecnologia2 != null) {
             recursosCalculadosSecundaria = calculoTarifasService.calcularRecursos(dataDetTarifasSecundaria, tecnologia2);
         }
+
     }
 
 
@@ -24632,12 +24712,35 @@ public class AlternativasStaFinalView implements Serializable {
         this.totalAdministracion = totalAdministracion;
     }
 
-    // Getters para las listas calculadas
     public List<TarifasProyectosDetDTO> getRecursosCalculadosSecundaria() {
         return recursosCalculadosSecundaria;
     }
 
     public List<TarifasProyectosDetDTO> getRecursosCalculadosPrimaria() {
         return recursosCalculadosPrimaria;
+    }
+
+    public String getDescripcion1() {
+        return descripcion1;
+    }
+
+    public void setDescripcion1(String descripcion1) {
+        this.descripcion1 = descripcion1;
+    }
+
+    public String getDescripcion2() {
+        return descripcion2;
+    }
+
+    public void setDescripcion2(String descripcion2) {
+        this.descripcion2 = descripcion2;
+    }
+
+    public boolean isMostrarDescripciones() {
+        return mostrarDescripciones;
+    }
+
+    public void setMostrarDescripciones(boolean mostrarDescripciones) {
+        this.mostrarDescripciones = mostrarDescripciones;
     }
 }

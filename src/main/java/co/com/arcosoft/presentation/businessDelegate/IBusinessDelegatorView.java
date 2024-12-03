@@ -90,9 +90,6 @@ import co.com.arcosoft.modelo.informes.dto.interfaceManagerExpRegistrosMODTO;
  *
  */
 public interface IBusinessDelegatorView {
-
-	 
-
 	public List<AlternativaBeneficios> getAlternativaBeneficios() throws Exception;
 
 	public void saveAlternativaBeneficios(AlternativaBeneficios entity) throws Exception;

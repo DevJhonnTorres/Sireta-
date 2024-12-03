@@ -3,7 +3,7 @@
         "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
     <class name="co.com.arcosoft.modelo.TarifasProyectosDet" table="tarifas_proyectos_detalles">
-        <id name="nombreRecurso" column="nombre_tecnologia" type="string">
+        <id name="nombreRecurso" column="nombre_recurso" type="string">
             <generator class="assigned"/>
         </id>
 

@@ -1,6 +1,6 @@
 package co.com.arcosoft.modelo.control;
 
-import co.com.arcosoft.dataaccess.dao.IRecursosCalculadosDAO;
+import co.com.arcosoft.dataaccess.dao.ITarifasProyectosDetDAO;
 import co.com.arcosoft.exceptions.ZMessManager;
 import co.com.arcosoft.modelo.TarifasProyectosDet;
 import co.com.arcosoft.utilities.Utilities;
@@ -22,7 +22,7 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
     private static final Logger log = LoggerFactory.getLogger(TarifasProyectosDetLogic.class);
 
     @Autowired
-    private IRecursosCalculadosDAO recursosCalculadosDAO;
+    private ITarifasProyectosDetDAO recursosCalculadosDAO;
 
     @Transactional(readOnly = true)
     public List<TarifasProyectosDet> getRecursosCalculados() throws Exception {

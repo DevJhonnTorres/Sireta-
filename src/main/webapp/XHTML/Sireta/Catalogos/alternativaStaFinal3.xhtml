@@ -107,7 +107,7 @@
 
                                     <p:ajax process="@this, txtPrimarioOsecunTarifas"
                                             listener="#{alternativasStaFinalView.primario_secun_tarifas}"
-                                            update="txtTipoTecnologiaTarifas,txtTipoTecnologia2Tarifas"/>
+                                            update="txtTipoTecnologiaTarifas,txtTipoTecnologia2Tarifas,panelGuardarTarifas"/>
                                 </p:selectOneMenu>
 
 
@@ -131,7 +131,7 @@
                                     <p:ajax
                                             process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
                                             listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
-                                            update=":formDialogTarifas"
+                                            update=":formDialogTarifas panelGuardarTarifas"
                                             :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
 
                                     />
@@ -180,21 +180,17 @@
                                                  action="#{alternativasStaFinalView.calcularTarifas}"
                                                  update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
                                                  process="@this"
-                                                 icon="pi pi-check" style="margin-top:10px;" />
+                                                 icon="pi pi-check" style="margin-top:10px;margin-bottom:20px;" />
                             </h:panelGrid>
 
                         </p:panel>
 
-                        <p:panel id="panelInformacion">
-
-                        </p:panel>
                     </p:tab>
 
                     <p:tab title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
                            id="tabViewCostosTarifas">
                         <p:scrollPanel style=" width: 100%;height: 650px">
                             <p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
-
                                 <p:dataTable id="tablaTarifasPrincipalTarifas"
                                              value="#{alternativasStaFinalView.dataDetTarifasPrimaria}"
                                              var="listaRecursos" scrollable="true" resizableColumns="true"
@@ -409,7 +405,6 @@
 
                                     </p:row>
                                 </p:panelGrid>
-
                             </p:panel>
 
                             <p:panel id="tabCostosSecundarioTarifas"
@@ -422,8 +417,22 @@
                                              rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
                                              widgetVar="cellEventos2">
 
+                                    <p:column headerText="Tipo Recurso" width="250"
+                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
+                                        <p:cellEditor>
+                                            <f:facet name="output">
+                                                <h:outputText style="font-size: 0.9em;"
+                                                              value="#{listaRecursos2.tipoRecurso}"/>
+                                            </f:facet>
+                                            <f:facet name="input">
+                                                <p:inputText style="font-size: 0.9em;"
+                                                             value="#{listaRecursos2.tipoRecurso}" disabled="true"/>
+                                            </f:facet>
+                                        </p:cellEditor>
+                                    </p:column>
 
-                                    <p:column headerText="Nombre" width="250" style="background-color: #{listaRecursos.colorTipoCosto}">
+                                    <p:column headerText="Nombre" width="250"
+                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -436,7 +445,8 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Codigo" width="50">
+                                    <p:column headerText="Codigo" width="50"
+                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -449,7 +459,8 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="clasificacion" width="150">
+                                    <p:column headerText="clasificacion" width="150"
+                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -462,18 +473,18 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Unidad de medida" width="60">
+                                    <p:column headerText="Unidad de medida" width="60" style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
                                                               value="#{listaRecursos2.descUnidadMedida}"/>
                                             </f:facet>
                                             <f:facet name="input">
-                                                <p:selectOneMenu id="txtDescUnidadMedida2" effect="fade"
+                                                <p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
                                                                  filter="true" filterMatchMode="contains"
                                                                  value="#{listaRecursos2.descUnidadMedida}"
-                                                                 autoWidth="false" style="width: 160; font-size: 0.9em;"
-                                                                 required="false"
+                                                                 autoWidth="false"
+                                                                 style="width: 160; font-size: 0.9em;" required="false"
                                                                  requiredMessage="Seleccione el tipo de unidad de medida">
                                                     <f:selectItem
                                                             itemLabel="Seleccione el tipo de unidad de medida"
@@ -488,7 +499,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Precio unitario" width="150">
+                                    <p:column headerText="Precio unitario" width="150" style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <p:inputNumber style="font-size: 0.9em;" readonly="true"
@@ -501,7 +512,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Cantidad" width="60">
+                                    <p:column headerText="Cantidad" width="60" style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -514,7 +525,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Valor total:" width="150">
+                                    <p:column headerText="Valor total:" width="150" style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <p:inputNumber style="font-size: 0.9em;" readonly="true"
@@ -527,7 +538,7 @@
                                         </p:cellEditor>
                                     </p:column>
 
-                                    <p:column headerText="Observación:" width="150">
+                                    <p:column headerText="Observación:" width="150" style="background-color: #{listaRecursos2.colorTipoCosto}">
                                         <p:cellEditor>
                                             <f:facet name="output">
                                                 <h:outputText style="font-size: 0.9em;"
@@ -540,6 +551,8 @@
                                         </p:cellEditor>
                                     </p:column>
 
+
+
                                 </p:dataTable>
                                 <p:panelGrid id="panelGridSubTotales2Tarifas">
                                     <p:row>
@@ -547,12 +560,11 @@
 
                                     </p:row>
                                 </p:panelGrid>
+                            </p:panel>
 
-
-
-
+                            <p:panel header="Tarifas Tecnologia Primaria">
                                 <!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
-                                <h:outputLabel for="txtDBO" value="Tarifas Primaria"/>
+<!--                            <h:outputLabel for="txtDBO" value="Tarifas Primaria"/>-->
                                 <p:dataTable id="tablaCostoFinalTarifasPrimaria"
                                              value="#{alternativasStaFinalView.recursosCalculadosPrimaria}"
                                              var="listaRecursos2" scrollable="true" resizableColumns="true"
@@ -587,50 +599,66 @@
                                     </p:column>
                                 </p:dataTable>
 
-
-                                <h:outputLabel for="txtDBO" value="Tarifas Secundaria"/>
-                                <!-- Tabla para mostrar tarifas calculadas para tecnología Secundaria -->
-                                <p:dataTable id="tablaCostoFinalTarifasSecundaria"
-                                             value="#{alternativasStaFinalView.recursosCalculadosSecundaria}"
-                                             var="listaRecursos3" scrollable="true" resizableColumns="true"
-                                             style="margin-bottom:20px" paginator="true" rows="5"
-                                             rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
-                                             widgetVar="cellEventosPrimaria">
-
-                                    <p:column headerText="Nombre" width="250">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.nombreRecurso}" />
-                                    </p:column>
-
-                                    <p:column headerText="Dedicacion" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.dedicacion}" />
-                                    </p:column>
-
-                                    <p:column headerText="Cantidad" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.cantidad}" />
-                                    </p:column>
-
-                                    <p:column headerText="Vr/mes" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrMes}">
-                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
-                                                             thousandSeparator="." decimalSeparator="," />
-                                        </h:outputText>
-                                    </p:column>
-
-                                    <p:column headerText="Vr/año" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrAnio}">
-                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
-                                                             thousandSeparator="." decimalSeparator="," />
-                                        </h:outputText>
-                                    </p:column>
-                                </p:dataTable>
-
                             </p:panel>
 
+                            <p:panel header="Tarifas Tecnologia Primaria">
+<!--                                    <h:outputLabel for="txtDBO" value="Tarifas Secundaria"/>-->
+                                    <!-- Tabla para mostrar tarifas calculadas para tecnología Secundaria -->
+                                    <p:dataTable id="tablaCostoFinalTarifasSecundaria"
+                                                 value="#{alternativasStaFinalView.recursosCalculadosSecundaria}"
+                                                 var="listaRecursos3" scrollable="true" resizableColumns="true"
+                                                 style="margin-bottom:20px" paginator="true" rows="5"
+                                                 rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
+                                                 widgetVar="cellEventosPrimaria">
 
+                                        <p:column headerText="Nombre" width="250">
+                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.nombreRecurso}" />
+                                        </p:column>
 
+                                        <p:column headerText="Dedicacion" width="150">
+                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.dedicacion}" />
+                                        </p:column>
+
+                                        <p:column headerText="Cantidad" width="150">
+                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.cantidad}" />
+                                        </p:column>
+
+                                        <p:column headerText="Vr/mes" width="150">
+                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrMes}">
+                                                <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
+                                                                 thousandSeparator="." decimalSeparator="," />
+                                            </h:outputText>
+                                        </p:column>
+
+                                        <p:column headerText="Vr/año" width="150">
+                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrAnio}">
+                                                <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
+                                                                 thousandSeparator="." decimalSeparator="," />
+                                            </h:outputText>
+                                        </p:column>
+                                    </p:dataTable>
+                                </p:panel>
+
+                            <p:panel header="Guardar Tarifas" id="panelGuardarTarifas">
+                                <h:outputLabel for="descripcion1" value="Descripción: " />
+                                <p:inputText id="descripcion1" value="#{alternativasStaFinalView.descripcion1}"
+                                             placeholder="Ingrese una descripción" style="width:100%;margin-top:2px;" />
+
+                                <h:outputLabel style="margin-top:2px;" for="descripcion2" value="Descripcion para segunda tarifa: " rendered="#{alternativasStaFinalView.mostrarDescripciones}"/>
+                                <p:inputText id="descripcion2" value="#{alternativasStaFinalView.descripcion2}" rendered="#{alternativasStaFinalView.mostrarDescripciones}"
+                                             placeholder="Ingrese una descripción" style="width:100%;" />
+
+                                <p:commandButton value="Guardar"
+                                                 action="#{alternativasStaFinalView.guardarTarifas}"
+                                                 update="panelGuardarTarifas tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
+                                                 process="@this descripcion1 descripcion2"
+                                                 icon="pi pi-check"
+                                                 style="margin-top:10px;" />
+                            </p:panel>
                         </p:scrollPanel>
-                    </p:tab>
 
+
+                    </p:tab>
                 </p:tabView>
             </h:form>
         </p:dialog>

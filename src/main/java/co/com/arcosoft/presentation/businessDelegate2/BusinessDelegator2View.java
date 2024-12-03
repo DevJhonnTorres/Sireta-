@@ -5,62 +5,17 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import co.com.arcosoft.modelo.*;
+import co.com.arcosoft.modelo.control.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import co.com.arcosoft.modelo.RecursosTtagua;
-import co.com.arcosoft.modelo.TablaAnalitica;
-import co.com.arcosoft.modelo.TablaAnaliticaDetalle;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAgua;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaAnaerobios;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaColectores;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaDetalle;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaFacultiva;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaFiltroPercolador;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaHumedalartificial;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaLodosActivados;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaSediSecundario;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaSediprima;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaTbiodigestor;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaUasbcircu;
-
-import co.com.arcosoft.modelo.control.IAlternativaBeneficiosLogic;
-import co.com.arcosoft.modelo.control.IAlternativaCostosLogic;
-import co.com.arcosoft.modelo.control.IAlternativaStaLogic;
-import co.com.arcosoft.modelo.control.IAnaLaboratorioLogic;
-import co.com.arcosoft.modelo.control.IAnaLaboratorioVariableLogic;
-
-import co.com.arcosoft.modelo.control.ICiudadLogic;
-import co.com.arcosoft.modelo.control.ICompaniaLogic;
-
-import co.com.arcosoft.modelo.control.ICriterioSeleccionLogic;
-import co.com.arcosoft.modelo.control.IDatAnaLaboratorioDetLogic;
-import co.com.arcosoft.modelo.control.IDatAnaLaboratorioLogic;
-import co.com.arcosoft.modelo.control.IDatAnalisisBeneficiosLogic;
-import co.com.arcosoft.modelo.control.IDatAnalisisCostosLogic;
-import co.com.arcosoft.modelo.control.IDatAnalisisJerarquicoEvalCriterioLogic;
-import co.com.arcosoft.modelo.control.IDatAnalisisJerarquicoSubcriterioLogic;
-import co.com.arcosoft.modelo.control.IInformesLogic;
-import co.com.arcosoft.modelo.control.IRecursosTtaguaLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaAnaerobiosLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaColectoresLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaDetalleLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaFacultivaLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaFiltroPercoladorLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaHumedalartificialLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaLodosActivadosLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaSediSecundarioLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaSediprimaLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaTbiodigestorLogic;
-import co.com.arcosoft.modelo.control.ITecnologiaTratamientoAguaUasbcircuLogic;
-
-import co.com.arcosoft.modelo.control.InformesLogic;
 import co.com.arcosoft.modelo.dto.RecursosTtaguaDTO;
 import co.com.arcosoft.modelo.dto.TecnologiaTratamientoAguaAnaerobiosDTO;
 import co.com.arcosoft.modelo.dto.TecnologiaTratamientoAguaColectoresDTO;
@@ -201,6 +156,12 @@ public class BusinessDelegator2View implements IBusinessDelegator2View {
 	private static final Logger log = LoggerFactory.getLogger(BusinessDelegator2View.class);
 
 	@Autowired
+	private ITarifasLogic tarifasLogic;
+
+    @Autowired
+	private ITarifasProyectosDetLogic tarifasProyectosDetLogic;
+
+	@Autowired
 	private ITecnologiaTratamientoAguaLogic tecnologiaTratamientoAguaLogic;
 	@Autowired
 	private IRecursosTtaguaLogic recursosTtaguaLogic;
@@ -233,6 +194,18 @@ public class BusinessDelegator2View implements IBusinessDelegator2View {
 
 	public List<TecnologiaTratamientoAgua> getTecnologiaTratamientoAgua() throws Exception {
 		return tecnologiaTratamientoAguaLogic.getTecnologiaTratamientoAgua();
+	}
+
+	public List<Tarifas> getTarifas() throws Exception {
+		return tarifasLogic.getTarifas();
+	}
+
+	public void saveTarifas(Tarifas entity) throws Exception {
+		tarifasLogic.saveTarifas(entity);
+	}
+
+	public void saveTarifasProyectosDet(TarifasProyectosDet entity) throws Exception {
+		tarifasProyectosDetLogic.saveRecursosCalculados(entity);
 	}
 
 	public void saveTecnologiaTratamientoAgua(TecnologiaTratamientoAgua entity,

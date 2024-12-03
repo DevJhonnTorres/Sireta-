@@ -88,10 +88,6 @@ public class ProyectoAlternativaSta  implements java.io.Serializable {
     public void setSecuencia(Long secuencia) {
         this.secuencia = secuencia;
     }
-
-
-
-
 }
 
 

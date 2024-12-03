@@ -1,22 +1,33 @@
 package co.com.arcosoft.modelo;
 
-import java.io.Serializable;
 import java.util.Date;
 
 
-public class Tarifas implements Serializable {
-
+public class Tarifas implements java.io.Serializable {
     private Integer idTarifa;
     private String nombreRecurso;
     private String descripcion;
     private Date fechaIngreso;
     private String usuarioIngreso;
     private Double cantidad;
-    private String unidadMedida;
     private Double valorUnitario;
-    private String tipoRecurso;
-    private String proyectoRelacionado;
-    private Proyecto proyectoId;
+    private String tipoTecnologia;
+    private AlternativaSta alternativaStaId;
+
+    public Tarifas() {
+    }
+
+    public Tarifas(Integer idTarifa, String nombreRecurso, String descripcion, Date fechaIngreso, String usuarioIngreso, Double cantidad, Double valorUnitario, String tipoTecnologia, AlternativaSta proyectoId) {
+        this.idTarifa = idTarifa;
+        this.nombreRecurso = nombreRecurso;
+        this.descripcion = descripcion;
+        this.fechaIngreso = fechaIngreso;
+        this.usuarioIngreso = usuarioIngreso;
+        this.cantidad = cantidad;
+        this.valorUnitario = valorUnitario;
+        this.tipoTecnologia = tipoTecnologia;
+        this.alternativaStaId = proyectoId;
+    }
 
     public String getDescripcion() {
         return descripcion;
@@ -66,14 +77,6 @@ public class Tarifas implements Serializable {
         this.cantidad = cantidad;
     }
 
-    public String getUnidadMedida() {
-        return unidadMedida;
-    }
-
-    public void setUnidadMedida(String unidadMedida) {
-        this.unidadMedida = unidadMedida;
-    }
-
     public Double getValorUnitario() {
         return valorUnitario;
     }
@@ -82,28 +85,20 @@ public class Tarifas implements Serializable {
         this.valorUnitario = valorUnitario;
     }
 
-    public String getTipoRecurso() {
-        return tipoRecurso;
+    public String getTipoTecnologia() {
+        return tipoTecnologia;
     }
 
-    public void setTipoRecurso(String tipoRecurso) {
-        this.tipoRecurso = tipoRecurso;
+    public void setTipoTecnologia(String tipoTecnologia) {
+        this.tipoTecnologia = tipoTecnologia;
     }
 
-    public String getProyectoRelacionado() {
-        return proyectoRelacionado;
+    public AlternativaSta getAlternativaStaId() {
+        return alternativaStaId;
     }
 
-    public void setProyectoRelacionado(String proyectoRelacionado) {
-        this.proyectoRelacionado = proyectoRelacionado;
-    }
-
-    public Proyecto getProyectoId() {
-        return proyectoId;
-    }
-
-    public void setProyectoId(Proyecto proyectoId) {
-        this.proyectoId = proyectoId;
+    public void setAlternativaStaId(AlternativaSta proyectoId) {
+        this.alternativaStaId = proyectoId;
     }
 
 }

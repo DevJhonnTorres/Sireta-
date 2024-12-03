@@ -4,24 +4,9 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
- 
-import co.com.arcosoft.modelo.RecursosTtagua;
- 
-import co.com.arcosoft.modelo.TablaAnalitica;
-import co.com.arcosoft.modelo.TablaAnaliticaDetalle;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAgua;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaAnaerobios;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaColectores;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaDetalle;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaFacultiva;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaFiltroPercolador;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaHumedalartificial;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaLodosActivados;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaSediSecundario;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaSediprima;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaTbiodigestor;
-import co.com.arcosoft.modelo.TecnologiaTratamientoAguaUasbcircu;
- 
+
+import co.com.arcosoft.modelo.*;
+
 import co.com.arcosoft.modelo.dto.RecursosTtaguaDTO;
  
 import co.com.arcosoft.modelo.dto.TecnologiaTratamientoAguaAnaerobiosDTO;
@@ -92,6 +77,12 @@ public interface IBusinessDelegator2View {
 	public List<RecursosTtaguaDTO> getDataRecursosTtagua() throws Exception;
 
 	public List<TecnologiaTratamientoAguaDetalle> getTecnologiaTratamientoAguaDetalle() throws Exception;
+
+	public void saveTarifasProyectosDet(TarifasProyectosDet entity) throws Exception;
+
+	public void saveTarifas(Tarifas entity) throws Exception;
+
+	public List<Tarifas> getTarifas() throws Exception;
 
 	public void saveTecnologiaTratamientoAguaDetalle(TecnologiaTratamientoAguaDetalle entity) throws Exception;
 

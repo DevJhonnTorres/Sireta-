@@ -9,17 +9,12 @@
             <generator class="identity"/>
         </id>
 
-        <property name="nombreRecurso" column="nombre_recurso" type="string"/>
+        <property name="nombreRecurso" column="nombre_alternativa" type="string"/>
         <property name="descripcion" column="descripcion" type="string"/>
         <property name="fechaIngreso" column="fecha_ingreso" type="date"/>
         <property name="usuarioIngreso" column="usuario_ingreso" type="string"/>
-        <property name="cantidad" column="cantidad" type="double"/>
-        <property name="unidadMedida" column="unidad_medida" type="string"/>
         <property name="valorUnitario" column="valor_unitario" type="double"/>
-        <property name="tipoRecurso" column="tipo_recurso" type="string"/>
-        <property name="proyectoRelacionado" column="proyecto_relacionado" type="string"/>
-
-        <many-to-one name="proyectoId" class="co.com.arcosoft.modelo.Proyecto" column="proyecto_alternativa_sta_id" not-null="true"/>
-
+        <property name="tipoTecnologia" column="tipo_tecnologia" type="string"/>
+        <many-to-one name="alternativaStaId" class="co.com.arcosoft.modelo.AlternativaSta" column="proyecto_alternativa_sta_id" not-null="true"/>
     </class>
 </hibernate-mapping>
