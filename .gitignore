@@ -9,3 +9,4 @@ src/main/java/co/com/arcosoft/utilities/DriverManagerDataSourceUtils.java
 src/main/java/dataSourceContext.xml
 src/main/java/hibernate.cfg.xml
 src/main/java/log4j.xml
+.classpath
