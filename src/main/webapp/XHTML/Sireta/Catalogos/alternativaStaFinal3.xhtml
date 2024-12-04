@@ -663,6 +663,85 @@
 											<p:panelGrid id="panelGridSubTotales2Tarifas">
 												<p:row>
 
+													<p:column style="text-align:right">
+														<h:panelGrid columns="1">
+															<p:outputLabel
+																value="SubTotal Costos Medios de Administrativos"></p:outputLabel>
+															<p:inputNumber id="txtSubTotalCostosAdministrativos"
+																disabled="false" style="font-size: 0.9em; "
+																required="false"
+																binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
+																size="14">
+
+															</p:inputNumber>
+														</h:panelGrid>
+
+
+
+
+
+
+
+													</p:column>
+
+													<p:column style="text-align:right">
+														<h:panelGrid columns="1">
+															<p:outputLabel
+																value="SubTotal Costos Medios de Inversión"></p:outputLabel>
+															<p:inputNumber id="subTotalCostosInversion2"
+																disabled="false" style="font-size: 0.9em;"
+																value="#{tasaAmbientalBean.costoInversion}" size="14">
+																<p:ajax event="blur"
+																	listener="#{tasaAmbientalBean.calcularTotalCostosTarifa}"
+																	update="totalCostosTarifa" />
+															</p:inputNumber>
+
+
+
+														</h:panelGrid>
+													</p:column>
+
+													<p:column style="text-align:right">
+														<h:panelGrid columns="1">
+															<p:outputLabel
+																value="SubTotal Costos Medios de Operación y Mantenimiento"></p:outputLabel>
+															<p:inputNumber id="subTotalCostosOperacionMantenimiento2"
+																disabled="false" style="font-size: 0.9em;"
+																value="#{tasaAmbientalBean.costoOperacionMantenimiento}"
+																size="14">
+																<p:ajax event="blur"
+																	listener="#{tasaAmbientalBean.calcularTotalCostosTarifa}"
+																	update="totalCostosTarifa" />
+															</p:inputNumber>
+														</h:panelGrid>
+													</p:column>
+
+
+
+													<p:column style="text-align:right">
+														<h:panelGrid columns="1">
+															<p:outputLabel
+																value="SubTotal Costos Medios de Tasa Ambiental"></p:outputLabel>
+															<p:inputNumber id="subTotalCostosTasasAmbiental2"
+																disabled="false" style="font-size: 0.9em;"
+																value="#{tasaAmbientalBean.subTotalCostosTasasAmbiental}"
+																size="14">
+															</p:inputNumber>
+
+														</h:panelGrid>
+													</p:column>
+
+													<p:column style="text-align:right">
+														<h:panelGrid columns="1">
+
+															<p:outputLabel value="Total Tarifas"></p:outputLabel>
+															<p:inputNumber id="totalCostosTarifa2" disabled="false"
+																value="#{tasaAmbientalBean.totalCostosTarifa}"
+																style="font-size: 0.9em;" size="14">
+															</p:inputNumber>
+														</h:panelGrid>
+													</p:column>
+
 
 												</p:row>
 											</p:panelGrid>
@@ -753,5 +832,4 @@
 		</p:dialog>
 	</ui:define>
 </ui:composition>
-
 

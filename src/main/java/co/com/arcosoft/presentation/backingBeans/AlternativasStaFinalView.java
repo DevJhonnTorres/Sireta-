@@ -23684,7 +23684,7 @@ public class AlternativasStaFinalView implements Serializable {
                 ocultarfacultativabafles = "true";
                 ocultarFanaerobio = "false";
 
-                Object[] condicion = {"alternativaStaId", true, alternativaStaIdFinal, "=", "tipoTecnologia", true,
+                Object[] condicion = {"alternativaStaId", true, alternativaStaIdFinal, "=", "tipo", true,
                         "facultiva_Bafles"};
                 List<TecnologiaTratamientoAguaFacultiva> lista = null;
 
