@@ -24912,9 +24912,7 @@ public void cargarTarifasGuardadas() throws Exception {
         this.mostrarDescripciones = mostrarDescripciones;
     }
 
-    @ManagedBean(name = "tasaAmbientalBean")
-    @ViewScoped
-    public class TasaAmbientalBean implements Serializable {
+    public static class TasaAmbientalBean implements Serializable {
         private static final long serialVersionUID = 1L;
 
         private double dbo = 0;
