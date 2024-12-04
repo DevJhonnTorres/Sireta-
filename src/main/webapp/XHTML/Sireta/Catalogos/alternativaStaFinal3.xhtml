@@ -7,10 +7,11 @@
 
 
     <ui:define name="content">
+
         <p:breadCrumb>
-            <p:menuitem value="Categories" url="#"/>
-            <p:menuitem value="Catálogos" url="#"/>
-            <p:menuitem value="Alternativas de selección" url="#"/>
+            <p:menuitem value="Categories" url="#" />
+            <p:menuitem value="Catálogos" url="#" />
+            <p:menuitem value="Alternativas de selección" url="#" />
         </p:breadCrumb>
 
         <h:form id="frm">
@@ -30,18 +31,18 @@
                               style=" font-size: 1em; background-color:#{alternativa.color}; font-weight:bold"
                               sortBy="#{alternativa.estado}">
                         <f:facet name="header">
-                            <h:outputText value="Estado"/>
+                            <h:outputText value="Estado" />
                         </f:facet>
-                        <h:outputText value="#{alternativa.estado}"/>
+                        <h:outputText value="#{alternativa.estado}" />
                     </p:column>
 
                     <p:column filterBy="#{alternativa.nombre}"
                               style=" font-size: 1em; background-color:#{alternativa.color}; font-weight:bold"
                               sortBy="#{alternativa.nombre}">
                         <f:facet name="header">
-                            <h:outputText value="Alternativas"/>
+                            <h:outputText value="Alternativas" />
                         </f:facet>
-                        <h:outputText value="#{alternativa.nombre}"/>
+                        <h:outputText value="#{alternativa.nombre}" />
                     </p:column>
 
 
@@ -49,9 +50,9 @@
                               style=" font-size: 1em; background-color:#{alternativa.color}; font-weight:bold"
                               sortBy="#{alternativa.descripcion}">
                         <f:facet name="header">
-                            <h:outputText value="Descripción"/>
+                            <h:outputText value="Descripción" />
                         </f:facet>
-                        <h:outputText value="#{alternativa.descripcion}"/>
+                        <h:outputText value="#{alternativa.descripcion}" />
                     </p:column>
 
 
@@ -64,7 +65,8 @@
                                              title="Registrar tarifas" value="Calculo tarifas"
                                              actionListener="#{alternativasStaFinalView.action_calcular_tarifas}">
                                 <f:attribute name="selectedAlternativaSta"
-                                             value="#{alternativa}"/>
+                                             value="#{alternativa}"
+                                             oncomplete="PF('tab2').show(); PF('tab3').show(); PF('tab1').hide();" />
                             </p:commandButton>
                         </div>
                     </p:column>
@@ -74,595 +76,727 @@
 
         </h:form>
 
+        <p:dialog id="dialogCalcularTarifas" appendTo="@(body)"
+                  draggable="true" closable="true"
+                  visible="#{alternativasStaFinalView.showDialog}" resizable="false"
+                  modal="true" width="1800" height="600">
 
-        <p:dialog id="dialogCalcularTarifas" appendTo="@(body)" draggable="true"
-                  closable="true" visible="#{alternativasStaFinalView.showDialog}"
-                  resizable="false" modal="true" width="1200">
             <h:form id="formDialogTarifas">
-                <p:messages id="msgTarifas"/>
+                <p:messages id="msgTarifas" />
                 <p:tabView style="margin:1px;" id="tabMapaTarifas"
                            activeIndex="#{alternativasStaFinalView.activeTapIndex}">
 
                     <p:tab title="Formulaciones">
-                        <p:panel id="panelTarifas"
-                                 header="Calculo de tarifas por tecnología de tratamiento de agua">
-
-                            <h:panelGrid columns="2">
-                                <h:outputLabel for="txtDBO" value="Ingresar el DBO:"/>
-                                <p:inputText id="txtDBO" value=""/>
-
-                                <h:outputLabel for="txtSST" value="Ingresar la cantidad de SST:"/>
-                                <p:inputText id="txtSST" value=""/>
-
-                                <h:outputText for="txtPrimarioOsecunTarifas"
-                                              value=" Tipo de solución:"/>
-                                <p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
-                                                 filterMatchMode="contains"
-                                                 binding="#{alternativasStaFinalView.txtPrimarioOsecunTarifas}"
-                                                 required="true"
-                                                 requiredMessage="Seleccioné un tipo de tecnología">
-                                    <f:selectItem itemLabel="Seleccioné ..." itemValue=""/>
-                                    <f:selectItem itemLabel="Primaria" itemValue="Primaria"/>
-                                    <f:selectItem itemLabel="Secundaria" itemValue="Secundaria"/>
-
-                                    <p:ajax process="@this, txtPrimarioOsecunTarifas"
-                                            listener="#{alternativasStaFinalView.primario_secun_tarifas}"
-                                            update="txtTipoTecnologiaTarifas,txtTipoTecnologia2Tarifas,panelGuardarTarifas"/>
-                                </p:selectOneMenu>
-
-
-                                <h:outputText for="txtTipoTecnologiaTarifas"
-                                              value=" Tipo de tecnología primaria:"/>
-                                <p:selectOneMenu id="txtTipoTecnologiaTarifas" filter="true"
-                                                 filterMatchMode="contains"
-                                                 binding="#{alternativasStaFinalView.txtTipoTecnologiaTarifas}"
-                                                 required="true"
-                                                 requiredMessage="Seleccioné un tipo de tecnología">
-                                    <f:selectItem itemLabel="Seleccioné ..." itemValue=""/>
-                                    <f:selectItem itemLabel="Uasb Circular"
-                                                  itemValue="uasb_circular"/>
-                                    <f:selectItem itemLabel="Sedimentador Primario"
-                                                  itemValue="sedimentador_pri"/>
-                                    <f:selectItem itemLabel="Laguna Alta Tasa"
-                                                  itemValue="laguna_altat"/>
-                                    <f:selectItem itemLabel="Tanque septico"
-                                                  itemValue="tanque_sep"/>
-
-                                    <p:ajax
-                                            process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
-                                            listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
-                                            update=":formDialogTarifas panelGuardarTarifas"
-                                            :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
-
-                                    />
-
-                                </p:selectOneMenu>
-
-
-                                <h:outputText for="txtTipoTecnologia2Tarifas"
-                                              value=" Tipo de tecnología secundaria:"/>
-                                <p:selectOneMenu id="txtTipoTecnologia2Tarifas" filter="true"
-                                                 filterMatchMode="contains"
-                                                 binding="#{alternativasStaFinalView.txtTipoTecnologia2Tarifas}"
-                                                 required="false"
-                                                 requiredMessage="Seleccioné un tipo de tecnología">
-                                    <f:selectItem itemLabel="Seleccioné ..." itemValue=""/>
-                                    <f:selectItem itemLabel="Facultiva Bafles"
-                                                  itemValue="facultiva_Bafles"/>
-                                    <f:selectItem itemLabel="Facultiva" itemValue="facultiva"/>
-                                    <f:selectItem itemLabel="Humedal" itemValue="humedal"/>
-                                    <f:selectItem itemLabel="Filtro Anaerobio"
-                                                  itemValue="filtro_anaero"/>
-                                    <f:selectItem itemLabel="Biodigestor"
-                                                  itemValue="Biodigestor"/>
-                                    <f:selectItem itemLabel="Colectores"
-                                                  itemValue="Colectores_Secun"/>
-                                    <f:selectItem itemLabel="Filtro percolador"
-                                                  itemValue="Fpercolador"/>
-                                    <f:selectItem itemLabel="Sedisecunario"
-                                                  itemValue="sedi_secundario"/>
-                                    <f:selectItem itemLabel="Lodos Activados"
-                                                  itemValue="lodos_lactivados"/>
-                                    <p:ajax process="@this,txtTipoTecnologia2Tarifas"
-                                            listener="#{alternativasStaFinalView.ocultarTecnologiasSecundariasTarifas}"
-                                            update=":formDialogTarifas"/>
-                                </p:selectOneMenu>
-
-
-                                <p:inputText style="visibility:hidden"
-                                             id="txtAlternativaStaIdTarifas"
-                                             binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
-                                </p:inputText>
-
-
-                                <!-- Botón para calcular tarifas -->
-                                <p:commandButton value="Calcular Tarifas"
-                                                 action="#{alternativasStaFinalView.calcularTarifas}"
-                                                 update="tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
-                                                 process="@this"
-                                                 icon="pi pi-check" style="margin-top:10px;margin-bottom:20px;" />
-                            </h:panelGrid>
-
-                        </p:panel>
-
-                    </p:tab>
-
-                    <p:tab title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
-                           id="tabViewCostosTarifas">
-                        <p:scrollPanel style=" width: 100%;height: 650px">
-                            <p:panel id="tabCostosTarifas" header="Costos Tecnologia primaria: ">
-                                <p:dataTable id="tablaTarifasPrincipalTarifas"
-                                             value="#{alternativasStaFinalView.dataDetTarifasPrimaria}"
-                                             var="listaRecursos" scrollable="true" resizableColumns="true"
-                                             style="margin-bottom:20px" paginator="true" rows="5"
-                                             rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
-                                             widgetVar="cellEventos">
-
-
-                                    <p:column headerText="Tipo Recurso" width="250"
-                                              style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.tipoRecurso}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.tipoRecurso}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Nombre" width="250"
-                                              style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.nombreRecurso}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.nombreRecurso}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Codigo" width="50"
-                                              style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.codigoRecurso}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.codigoRecurso}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="clasificacion" width="150"
-                                              style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.clasificacion}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.clasificacion}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Unidad de medida" width="60" style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.descUnidadMedida}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
-                                                                 filter="true" filterMatchMode="contains"
-                                                                 value="#{listaRecursos.descUnidadMedida}"
-                                                                 autoWidth="false"
-                                                                 style="width: 160; font-size: 0.9em;" required="false"
-                                                                 requiredMessage="Seleccione el tipo de unidad de medida">
-                                                    <f:selectItem
-                                                            itemLabel="Seleccione el tipo de unidad de medida"
-                                                            itemValue="" noSelectionOption="true"/>
-                                                    <f:selectItem itemLabel="kg" itemValue="kg"/>
-                                                    <f:selectItem itemLabel="m3" itemValue="m3"/>
-                                                    <f:selectItem itemLabel="m2" itemValue="m2"/>
-                                                    <f:selectItem itemLabel="ml" itemValue="ml"/>
-                                                    <f:selectItem itemLabel="un" itemValue="un"/>
-                                                </p:selectOneMenu>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Precio unitario" width="150" style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <p:inputNumber style="font-size: 0.9em;" readonly="true"
-                                                               value="#{listaRecursos.valorUnitario}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.valorUnitario}"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Cantidad" width="60" style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.cantidad}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.cantidad}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Valor total:" width="150" style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <p:inputNumber style="font-size: 0.9em;" readonly="true"
-                                                               value="#{listaRecursos.valorTotal}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.valorTotal}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Observación:" width="150" style="background-color: #{listaRecursos.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos.observacion}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos.observacion}"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-
-                                </p:dataTable>
-                                <p:panelGrid id="panelGridSubTotalesTarifas">
-                                    <p:row>
-
-                                        <p:column style="text-align:right">
-                                            <h:panelGrid columns="1">
-
-                                                <p:outputLabel value="SubTotal Costos Administrativos"></p:outputLabel>
-                                                <p:inputNumber id="txtSubTotalCostosAdministrativos" disabled="false"
-                                                               style="font-size: 0.9em; " required="false"
-                                                               binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
-                                                               size="14">
-
-                                                </p:inputNumber>
-                                            </h:panelGrid>
-                                        </p:column>
-
-                                        <p:column style="text-align:right">
-                                            <h:panelGrid columns="1">
-                                                <p:outputLabel value="SubTotal Costos Inversión"></p:outputLabel>
-                                                <p:inputNumber id="txtSubTotalCostosInversion" disabled="false"
-                                                               style="font-size: 0.9em; " required="false"
-                                                               binding="#{alternativasStaFinalView.txtSubTotalCostosInversion}"
-                                                               size="14">
-                                                </p:inputNumber>
-
-                                            </h:panelGrid>
-                                        </p:column>
-
-                                        <p:column style="text-align:right">
-                                            <h:panelGrid columns="1">
-                                                <p:outputLabel value="SubTotal Costos Reposición"></p:outputLabel>
-                                                <p:inputNumber id="txtSubTotalCostosReposicion" disabled="false"
-                                                               style="font-size: 0.9em; " required="false"
-                                                               binding="#{alternativasStaFinalView.txtSubTotalCostosReposicion}"
-                                                               size="14">
-                                                </p:inputNumber>
-
-                                            </h:panelGrid>
-                                        </p:column>
-
-
-                                        <p:column style="text-align:right">
-                                            <h:panelGrid columns="1">
-                                                <p:outputLabel value="SubTotal Costos Tasa Ambiental"></p:outputLabel>
-                                                <p:inputNumber id="txtSubTotalCostosTasasAmbiental" disabled="false"
-                                                               style="font-size: 0.9em; " required="false"
-                                                               binding="#{alternativasStaFinalView.txtSubTotalCostosTasasAmbiental}"
-                                                               size="14">
-                                                </p:inputNumber>
-
-                                            </h:panelGrid>
-                                        </p:column>
-
-
-                                        <p:column style="text-align:right">
-                                            <h:panelGrid columns="1">
-
-                                                <p:outputLabel value="Total tarifas"></p:outputLabel>
-                                                <p:inputNumber id="txtTotalCostosTarifa" disabled="false"
-                                                               style="font-size: 0.9em; " required="false"
-                                                               binding="#{alternativasStaFinalView.txtTotalCostosTarifa}"
-                                                               size="14">
-                                                </p:inputNumber>
-
-                                            </h:panelGrid>
-                                        </p:column>
-
-
-                                    </p:row>
-                                </p:panelGrid>
-                            </p:panel>
-
-                            <p:panel id="tabCostosSecundarioTarifas"
-                                     header="Costos Tecnologia secundaria: ">
-
-                                <p:dataTable id="tablaTarifasSecundariaTarifas"
-                                             value="#{alternativasStaFinalView.dataDetTarifasSecundaria}"
-                                             var="listaRecursos2" scrollable="true" resizableColumns="true"
-                                             style="margin-bottom:20px" paginator="true" rows="5"
-                                             rowsPerPageTemplate="5,10,15" editable="false" editMode="cell"
-                                             widgetVar="cellEventos2">
-
-                                    <p:column headerText="Tipo Recurso" width="250"
-                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.tipoRecurso}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.tipoRecurso}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Nombre" width="250"
-                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.nombreRecurso}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.nombreRecurso}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Codigo" width="50"
-                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.codigoRecurso}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.codigoRecurso}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="clasificacion" width="150"
-                                              style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.clasificacion}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.clasificacion}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Unidad de medida" width="60" style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.descUnidadMedida}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
-                                                                 filter="true" filterMatchMode="contains"
-                                                                 value="#{listaRecursos2.descUnidadMedida}"
-                                                                 autoWidth="false"
-                                                                 style="width: 160; font-size: 0.9em;" required="false"
-                                                                 requiredMessage="Seleccione el tipo de unidad de medida">
-                                                    <f:selectItem
-                                                            itemLabel="Seleccione el tipo de unidad de medida"
-                                                            itemValue="" noSelectionOption="true"/>
-                                                    <f:selectItem itemLabel="kg" itemValue="kg"/>
-                                                    <f:selectItem itemLabel="m3" itemValue="m3"/>
-                                                    <f:selectItem itemLabel="m2" itemValue="m2"/>
-                                                    <f:selectItem itemLabel="ml" itemValue="ml"/>
-                                                    <f:selectItem itemLabel="un" itemValue="un"/>
-                                                </p:selectOneMenu>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Precio unitario" width="150" style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <p:inputNumber style="font-size: 0.9em;" readonly="true"
-                                                               value="#{listaRecursos2.valorUnitario}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.valorUnitario}"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Cantidad" width="60" style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.cantidad}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.cantidad}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Valor total:" width="150" style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <p:inputNumber style="font-size: 0.9em;" readonly="true"
-                                                               value="#{listaRecursos2.valorTotal}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.valorTotal}" disabled="true"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-                                    <p:column headerText="Observación:" width="150" style="background-color: #{listaRecursos2.colorTipoCosto}">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText style="font-size: 0.9em;"
-                                                              value="#{listaRecursos2.observacion}"/>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText style="font-size: 0.9em;"
-                                                             value="#{listaRecursos2.observacion}"/>
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
-
-
-
-                                </p:dataTable>
-                                <p:panelGrid id="panelGridSubTotales2Tarifas">
-                                    <p:row>
-
-
-                                    </p:row>
-                                </p:panelGrid>
-                            </p:panel>
-
-                            <p:panel header="Tarifas Tecnologia Primaria">
-                                <!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
-<!--                            <h:outputLabel for="txtDBO" value="Tarifas Primaria"/>-->
-                                <p:dataTable id="tablaCostoFinalTarifasPrimaria"
-                                             value="#{alternativasStaFinalView.recursosCalculadosPrimaria}"
-                                             var="listaRecursos2" scrollable="true" resizableColumns="true"
-                                             style="margin-bottom:20px" paginator="true" rows="5"
-                                             rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
-                                             widgetVar="cellEventosPrimaria">
-
-                                    <p:column headerText="Nombre" width="250">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.nombreRecurso}" />
-                                    </p:column>
-
-                                    <p:column headerText="Dedicacion" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.dedicacion}" />
-                                    </p:column>
-
-                                    <p:column headerText="Cantidad" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.cantidad}" />
-                                    </p:column>
-
-                                    <p:column headerText="Vr/mes" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrMes}">
-                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
-                                                             thousandSeparator="." decimalSeparator="," />
-                                        </h:outputText>
-                                    </p:column>
-
-                                    <p:column headerText="Vr/año" width="150">
-                                        <h:outputText style="font-size: 0.9em;" value="#{listaRecursos2.vrAnio}">
-                                            <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
-                                                             thousandSeparator="." decimalSeparator="," />
-                                        </h:outputText>
-                                    </p:column>
-                                </p:dataTable>
-
-                            </p:panel>
-
-                            <p:panel header="Tarifas Tecnologia Primaria">
-<!--                                    <h:outputLabel for="txtDBO" value="Tarifas Secundaria"/>-->
-                                    <!-- Tabla para mostrar tarifas calculadas para tecnología Secundaria -->
-                                    <p:dataTable id="tablaCostoFinalTarifasSecundaria"
-                                                 value="#{alternativasStaFinalView.recursosCalculadosSecundaria}"
-                                                 var="listaRecursos3" scrollable="true" resizableColumns="true"
-                                                 style="margin-bottom:20px" paginator="true" rows="5"
-                                                 rowsPerPageTemplate="5,10,15" editable="false" editMode="false"
-                                                 widgetVar="cellEventosPrimaria">
-
-                                        <p:column headerText="Nombre" width="250">
-                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.nombreRecurso}" />
-                                        </p:column>
-
-                                        <p:column headerText="Dedicacion" width="150">
-                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.dedicacion}" />
-                                        </p:column>
-
-                                        <p:column headerText="Cantidad" width="150">
-                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.cantidad}" />
-                                        </p:column>
-
-                                        <p:column headerText="Vr/mes" width="150">
-                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrMes}">
-                                                <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
-                                                                 thousandSeparator="." decimalSeparator="," />
-                                            </h:outputText>
-                                        </p:column>
-
-                                        <p:column headerText="Vr/año" width="150">
-                                            <h:outputText style="font-size: 0.9em;" value="#{listaRecursos3.vrAnio}">
-                                                <f:convertNumber groupingUsed="true" maxFractionDigits="0" minFractionDigits="0"
-                                                                 thousandSeparator="." decimalSeparator="," />
-                                            </h:outputText>
-                                        </p:column>
-                                    </p:dataTable>
-                                </p:panel>
-
-                            <p:panel header="Guardar Tarifas" id="panelGuardarTarifas">
-                                <h:outputLabel for="descripcion1" value="Descripción: " />
-                                <p:inputText id="descripcion1" value="#{alternativasStaFinalView.descripcion1}"
-                                             placeholder="Ingrese una descripción" style="width:100%;margin-top:2px;" />
-
-                                <h:outputLabel style="margin-top:2px;" for="descripcion2" value="Descripcion para segunda tarifa: " rendered="#{alternativasStaFinalView.mostrarDescripciones}"/>
-                                <p:inputText id="descripcion2" value="#{alternativasStaFinalView.descripcion2}" rendered="#{alternativasStaFinalView.mostrarDescripciones}"
-                                             placeholder="Ingrese una descripción" style="width:100%;" />
-
-                                <p:commandButton value="Guardar"
-                                                 action="#{alternativasStaFinalView.guardarTarifas}"
-                                                 update="panelGuardarTarifas tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
-                                                 process="@this descripcion1 descripcion2"
-                                                 icon="pi pi-check"
-                                                 style="margin-top:10px;" />
-                            </p:panel>
-                        </p:scrollPanel>
-
-
+                        <div class="card">
+                            <h5>BIENVENIDO</h5>
+                            <p:accordionPanel multiple="true" widgetVar="multiple"
+                                              scrollIntoView="center"
+                                              style="max-height: 500px; overflow-y: auto;">
+
+
+                                <p:tab title="INGRESA TUS DATOS">
+                                    <p:panel id="panelCostoFinalTarifas"
+                                             header="Costo Final Tarifas Primaria">
+                                        <h:panelGrid id="tablaCostoFinalTarifasPrimaria" columns="1"
+                                                     style="text-align: left; width: 50%;">
+
+                                            <!-- Campo para Kg DBO -->
+                                            <h:outputLabel for="txtDBO" value="Ingresar la cantidad de DBO en Kg:"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="txtDBO" value="#{tasaAmbientalBean.dbo}">
+                                                <p:ajax event="blur" process="@this" update="costoFinal"
+                                                        listener="#{tasaAmbientalBean.calcularTasaAmbiental}" />
+                                            </p:inputText>
+
+                                            <!-- Campo para Kg SST -->
+                                            <h:outputLabel for="txtSST"
+                                                           value="Ingresar la cantidad de SST en Kg :"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="txtSST" value="#{tasaAmbientalBean.sst}">
+                                                <p:ajax event="blur" process="@this" update="costoFinal"
+                                                        listener="#{tasaAmbientalBean.calcularTasaAmbiental}" />
+                                            </p:inputText>
+
+                                            <!-- Campo para Consumo M3 -->
+                                            <h:outputLabel for="txtExtra" value="Ingresar Consumo M3:"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="txtExtra"
+                                                         value="#{tasaAmbientalBean.consumo}">
+                                                <p:ajax event="blur" process="@this" update="costoFinal"
+                                                        listener="#{tasaAmbientalBean.calcularTasaAmbiental}" />
+                                            </p:inputText>
+
+                                            <!-- Costo Ambiental -->
+
+
+                                            <!-- Campo para Costo de Inversión -->
+                                            <h:outputLabel for="txtCostoInversion"
+                                                           value="Costo de Inversión Total:" style="text-align: left;" />
+                                            <p:inputText id="txtCostoInversion"
+                                                         value="#{tasaAmbientalBean.costoInversion}">
+                                                <p:ajax event="blur" process="@this"
+                                                        update="costoInversionMedio"
+                                                        listener="#{tasaAmbientalBean.calcularCostoInversionMedio}" />
+                                            </p:inputText>
+
+                                            <h:outputLabel value="Costo Inversión Medio:"
+                                                           style="display: none;" />
+                                            <h:outputText id="costoInversionMedio"
+                                                          value="#{tasaAmbientalBean.costoInversionMedio}"
+                                                          style="display: none;" />
+
+                                            <p:message for="txtCostoInversion" />
+
+                                            <!-- Campo para Costo de Operación y Mantenimiento -->
+                                            <h:outputLabel for="txtCostoOperacion"
+                                                           value="Costo de Operación y Mantenimiento Total:"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="txtCostoOperacion"
+                                                         value="#{tasaAmbientalBean.costoOperacionMantenimiento}">
+                                                <p:ajax event="blur" process="@this"
+                                                        update="costoOperacionMedio"
+                                                        listener="#{tasaAmbientalBean.calcularCostoOperacionMantenimientoMedio}" />
+                                            </p:inputText>
+                                            <h:outputLabel value="Costo Ambiental:"
+                                                           style="display: none;" />
+                                            <h:outputText id="costoFinal"
+                                                          value="#{tasaAmbientalBean.subTotalCostosTasasAmbiental}"
+                                                          style="display: none;" />
+
+                                            <p:message for="txtDBO" />
+                                            <p:message for="txtSST" />
+                                            <p:message for="txtExtra" />
+
+                                            <h:outputLabel value="Costo Operación Medio:"
+                                                           style="display: none;" />
+                                            <h:outputText id="costoOperacionMedio"
+                                                          value="#{tasaAmbientalBean.costoOperacionMantenimientoMedio}"
+                                                          style="display: none;" />
+
+                                            <p:message for="txtCostoOperacion" />
+                                        </h:panelGrid>
+                                    </p:panel>
+                                </p:tab>
+
+
+
+
+                                <p:tab title="SELECCIONA TU TECNOLOGIA">
+                                    <p:panel id="panelTarifas"
+                                             header="Calculo de tarifas por tecnología de tratamiento de agua">
+
+                                        <h:panelGrid columns="2">
+
+                                            <h:outputText for="txtPrimarioOsecunTarifas"
+                                                          value=" Tipo de solución:" />
+                                            <p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
+                                                             filterMatchMode="contains"
+                                                             binding="#{alternativasStaFinalView.txtPrimarioOsecunTarifas}"
+                                                             required="true"
+                                                             requiredMessage="Seleccioné un tipo de tecnología">
+                                                <f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+                                                <f:selectItem itemLabel="Primaria" itemValue="Primaria" />
+                                                <f:selectItem itemLabel="Secundaria" itemValue="Secundaria" />
+
+                                                <p:ajax process="@this, txtPrimarioOsecunTarifas"
+                                                        listener="#{alternativasStaFinalView.primario_secun_tarifas}"
+                                                        update="txtTipoTecnologiaTarifas,txtTipoTecnologia2Tarifas" />
+                                            </p:selectOneMenu>
+
+
+                                            <h:outputText for="txtTipoTecnologiaTarifas"
+                                                          value=" Tipo de tecnología primaria:" />
+                                            <p:selectOneMenu id="txtTipoTecnologiaTarifas" filter="true"
+                                                             filterMatchMode="contains"
+                                                             binding="#{alternativasStaFinalView.txtTipoTecnologiaTarifas}"
+                                                             required="true"
+                                                             requiredMessage="Seleccioné un tipo de tecnología">
+                                                <f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+                                                <f:selectItem itemLabel="Uasb Circular"
+                                                              itemValue="uasb_circular" />
+                                                <f:selectItem itemLabel="Sedimentador Primario"
+                                                              itemValue="sedimentador_pri" />
+                                                <f:selectItem itemLabel="Laguna Alta Tasa"
+                                                              itemValue="laguna_altat" />
+                                                <f:selectItem itemLabel="Tanque septico"
+                                                              itemValue="tanque_sep" />
+
+                                                <p:ajax
+                                                        process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
+                                                        listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
+                                                        :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
+
+                                                />
+                                            </p:selectOneMenu>
+
+
+                                            <h:outputText for="txtTipoTecnologia2Tarifas"
+                                                          value=" Tipo de tecnología secundaria:" />
+                                            <p:selectOneMenu id="txtTipoTecnologia2Tarifas" filter="true"
+                                                             filterMatchMode="contains"
+                                                             binding="#{alternativasStaFinalView.txtTipoTecnologia2Tarifas}"
+                                                             required="false"
+                                                             requiredMessage="Seleccioné un tipo de tecnología">
+                                                <f:selectItem itemLabel="Seleccioné ..." itemValue="" />
+                                                <f:selectItem itemLabel="Facultiva Bafles"
+                                                              itemValue="facultiva_Bafles" />
+                                                <f:selectItem itemLabel="Facultiva" itemValue="facultiva" />
+                                                <f:selectItem itemLabel="Humedal" itemValue="humedal" />
+                                                <f:selectItem itemLabel="Filtro Anaerobio"
+                                                              itemValue="filtro_anaero" />
+                                                <f:selectItem itemLabel="Biodigestor"
+                                                              itemValue="Biodigestor" />
+                                                <f:selectItem itemLabel="Colectores"
+                                                              itemValue="Colectores_Secun" />
+                                                <f:selectItem itemLabel="Filtro percolador"
+                                                              itemValue="Fpercolador" />
+                                                <f:selectItem itemLabel="Sedisecunario"
+                                                              itemValue="sedi_secundario" />
+                                                <f:selectItem itemLabel="Lodos Activados"
+                                                              itemValue="lodos_lactivados" />
+                                                <p:ajax process="@this,txtTipoTecnologia2Tarifas"
+                                                        listener="#{alternativasStaFinalView.ocultarTecnologiasSecundariasTarifas}"
+                                                        update=":formDialogTarifas" />
+                                            </p:selectOneMenu>
+
+                                            <p:commandButton value="Calcular Tarifas"
+                                                             action="#{alternativasStaFinalView.calcularTarifas}"
+                                                             update="panelCostosTarifas,tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria, tabCostosSecundarioTarifas"
+                                                             process="@this" icon="pi pi-check" style="margin-top:10px;"
+                                                             oncomplete="PF('tab2').show(); PF('tab3').show(); PF('tab1').hide();" />
+
+
+                                            <p:inputText style="visibility:hidden"
+                                                         id="txtAlternativaStaIdTarifas"
+                                                         binding="#{alternativasStaFinalView.txtAlternativaStaIdTarifas}">
+                                            </p:inputText>
+
+                                        </h:panelGrid>
+
+
+
+                                    </p:panel>
+
+                                    <p:panel id="panelInformacion">
+
+
+
+                                    </p:panel>
+
+
+                                </p:tab>
+                                <p:tab title="TABLA DE COSTOS">
+                                    <p:panel
+                                            title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
+                                            id="tabViewCostosTarifas">
+
+                                        <p:panel id="tabCostosTarifas"
+                                                 header="Costos Tecnologia primaria: ">
+
+                                            <p:dataTable id="tablaTarifasPrincipalTarifas"
+                                                         value="#{alternativasStaFinalView.dataDetTarifasPrimaria}"
+                                                         var="listaRecursos" scrollable="true"
+                                                         resizableColumns="true" style="margin-bottom:20px"
+                                                         paginator="true" rows="5" rowsPerPageTemplate="5,10,15"
+                                                         editable="false" editMode="cell" widgetVar="cellEventos">
+
+
+                                                <p:column headerText="Tipo Recurso" width="250"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.tipoRecurso}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.tipoRecurso}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Nombre" width="250"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.nombreRecurso}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.nombreRecurso}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Codigo" width="50"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.codigoRecurso}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.codigoRecurso}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="clasificacion" width="150"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.clasificacion}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.clasificacion}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Unidad de medida" width="60"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.descUnidadMedida}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:selectOneMenu id="txtDescUnidadMedida" effect="fade"
+                                                                             filter="true" filterMatchMode="contains"
+                                                                             value="#{listaRecursos.descUnidadMedida}"
+                                                                             autoWidth="false" style="width: 160; font-size: 0.9em;"
+                                                                             required="false"
+                                                                             requiredMessage="Seleccione el tipo de unidad de medida">
+                                                                <f:selectItem
+                                                                        itemLabel="Seleccione el tipo de unidad de medida"
+                                                                        itemValue="" noSelectionOption="true" />
+                                                                <f:selectItem itemLabel="kg" itemValue="kg" />
+                                                                <f:selectItem itemLabel="m3" itemValue="m3" />
+                                                                <f:selectItem itemLabel="m2" itemValue="m2" />
+                                                                <f:selectItem itemLabel="ml" itemValue="ml" />
+                                                                <f:selectItem itemLabel="un" itemValue="un" />
+                                                            </p:selectOneMenu>
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Precio unitario" width="150"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <p:inputNumber style="font-size: 0.9em;" readonly="true"
+                                                                           value="#{listaRecursos.valorUnitario}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.valorUnitario}" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Cantidad" width="60"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.cantidad}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.cantidad}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Valor total:" width="150"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <p:inputNumber style="font-size: 0.9em;" readonly="true"
+                                                                           value="#{listaRecursos.valorTotal}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.valorTotal}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Observación:" width="150"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos.observacion}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos.observacion}" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+
+                                            </p:dataTable>
+                                            <p:panelGrid id="panelGridSubTotalesTarifas">
+                                                <p:row>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Administrativos">
+
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="txtSubTotalCostosAdministrativos"
+                                                                           disabled="false" style="font-size: 0.9em; "
+                                                                           required="false"
+                                                                           binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
+                                                                           size="14">
+
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Inversión">
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="subTotalCostosInversion"
+                                                                           disabled="false" style="font-size: 0.9em;"
+                                                                           value="#{tasaAmbientalBean.costoInversion}" size="14">
+                                                                <p:ajax event="blur"
+                                                                        listener="#{tasaAmbientalBean.calcularTotalCostosTarifa}"
+                                                                        update="totalCostosTarifa" />
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Operación y Mantenimiento">
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="subTotalCostosOperacionMantenimiento"
+                                                                           disabled="false" style="font-size: 0.9em;"
+                                                                           value="#{tasaAmbientalBean.costoOperacionMantenimiento}"
+                                                                           size="14">
+                                                                <p:ajax event="blur"
+                                                                        listener="#{tasaAmbientalBean.calcularTotalCostosTarifa}"
+                                                                        update="totalCostosTarifa" />
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Tasa Ambiental">
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="subTotalCostosTasasAmbiental"
+                                                                           disabled="false" style="font-size: 0.9em;"
+                                                                           value="#{tasaAmbientalBean.subTotalCostosTasasAmbiental}"
+                                                                           size="14">
+                                                            </p:inputNumber>
+
+                                                        </h:panelGrid>
+                                                    </p:column>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel value="Total Tarifas">
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="totalCostosTarifa" disabled="false"
+                                                                           value="#{tasaAmbientalBean.totalCostosTarifa}"
+                                                                           style="font-size: 0.9em;" size="14">
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+
+                                                </p:row>
+                                            </p:panelGrid>
+
+                                        </p:panel>
+
+                                        <p:panel id="tabCostosSecundarioTarifas"
+                                                 header="Costos Tecnologia secundaria: ">
+
+                                            <p:dataTable id="tablaTarifasSecundariaTarifas"
+                                                         value="#{alternativasStaFinalView.dataDetTarifasSecundaria}"
+                                                         var="listaRecursos2" scrollable="true"
+                                                         resizableColumns="true" style="margin-bottom:20px"
+                                                         paginator="true" rows="5" rowsPerPageTemplate="5,10,15"
+                                                         editable="false" editMode="cell" widgetVar="cellEventos2">
+
+
+                                                <p:column headerText="Nombre" width="250"
+                                                          style="background-color: #{listaRecursos.colorTipoCosto}">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos2.nombreRecurso}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.nombreRecurso}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Codigo" width="50">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos2.codigoRecurso}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.codigoRecurso}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="clasificacion" width="150">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos2.clasificacion}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.clasificacion}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Unidad de medida" width="60">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos2.descUnidadMedida}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:selectOneMenu id="txtDescUnidadMedida2" effect="fade"
+                                                                             filter="true" filterMatchMode="contains"
+                                                                             value="#{listaRecursos2.descUnidadMedida}"
+                                                                             autoWidth="false" style="width: 160; font-size: 0.9em;"
+                                                                             required="false"
+                                                                             requiredMessage="Seleccione el tipo de unidad de medida">
+                                                                <f:selectItem
+                                                                        itemLabel="Seleccione el tipo de unidad de medida"
+                                                                        itemValue="" noSelectionOption="true" />
+                                                                <f:selectItem itemLabel="kg" itemValue="kg" />
+                                                                <f:selectItem itemLabel="m3" itemValue="m3" />
+                                                                <f:selectItem itemLabel="m2" itemValue="m2" />
+                                                                <f:selectItem itemLabel="ml" itemValue="ml" />
+                                                                <f:selectItem itemLabel="un" itemValue="un" />
+                                                            </p:selectOneMenu>
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Precio unitario" width="150">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <p:inputNumber style="font-size: 0.9em;" readonly="true"
+                                                                           value="#{listaRecursos2.valorUnitario}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.valorUnitario}" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Cantidad" width="60">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos2.cantidad}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.cantidad}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Valor total:" width="150">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <p:inputNumber style="font-size: 0.9em;" readonly="true"
+                                                                           value="#{listaRecursos2.valorTotal}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.valorTotal}" disabled="true" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                                <p:column headerText="Observación:" width="150">
+                                                    <p:cellEditor>
+                                                        <f:facet name="output">
+                                                            <h:outputText style="font-size: 0.9em;"
+                                                                          value="#{listaRecursos2.observacion}" />
+                                                        </f:facet>
+                                                        <f:facet name="input">
+                                                            <p:inputText style="font-size: 0.9em;"
+                                                                         value="#{listaRecursos2.observacion}" />
+                                                        </f:facet>
+                                                    </p:cellEditor>
+                                                </p:column>
+
+                                            </p:dataTable>
+                                            <p:panelGrid id="panelGridSubTotales2Tarifas">
+                                                <p:row>
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Administrativos"></p:outputLabel>
+                                                            <p:inputNumber id="txtSubTotalCostosAdministrativos"
+                                                                           disabled="false" style="font-size: 0.9em; "
+                                                                           required="false"
+                                                                           binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
+                                                                           size="14">
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Inversión"></p:outputLabel>
+                                                            <p:inputNumber id="subTotalCostosInversion2"
+                                                                           disabled="false" style="font-size: 0.9em;"
+                                                                           value="#{tasaAmbientalBean.costoInversion}" size="14">
+                                                                <p:ajax event="blur"
+                                                                        listener="#{tasaAmbientalBean.calcularTotalCostosTarifa}"
+                                                                        update="totalCostosTarifa" />
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Operación y Mantenimiento"></p:outputLabel>
+                                                            <p:inputNumber id="subTotalCostosOperacionMantenimiento2"
+                                                                           disabled="false" style="font-size: 0.9em;"
+                                                                           value="#{tasaAmbientalBean.costoOperacionMantenimiento}"
+                                                                           size="14">
+                                                                <p:ajax event="blur"
+                                                                        listener="#{tasaAmbientalBean.calcularTotalCostosTarifa}"
+                                                                        update="totalCostosTarifa" />
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Tasa Ambiental">
+
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="subTotalCostosTasasAmbiental2"
+                                                                           disabled="false" style="font-size: 0.9em;"
+                                                                           value="#{tasaAmbientalBean.subTotalCostosTasasAmbiental}"
+                                                                           size="14">
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel value="Total Tarifas"></p:outputLabel>
+                                                            <p:inputNumber id="totalCostosTarifa2" disabled="false"
+                                                                           value="#{tasaAmbientalBean.totalCostosTarifa}"
+                                                                           style="font-size: 0.9em;" size="14">
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
+                                                </p:row>
+                                            </p:panelGrid>
+                                        </p:panel>
+
+                                        <p:panel id="panelCostosTarifas" header="Costos Calculados">
+                                            <!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
+                                            <p:dataTable id="tablaCostoFinalTarifasPrimarias"
+                                                         value="#{alternativasStaFinalView.recursosCalculadosPrimaria}"
+                                                         var="listaRecursos2" scrollable="true"
+                                                         resizableColumns="true" style="margin-bottom:20px"
+                                                         paginator="true" rows="5" rowsPerPageTemplate="5,10,15"
+                                                         editable="false" editMode="false"
+                                                         widgetVar="cellEventosPrimaria">
+
+                                                <p:column headerText="Nombre" width="250">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.nombreRecurso}" />
+                                                </p:column>
+
+                                                <p:column headerText="Dedicacion" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.dedicacion}" />
+                                                </p:column>
+
+                                                <p:column headerText="Cantidad" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.cantidad}" />
+                                                </p:column>
+
+                                                <p:column headerText="Vr/mes" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.vrMes}" />
+                                                </p:column>
+
+                                                <p:column headerText="Vr/año" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.vrAnio}" />
+                                                </p:column>
+                                            </p:dataTable>
+
+                                            <!-- Tabla para mostrar tarifas calculadas para tecnología Secundaria -->
+                                            <p:dataTable id="tablaCostoFinalTarifasSecundaria"
+                                                         value="#{alternativasStaFinalView.recursosCalculadosSecundaria}"
+                                                         var="listaRecursos2" scrollable="true"
+                                                         resizableColumns="true" style="margin-bottom:20px"
+                                                         paginator="true" rows="5" rowsPerPageTemplate="5,10,15"
+                                                         editable="false" editMode="false"
+                                                         widgetVar="cellEventosPrimaria">
+
+                                                <p:column headerText="Nombre" width="250">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.nombreRecurso}" />
+                                                </p:column>
+
+                                                <p:column headerText="Dedicacion" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.dedicacion}" />
+                                                </p:column>
+
+                                                <p:column headerText="Cantidad" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.cantidad}" />
+                                                </p:column>
+
+                                                <p:column headerText="Vr/mes" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.vrMes}" />
+                                                </p:column>
+
+                                                <p:column headerText="Vr/año" width="150">
+                                                    <h:outputText style="font-size: 0.9em;"
+                                                                  value="#{listaRecursos2.vrAnio}" />
+                                                </p:column>
+                                            </p:dataTable>
+                                        </p:panel>
+                                    </p:panel>
+                                </p:tab>
+                            </p:accordionPanel>
+                        </div>
                     </p:tab>
                 </p:tabView>
             </h:form>
         </p:dialog>
-
-
     </ui:define>
 </ui:composition>

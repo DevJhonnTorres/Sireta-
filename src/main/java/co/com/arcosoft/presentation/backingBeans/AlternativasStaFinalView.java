@@ -21,6 +21,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import co.com.arcosoft.utilities.CalculoRecursosService;
+import javax.inject.Named;
 
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -670,6 +671,8 @@ public class AlternativasStaFinalView implements Serializable {
     private AlternativaStaDTO selectedAlternativaSta;
     private AlternativaSta entity;
     private boolean showDialog;
+    private boolean showDialog2;
+
     @ManagedProperty(value = "#{BusinessDelegatorView}")
     private IBusinessDelegatorView businessDelegatorView;
 
@@ -687,6 +690,9 @@ public class AlternativasStaFinalView implements Serializable {
     private SubAlternativaStaDTO selectSubAlternativaSta;
     private ProyectoAlternativaStaDTO selectProyectoAlternativaSta;
     private AlternativaBeneficiosDTO selectProyectoBeneficios;
+    private TarifasDTO selectTarifasDTO;
+    private TarifasProyectosDet selectTarifasDetDTO;
+
     private AlternativaCostosDTO selectProyectoCostos;
     private ProyectoCriteriosSeleccionDTO selectProyectoCriteriosSeleccion;
 
@@ -974,6 +980,9 @@ public class AlternativasStaFinalView implements Serializable {
     private TecnologiaTratamientoAguaDetalleDTO selectTecDet2TarifasSecundaria;
     private List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifasPrimaria;
     private TecnologiaTratamientoAguaDetalleDTO selectTecDetlleTarifasPrimaria;
+
+    private List<Tarifas> dataDetTarifasGuardadas;
+    private List<TarifasProyectosDetDTO> dataDetTarifasPrimariaRecursos;
 
     InputNumber txtSubTotalCostosAdministrativos;
     InputNumber txtSubTotalCostosInversion;
@@ -2712,6 +2721,14 @@ public class AlternativasStaFinalView implements Serializable {
 
     public void setShowDialog(boolean showDialog) {
         this.showDialog = showDialog;
+    }
+
+    public boolean isShowDialog2() {
+        return showDialog;
+    }
+
+    public void setShowDialog2(boolean showDialog) {
+        this.showDialog2 = showDialog;
     }
 
     public SelectItem[] getSelectItemCiudad() {
@@ -4780,6 +4797,46 @@ public class AlternativasStaFinalView implements Serializable {
 
         /* } */
 
+    }
+
+    public void onCellEditTarifas(CellEditEvent event) throws Exception {
+        Long alternativaStaId = entity.getAlternativaStaId();
+        String columnaCell = event.getColumn().getHeaderText();
+
+        Object oldValue = event.getOldValue();
+        Object newValue = event.getNewValue();
+
+        if (alternativaStaId != null) {
+            selectTarifasDTO = (TarifasDTO) (event.getComponent().getAttributes().get("selectTarifasDTO"));
+
+            if (selectTarifasDTO.getIdTarifa() != null){
+                if (newValue != null) {
+                    entityTarifa = null;
+                    Long id = Long.valueOf(selectTarifasDTO.getIdTarifa());
+                    entityTarifa = businessDelegator2View.getTarifasById(id);
+
+                    if (columnaCell.equals("nombre_alternativa"))
+                    {
+                        entityTarifa.setNombreRecurso(newValue.toString());
+                    }
+
+                    if (columnaCell.equals("descripcion"))
+                    {
+                        entityTarifa.setDescripcion(newValue.toString());
+                    }
+
+                    businessDelegator2View.updateTarifas(entityTarifa);
+
+                    entityTarifa = null;
+                    dataDetTarifasGuardadas = null;
+                    cargarTarifasGuardadas();
+
+                }
+
+            }
+            FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Actualizado Correctamente", "Old: " + oldValue + ", New:" + newValue);
+            FacesContext.getCurrentInstance().addMessage(null, msg);
+        }
     }
 
     public List<ListaRecursosTtaguaDTO> getListaRecursosTtagua() {
@@ -24532,6 +24589,8 @@ public class AlternativasStaFinalView implements Serializable {
 
         txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
         txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
+
+//        txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
         txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
         txtSubTotalCostosTasasAmbiental.setValue(subTotalCostosTasasAmbiental);
         txtTotalCostosTarifa.setValue(subTotalCostosAdministrativos + subTotalCostosInversion + subTotalCostosReposicion + subTotalCostosTasasAmbiental);
@@ -24543,6 +24602,7 @@ public class AlternativasStaFinalView implements Serializable {
         txtSubTotalCostosTasasAmbiental.setReadonly(true);
         txtTotalCostosTarifa.setReadonly(true);
     }
+
 
     private void guardarDetalleTarifa(TarifasProyectosDetDTO recurso, Tarifas tarifa, String tipo) throws Exception {
         try {
@@ -24619,6 +24679,104 @@ public class AlternativasStaFinalView implements Serializable {
     }
 
 
+//
+//    private void editarTarifa(String tecnologia, String tipo, String descripcion, Long idTarifa) throws Exception {
+//        try {
+//            // Buscar la tarifa existente
+//            Tarifas entityTarifa = businessDelegator2View.getTarifas(idTarifa);
+//
+//            if (entityTarifa == null) {
+//                throw new Exception("No se encontró la tarifa con el ID: " + idTarifa);
+//            }
+//
+//            // Actualizar los valores de la tarifa
+//            entityTarifa.setNombreRecurso(entity.getNombre());
+//            entityTarifa.setUsuarioIngreso("Juan"); // Actualizar usuario
+//            entityTarifa.setDescripcion(descripcion);
+//
+//            LocalDateTime now = LocalDateTime.now();
+//            Date date = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
+//            entityTarifa.setFechaIngreso(date);
+//
+//            entityTarifa.setTipoTecnologia(tecnologia);
+//            entityTarifa.setAlternativaStaId(entity);
+//
+//            businessDelegator2View.updateTarifas(entityTarifa); // Método para actualizar la tarifa
+//
+//            TarifasProyectosDet detallesExistentes = businessDelegator2View.findTarifaProyectoDetById(idTarifa);
+//
+//            if ("Primaria".equals(tipo) && recursosCalculadosPrimaria != null && !recursosCalculadosPrimaria.isEmpty()) {
+//                for (TarifasProyectosDetDTO recurso : recursosCalculadosPrimaria) {
+//                    TarifasProyectosDet detalleExistente = detallesExistentes.stream()
+//                            .filter(det -> det.getNombreRecurso().equals(recurso.getNombreRecurso()))
+//                            .findFirst()
+//                            .orElse(null);
+//
+//                    if (detalleExistente != null) {
+//                        // Actualizar detalle existente
+//                        detalleExistente.setDedicacion(recurso.getDedicacion());
+//                        detalleExistente.setNumeroSuscriptores(recurso.getNumeroSuscriptores());
+//                        detalleExistente.setVrAnio(recurso.getVrAnio());
+//                        detalleExistente.setValorUnitario(recurso.getValorUnitario());
+//                        detalleExistente.setVrMes(recurso.getVrMes());
+//                        detalleExistente.setCantidad(recurso.getCantidad());
+//                        detalleExistente.setCaudalValor(recurso.getCaudalValor());
+//                        detalleExistente.setTipoRecurso(tipo);
+//
+//                        businessDelegator2View.updateTarifasDet(detalleExistente);
+//                    } else {
+//                        // Crear nuevo detalle si no existe
+//                        guardarDetalleTarifa(recurso, entityTarifa, tipo);
+//                    }
+//                }
+//            }
+//
+//            if ("Secundaria".equals(tipo) && recursosCalculadosSecundaria != null && !recursosCalculadosSecundaria.isEmpty()) {
+//                for (TarifasProyectosDetDTO recurso : recursosCalculadosSecundaria) {
+//                    // Similar lógica para "Secundaria"
+//                    TarifasProyectosDet detalleExistente = detallesExistentes.stream()
+//                            .filter(det -> det.getNombreRecurso().equals(recurso.getNombreRecurso()))
+//                            .findFirst()
+//                            .orElse(null);
+//
+//                    if (detalleExistente != null) {
+//                        detalleExistente.setDedicacion(recurso.getDedicacion());
+//                        detalleExistente.setNumeroSuscriptores(recurso.getNumeroSuscriptores());
+//                        detalleExistente.setVrAnio(recurso.getVrAnio());
+//                        detalleExistente.setValorUnitario(recurso.getValorUnitario());
+//                        detalleExistente.setVrMes(recurso.getVrMes());
+//                        detalleExistente.setCantidad(recurso.getCantidad());
+//                        detalleExistente.setCaudalValor(recurso.getCaudalValor());
+//                        detalleExistente.setTipoRecurso(tipo);
+//
+//                        businessDelegator2View.updateTarifasDet(detalleExistente);
+//                    } else {
+//                        guardarDetalleTarifa(recurso, entityTarifa, tipo);
+//                    }
+//                }
+//            }
+//        } catch (Exception e) {
+//            System.err.println("Error al editar tarifa: " + e.getMessage());
+//            throw e;
+//        }
+//    }
+//
+
+public void cargarTarifasGuardadas() throws Exception {
+    Long id = entity.getAlternativaStaId();
+    List<Tarifas> listaTarifas = businessDelegator2View.getTarifas(id);
+
+    if (dataDetTarifasGuardadas == null) {
+        if (listaTarifas != null && !listaTarifas.isEmpty()) {
+            dataDetTarifasGuardadas = listaTarifas;
+            System.out.println("Tarifas cargadas correctamente: " + listaTarifas.size());
+        } else {
+            dataDetTarifasGuardadas = new ArrayList<>();
+            System.out.println("No se encontraron tarifas para cargar.");
+        }
+    }
+}
+
     public void calcularTarifas() throws Exception  {
         if (recursosCalculadosSecundaria == null) {
             recursosCalculadosSecundaria = new ArrayList<>();
@@ -24640,7 +24798,9 @@ public class AlternativasStaFinalView implements Serializable {
             recursosCalculadosSecundaria = calculoTarifasService.calcularRecursos(dataDetTarifasSecundaria, tecnologia2);
         }
 
+        cargarTarifasGuardadas();
     }
+
 
 
     public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasSecundaria() {
@@ -24654,6 +24814,14 @@ public class AlternativasStaFinalView implements Serializable {
 
     public void setDataDetTarifasSecundaria(List<TecnologiaTratamientoAguaDetalleDTO> dataDetTarifasSecundaria) {
         this.dataDetTarifasSecundaria = dataDetTarifasSecundaria;
+    }
+
+    public List<Tarifas> getDataDetTarifasGuardadas() {
+        return dataDetTarifasGuardadas;
+    }
+
+    public void setDataDetTarifasGuardadas(List<Tarifas> dataDetTarifasGuardadas) {
+        this.dataDetTarifasGuardadas = dataDetTarifasGuardadas;
     }
 
     public List<TecnologiaTratamientoAguaDetalleDTO> getDataDetTarifasPrimaria() {
@@ -24743,4 +24911,155 @@ public class AlternativasStaFinalView implements Serializable {
     public void setMostrarDescripciones(boolean mostrarDescripciones) {
         this.mostrarDescripciones = mostrarDescripciones;
     }
+
+    @ManagedBean(name = "tasaAmbientalBean")
+    @ViewScoped
+    public class TasaAmbientalBean implements Serializable {
+        private static final long serialVersionUID = 1L;
+
+        private double dbo = 0;
+        private double sst = 0;
+        private double consumo = 0;
+        private double subTotalCostosTasasAmbiental;
+
+        private double costoInversion = 0; // Valor ingresado
+        private double costoOperacionMantenimiento = 0; // Valor ingresado
+        private double costoInversionMedio;
+        private double costoOperacionMantenimientoMedio;
+
+        public TasaAmbientalBean() {
+        }
+
+        // Getters y Setters
+        public double getDbo() {
+            return dbo;
+        }
+
+        public void setDbo(double dbo) {
+            this.dbo = dbo;
+            calcularTasaAmbiental();
+        }
+
+        public double getSst() {
+            return sst;
+        }
+
+        public void setSst(double sst) {
+            this.sst = sst;
+            calcularTasaAmbiental();
+        }
+
+        public double getConsumo() {
+            return consumo;
+        }
+
+        public void setConsumo(double consumo) {
+            this.consumo = consumo;
+        }
+
+        public double getCostoInversion() {
+            return costoInversion;
+        }
+
+        public void setCostoInversion(double costoInversion) {
+            this.costoInversion = costoInversion;
+        }
+
+        public double getCostoOperacionMantenimiento() {
+            return costoOperacionMantenimiento;
+        }
+
+        public void setCostoOperacionMantenimiento(double costoOperacionMantenimiento) {
+            this.costoOperacionMantenimiento = costoOperacionMantenimiento;
+        }
+
+        public double getSubTotalCostosTasasAmbiental() {
+            return subTotalCostosTasasAmbiental;
+        }
+
+        public double getCostoInversionMedio() {
+            return costoInversionMedio;
+        }
+
+        public double getCostoOperacionMantenimientoMedio() {
+            return costoOperacionMantenimientoMedio;
+        }
+
+        // Métodos de cálculo
+
+        // Cálculo de la Tasa Ambiental
+        public void calcularTasaAmbiental() {
+            if (consumo > 0) { // Verifica que el consumo sea positivo
+                subTotalCostosTasasAmbiental = ((dbo * 205.17) + (sst * 87.73)) / consumo;
+            } else {
+                subTotalCostosTasasAmbiental = 0; // Si no hay consumo, no hay tasa ambiental
+            }
+        }
+
+        // Cálculo del Costo Medio de Inversión
+        public void calcularCostoInversionMedio() {
+            if (consumo > 0) { // Verifica que el consumo sea positivo
+                costoInversionMedio = costoInversion / consumo;
+            } else {
+                costoInversionMedio = 0; // Si no hay consumo, no hay costo medio
+            }
+        }
+
+        // Cálculo del Costo Medio de Operación y Mantenimiento
+        public void calcularCostoOperacionMantenimientoMedio() {
+            if (consumo > 0) { // Verifica que el consumo sea positivo
+                costoOperacionMantenimientoMedio = costoOperacionMantenimiento / consumo;
+            } else {
+                costoOperacionMantenimientoMedio = 0; // Si no hay consumo, no hay costo medio
+            }
+        }
+    }
+
+    
+    private BigDecimal subTotalCostosTasasAmbiental;
+    private BigDecimal costoOperacionMantenimientoMedio;
+    private BigDecimal costoInversionMedio;
+    private BigDecimal subTotalCostosAdministrativos;
+    private BigDecimal totalCostosTarifa;
+    // Método para calcular el total de los costos
+    public void calcularTotalCostosTarifa() {
+        totalCostosTarifa = (subTotalCostosTasasAmbiental != null ? subTotalCostosTasasAmbiental : BigDecimal.ZERO)
+                .add(costoOperacionMantenimientoMedio != null ? costoOperacionMantenimientoMedio : BigDecimal.ZERO)
+                .add(costoInversionMedio != null ? costoInversionMedio : BigDecimal.ZERO)
+                .add(subTotalCostosAdministrativos != null ? subTotalCostosAdministrativos : BigDecimal.ZERO);
+    }
+
+    // Getters y setters
+    public BigDecimal getSubTotalCostosTasasAmbiental() {
+        return subTotalCostosTasasAmbiental;
+    }
+    public void setSubTotalCostosTasasAmbiental(BigDecimal subTotalCostosTasasAmbiental) {
+        this.subTotalCostosTasasAmbiental = subTotalCostosTasasAmbiental;
+    }
+    public BigDecimal getCostoOperacionMantenimientoMedio() {
+        return costoOperacionMantenimientoMedio;
+    }
+    public void setCostoOperacionMantenimientoMedio(BigDecimal costoOperacionMantenimientoMedio) {
+        this.costoOperacionMantenimientoMedio = costoOperacionMantenimientoMedio;
+    }
+    public BigDecimal getCostoInversionMedio() {
+        return costoInversionMedio;
+    }
+    public void setCostoInversionMedio(BigDecimal costoInversionMedio) {
+        this.costoInversionMedio = costoInversionMedio;
+    }
+    public BigDecimal getSubTotalCostosAdministrativos() {
+        return subTotalCostosAdministrativos;
+    }
+    public void setSubTotalCostosAdministrativos(BigDecimal subTotalCostosAdministrativos) {
+        this.subTotalCostosAdministrativos = subTotalCostosAdministrativos;
+    }
+    public BigDecimal getTotalCostosTarifa() {
+        return totalCostosTarifa;
+    }
+    public void setTotalCostosTarifa(BigDecimal totalCostosTarifa) {
+        this.totalCostosTarifa = totalCostosTarifa;
+    }
+
+
 }
