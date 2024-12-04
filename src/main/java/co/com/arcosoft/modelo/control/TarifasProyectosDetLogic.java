@@ -22,14 +22,14 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
     private static final Logger log = LoggerFactory.getLogger(TarifasProyectosDetLogic.class);
 
     @Autowired
-    private ITarifasProyectosDetDAO recursosCalculadosDAO;
+    private ITarifasProyectosDetDAO tarifasProyectosDetDAO;
 
     @Transactional(readOnly = true)
     public List<TarifasProyectosDet> getRecursosCalculados() throws Exception {
         List<TarifasProyectosDet> list;
 
         try {
-            list = recursosCalculadosDAO.findAll();
+            list = tarifasProyectosDetDAO.findAll();
         } catch (Exception e) {
             throw new ZMessManager().new GettingException(ZMessManager.ALL + "RecursosCalculados");
         }
@@ -49,7 +49,7 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
                 throw new ZMessManager().new EmptyFieldException("NombreRecurso");
             }
 
-            recursosCalculadosDAO.save(entity);
+            tarifasProyectosDetDAO.save(entity);
         } catch (Exception e) {
             throw e;
         }
@@ -64,7 +64,7 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
                 throw new ZMessManager().new NullEntityExcepcion("RecursosCalculados");
             }
 
-            recursosCalculadosDAO.update(entity);
+            tarifasProyectosDetDAO.update(entity);
             log.debug("Update RecursosCalculados successful");
         } catch (Exception e) {
             log.error("Update RecursosCalculados failed", e);
@@ -81,7 +81,7 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
                 throw new ZMessManager().new NullEntityExcepcion("RecursosCalculados");
             }
 
-            recursosCalculadosDAO.delete(entity);
+            tarifasProyectosDetDAO.delete(entity);
             log.debug("Delete RecursosCalculados successful");
         } catch (Exception e) {
             log.error("Delete RecursosCalculados failed", e);
@@ -96,7 +96,7 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
         TarifasProyectosDet entity;
 
         try {
-            entity = recursosCalculadosDAO.findById(id);
+            entity = tarifasProyectosDetDAO.findById(id);
         } catch (Exception e) {
             log.error("Get RecursosCalculados failed", e);
             throw new ZMessManager().new FindingException("RecursosCalculados");
@@ -183,7 +183,7 @@ public class TarifasProyectosDetLogic implements ITarifasProyectosDetLogic {
         where = tempWhere.isEmpty() ? null : "(" + tempWhere + ")";
 
         try {
-            list = recursosCalculadosDAO.findByCriteria(where);
+            list = tarifasProyectosDetDAO.findByCriteria(where);
         } catch (Exception e) {
             log.error("Error ejecutando findByCriteria en RecursosCalculados", e);
             throw e;

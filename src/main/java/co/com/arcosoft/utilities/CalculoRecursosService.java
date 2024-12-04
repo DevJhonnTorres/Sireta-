@@ -66,7 +66,6 @@ public class CalculoRecursosService {
             if (caudalValor < 0.09) return 0.25;
             return 0.5;
         } else if ("tanque_sep".equals(tipoRecurso)) {
-//            Revisar
             if (caudalValor < 0.01) return 0.25;
             if (caudalValor < 0.09) return 0.5;
             if (caudalValor < 0.7) return 0.75;
@@ -84,7 +83,7 @@ public class CalculoRecursosService {
             if (caudalValor < 0.7) return 0.25;
             return 0.5;
 
-        } else if ("facultiva_Bafles".equals(tipoRecurso) || "humedal".equals(tipoRecurso) || "filtro_anaero".equals(tipoRecurso)) {
+        } else if ("facultiva_Bafles".equals(tipoRecurso) || "humedal".equals(tipoRecurso)) {
             if (caudalValor < 0.01) return 0.125;
             if (caudalValor < 0.09) return 0.25;
             return 0.25;
@@ -121,20 +120,18 @@ public class CalculoRecursosService {
         return 3.0 / 12;
     }
 
-    private double getCantidadDefault(double caudalValor, String tipoRecurso) {
+    private double getCantidadDefault(double caudalValor, String tipoRecurso, String nombreRecurso) {
         if ("uasb_circular".equals(tipoRecurso)) {
             if (caudalValor < 0.01) return 0.125;
             if (caudalValor < 0.09) return 0.25;
             if (caudalValor < 0.7) return 0.5;
             return 1.0;
-        }
-        else if ("sedimentador_pri".equals(tipoRecurso)) {
+        } else if ("sedimentador_pri".equals(tipoRecurso)) {
             if (caudalValor < 0.01) return 0.125;
             if (caudalValor < 0.09) return 0.25;
             if (caudalValor < 0.7) return 0.5;
             return 1.0;
-        }
-        else if ("laguna_altat".equals(tipoRecurso)) {
+        } else if ("laguna_altat".equals(tipoRecurso)) {
             if (caudalValor < 0.01) return 0.125;
             if (caudalValor < 0.09) return 0.25;
             return 0.5;
@@ -144,15 +141,108 @@ public class CalculoRecursosService {
             if (caudalValor < 0.09) return 0.5;
             if (caudalValor < 0.7) return 0.75;
             return 1.0;
-        } else if ("facultiva_Bafles".equals(tipoRecurso) || "humedal".equals(tipoRecurso) || "filtro_anaero".equals(tipoRecurso) || "Biodigestor".equals(tipoRecurso)) {
-            if (caudalValor < 0.01) return 0.125;
-            if (caudalValor < 0.09) return 0.25;
-            return 0.25;
+        } else if ("facultiva_Bafles".equals(tipoRecurso)) {
+            double valorFinal;
+
+            if (caudalValor < 0.01) {
+                valorFinal = 0.25;
+            } else if (caudalValor < 0.09) {
+                valorFinal = 0.5;
+            } else if (caudalValor < 0.7) {
+                valorFinal = 1;
+            } else { // caudalValor > 0.7
+                valorFinal = nombreRecurso.equals("Personal de vigilancia") ? 2 : 1;
+            }
+
+            if (nombreRecurso.equals("Personal admin. calif. 1 administrador") ||
+                    nombreRecurso.equals("Personal de vigilancia") ||
+                    nombreRecurso.equals("Personal admin. no calif. 1 secretaria")) {
+                return valorFinal;
+            }
         }
+
+        else if ("humedal".equals(tipoRecurso)) {
+            double valorFinal;
+            if (caudalValor < 0.01) {
+                valorFinal = 0.25;
+            } else if (caudalValor < 0.09) {
+                valorFinal = 0.5;
+            } else if (caudalValor < 0.7) {
+                valorFinal = 1;
+            } else { // caudalValor >= 0.7
+                valorFinal = nombreRecurso.equals("Personal de vigilancia") ? 2 : 1;
+            }
+
+            if (nombreRecurso.equals("Personal admin. calif. 1 administrador") ||
+                    nombreRecurso.equals("Personal de vigilancia") ||
+                    nombreRecurso.equals("Personal admin. no calif. 1 secretaria")) {
+                return valorFinal;
+            }
+
+        } else if ("filtro_anaero".equals(tipoRecurso)) {
+            double valorFinal;
+            if (caudalValor < 0.01) {
+                valorFinal = 0.25;
+            } else if (caudalValor < 0.09) {
+                valorFinal = 0.5;
+            } else if (caudalValor < 0.7) {
+                valorFinal = 1;
+            } else { // caudalValor >= 0.7
+                valorFinal = nombreRecurso.equals("Personal de vigilancia") ? 2 : 1;
+            }
+
+            if (nombreRecurso.equals("Personal admin. calif. 1 administrador") ||
+                    nombreRecurso.equals("Personal de vigilancia") ||
+                    nombreRecurso.equals("Personal admin. no calif. 1 secretaria")) {
+                return valorFinal;
+            }
+        }
+
         else if ("Biodigestor".equals(tipoRecurso)) {
             if (caudalValor < 0.01) return 1.0 / 12;
             if (caudalValor < 0.09) return 2.0 / 12;
             return 3.0 / 12;
+        }
+        else if ("Colectores_Secun".equals(tipoRecurso)){
+
+        }
+        else if ("Fpercolador".equals(tipoRecurso)){
+            double valorFinal;
+
+            if (caudalValor < 0.01) {
+                valorFinal = 0.25;
+            } else if (caudalValor < 0.09) {
+                valorFinal = 0.5;
+            } else if (caudalValor < 0.7) {
+                valorFinal = 1;
+            } else { // caudalValor > 0.7
+                valorFinal = nombreRecurso.equals("Personal de vigilancia") ? 2 : 1;
+            }
+
+            if (nombreRecurso.equals("Personal admin. calif. 1 administrador") ||
+                    nombreRecurso.equals("Personal de vigilancia") ||
+                    nombreRecurso.equals("Personal admin. no calif. 1 secretaria")) {
+                return valorFinal;
+            }
+        }
+        else if ("sedi_secundario".equals(tipoRecurso)){
+        }
+        else if ("lodos_lactivados".equals(tipoRecurso)){
+            double valorFinal;
+            if (caudalValor < 0.01) {
+                valorFinal = 0.25;
+            } else if (caudalValor < 0.09) {
+                valorFinal = 0.5;
+            } else if (caudalValor <= 0.7) {
+                valorFinal = nombreRecurso.equals("Personal admin. calif. 1 administrador") ? 0.75 : 1;
+            } else { // caudalValor > 0.7
+                valorFinal = nombreRecurso.equals("Personal de vigilancia") ? 2 : 1;
+            }
+            if (nombreRecurso.equals("Personal admin. calif. 1 administrador") ||
+                    nombreRecurso.equals("Personal de vigilancia") ||
+                    nombreRecurso.equals("Personal admin. no calif. 1 secretaria")) {
+                return valorFinal;
+            }
         }
         return 0.0;
     }
@@ -171,7 +261,7 @@ public class CalculoRecursosService {
         } else if ("Análisis de laboratorio/año".equalsIgnoreCase(nombreRecurso)) {
             dto.setCantidad(getCantidadForLabAnalysis(caudalValor));
         } else {
-            dto.setCantidad(getCantidadDefault(caudalValor, tipoRecurso));
+            dto.setCantidad(getCantidadDefault(caudalValor, tipoRecurso, nombreRecurso));
         }
     }
 

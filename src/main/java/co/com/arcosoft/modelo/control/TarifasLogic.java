@@ -24,19 +24,12 @@ public class TarifasLogic implements ITarifasLogic {
     private static final Logger log = LoggerFactory.getLogger(TarifasLogic.class);
 
     @Autowired
-    private ITarifasDAO recursosCalculadosDAO;
+    private ITarifasDAO tarifasDAO;
 
     @Transactional(readOnly = true)
-    public List<Tarifas> getTarifas() throws Exception {
-        List<Tarifas> list;
-
-        try {
-            list = recursosCalculadosDAO.findAll();
-        } catch (Exception e) {
-            throw new ZMessManager().new GettingException(ZMessManager.ALL + "RecursosCalculados");
-        }
-
-        return list;
+    public List<Tarifas> getTarifas(Long alternativaId) {
+        String whereCondition = "proyecto_alternativa_sta_id = " + alternativaId;
+        return tarifasDAO.findByCriteria(whereCondition);
     }
 
     @Transactional(propagation = Propagation.REQUIRED, readOnly = false)
@@ -50,7 +43,7 @@ public class TarifasLogic implements ITarifasLogic {
                 throw new ZMessManager().new EmptyFieldException("NombreRecurso");
             }
 
-            recursosCalculadosDAO.save(entity);
+            tarifasDAO.save(entity);
         } catch (Exception e) {
             System.out.println("Error: " + e.getMessage());
             throw e;
@@ -66,7 +59,7 @@ public class TarifasLogic implements ITarifasLogic {
                 throw new ZMessManager().new NullEntityExcepcion("RecursosCalculados");
             }
 
-            recursosCalculadosDAO.update(entity);
+            tarifasDAO.update(entity);
             log.debug("Update RecursosCalculados successful");
         } catch (Exception e) {
             log.error("Update RecursosCalculados failed", e);
@@ -83,7 +76,7 @@ public class TarifasLogic implements ITarifasLogic {
                 throw new ZMessManager().new NullEntityExcepcion("RecursosCalculados");
             }
 
-            recursosCalculadosDAO.delete(entity);
+            tarifasDAO.delete(entity);
             log.debug("Delete RecursosCalculados successful");
         } catch (Exception e) {
             log.error("Delete RecursosCalculados failed", e);
@@ -92,13 +85,13 @@ public class TarifasLogic implements ITarifasLogic {
     }
 
     @Transactional(readOnly = true)
-    public Tarifas getTarifas(Long id) throws Exception {
+    public Tarifas getTarifasById(Long id) throws Exception {
         log.debug("Getting RecursosCalculados instance");
 
         Tarifas entity;
 
         try {
-            entity = recursosCalculadosDAO.findById(id);
+            entity = tarifasDAO.findById(id);
         } catch (Exception e) {
             log.error("Get RecursosCalculados failed", e);
             throw new ZMessManager().new FindingException("RecursosCalculados");

@@ -19,6 +19,6 @@ public class TarifasProyectosDetDAO extends HibernateDaoImpl<TarifasProyectosDet
         public static ITarifasProyectosDetDAO getFromApplicationContext(
                 ApplicationContext ctx) {
             return (ITarifasProyectosDetDAO) ctx.getBean(
-                    "TecnologiaTratamientoAguaDAO");
+                    "TarifasProyectosDetDAO");
         }
 }

@@ -2,7 +2,6 @@ package co.com.arcosoft.modelo;
 
 import java.util.Date;
 
-
 public class Tarifas implements java.io.Serializable {
     private Integer idTarifa;
     private String nombreRecurso;

@@ -78,11 +78,30 @@ public interface IBusinessDelegator2View {
 
 	public List<TecnologiaTratamientoAguaDetalle> getTecnologiaTratamientoAguaDetalle() throws Exception;
 
+//	Save Tarifas
+
 	public void saveTarifasProyectosDet(TarifasProyectosDet entity) throws Exception;
 
 	public void saveTarifas(Tarifas entity) throws Exception;
 
-	public List<Tarifas> getTarifas() throws Exception;
+	public void updateTarifas(Tarifas entity) throws Exception;
+
+	public void updateTarifasDet(TarifasProyectosDet entity) throws Exception;
+
+	public void deleteTarifas(Tarifas entity) throws Exception;
+
+	public void deleteTarifasDet(TarifasProyectosDet entity) throws Exception;
+
+	public Tarifas getTarifasById(Long tarifasId) throws Exception;
+
+	public List<Tarifas> getTarifas(Long alternativaId) throws Exception;
+
+	public TarifasProyectosDet findTarifaProyectoDetById(Long tarifasProyectosDetId) throws Exception;
+
+	public List<TarifasProyectosDet> findAllTarifasProyectosDet() throws Exception;
+
+
+//	End Tarifas
 
 	public void saveTecnologiaTratamientoAguaDetalle(TecnologiaTratamientoAguaDetalle entity) throws Exception;
 

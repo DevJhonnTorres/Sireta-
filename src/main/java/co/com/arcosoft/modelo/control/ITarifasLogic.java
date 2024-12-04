@@ -5,7 +5,7 @@ import co.com.arcosoft.modelo.Tarifas;
 import java.util.List;
 
 public interface ITarifasLogic {
-    public List<Tarifas> getTarifas() throws Exception;
+    public List<Tarifas> getTarifas(Long alternativaId) throws Exception;
 
     public void saveTarifas(Tarifas entity) throws Exception;
 
@@ -13,5 +13,5 @@ public interface ITarifasLogic {
 
     public void deleteTarifas(Tarifas entity) throws Exception;
 
-    public Tarifas getTarifas(Long id) throws Exception;
+    public Tarifas getTarifasById(Long id) throws Exception;
 }

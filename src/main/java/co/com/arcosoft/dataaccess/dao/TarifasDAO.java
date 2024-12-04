@@ -19,6 +19,6 @@ public class TarifasDAO extends HibernateDaoImpl<Tarifas, Long> implements ITari
     public static ITarifasDAO getFromApplicationContext(
             ApplicationContext ctx) {
         return (ITarifasDAO) ctx.getBean(
-                "TecnologiaTratamientoAguaDAO");
+                "TarifasDAO");
     }
 }

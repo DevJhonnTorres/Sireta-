@@ -196,8 +196,8 @@ public class BusinessDelegator2View implements IBusinessDelegator2View {
 		return tecnologiaTratamientoAguaLogic.getTecnologiaTratamientoAgua();
 	}
 
-	public List<Tarifas> getTarifas() throws Exception {
-		return tarifasLogic.getTarifas();
+	public List<Tarifas> getTarifas(Long alternativaId) throws Exception {
+		return tarifasLogic.getTarifas(alternativaId);
 	}
 
 	public void saveTarifas(Tarifas entity) throws Exception {
@@ -217,8 +217,36 @@ public class BusinessDelegator2View implements IBusinessDelegator2View {
 		tecnologiaTratamientoAguaLogic.deleteTecnologiaTratamientoAgua(entity);
 	}
 
+	public void updateTarifas(Tarifas entity) throws Exception {
+		tarifasLogic.updateTarifas(entity);
+	}
+
+	public void updateTarifasDet(TarifasProyectosDet entity) throws Exception {
+		tarifasProyectosDetLogic.updateRecursosCalculados(entity);
+	}
+
+	public void deleteTarifas(Tarifas entity) throws Exception {
+		tarifasLogic.deleteTarifas(entity);
+	}
+
+	public void deleteTarifasDet(TarifasProyectosDet entity) throws Exception {
+		tarifasProyectosDetLogic.deleteRecursosCalculados(entity);
+	}
+
+	public Tarifas getTarifasById(Long tarifasId) throws Exception {
+		return tarifasLogic.getTarifasById(tarifasId);
+	}
+
+	public TarifasProyectosDet findTarifaProyectoDetById(Long tarifasProyectosDetId) throws Exception {
+		return tarifasProyectosDetLogic.getRecursosCalculados(tarifasProyectosDetId);
+	}
+
+	public List<TarifasProyectosDet> findAllTarifasProyectosDet() throws Exception {
+		return tarifasProyectosDetLogic.getRecursosCalculados();
+	}
+
 	public void updateTecnologiaTratamientoAgua(TecnologiaTratamientoAgua entity,
-			List<TecnologiaTratamientoAguaDetalleDTO> dataDetalle) throws Exception {
+												List<TecnologiaTratamientoAguaDetalleDTO> dataDetalle) throws Exception {
 		tecnologiaTratamientoAguaLogic.updateTecnologiaTratamientoAgua(entity, dataDetalle);
 	}
 
