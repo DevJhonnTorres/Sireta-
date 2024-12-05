@@ -14,12 +14,12 @@ public class TarifasProyectosDetDTO {
     private Double costoPorKgDBO;
     private Double costoPorKgSST;
 
-    public TarifasProyectosDetDTO(String nombreRecurso, double valorUnitario, String tipoRecurso, double cantidadOriginal) {
+    public TarifasProyectosDetDTO(String nombreRecurso, double valorUnitario, String tipoRecurso, double cantidadOriginal, double caudalValor) {
         this.nombreRecurso = nombreRecurso;
         this.valorUnitario = valorUnitario;
         this.tipoRecurso = tipoRecurso;
         this.cantidadOriginal = cantidadOriginal;
-        this.caudalValor = 0.25;
+        this.caudalValor = caudalValor;
         this.numeroSuscriptores = 1500;
         this.costoPorKgDBO = 205.17;
         this.costoPorKgSST = 87.73;

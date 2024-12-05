@@ -24587,13 +24587,12 @@ public class AlternativasStaFinalView implements Serializable {
             }
         }
 
-        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
+        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos/1500/12);
         txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
-
-//        txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
         txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
         txtSubTotalCostosTasasAmbiental.setValue(subTotalCostosTasasAmbiental);
         txtTotalCostosTarifa.setValue(subTotalCostosAdministrativos + subTotalCostosInversion + subTotalCostosReposicion + subTotalCostosTasasAmbiental);
+
 
         // Hacer los campos readonly para evitar cambios manuales
         txtSubTotalCostosAdministrativos.setReadonly(true);
@@ -24602,7 +24601,6 @@ public class AlternativasStaFinalView implements Serializable {
         txtSubTotalCostosTasasAmbiental.setReadonly(true);
         txtTotalCostosTarifa.setReadonly(true);
     }
-
 
     private void guardarDetalleTarifa(TarifasProyectosDetDTO recurso, Tarifas tarifa, String tipo) throws Exception {
         try {
@@ -24780,9 +24778,13 @@ public void cargarTarifasGuardadas() throws Exception {
     public void calcularTarifas() throws Exception  {
         if (recursosCalculadosSecundaria == null) {
             recursosCalculadosSecundaria = new ArrayList<>();
+        }else {
+            recursosCalculadosSecundaria.clear();
         }
         if (recursosCalculadosPrimaria == null) {
             recursosCalculadosPrimaria = new ArrayList<>();
+        }else {
+            recursosCalculadosSecundaria.clear();
         }
 
         String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
@@ -24790,11 +24792,11 @@ public void cargarTarifasGuardadas() throws Exception {
 
         CalculoRecursosService calculoTarifasService = new CalculoRecursosService();
 
-        if (dataDetTarifasPrimaria != null && tecnologia1 != null) {
+        if (dataDetTarifasPrimaria != null && tecnologia1 != null && !tecnologia1.isEmpty()) {
             recursosCalculadosPrimaria = calculoTarifasService.calcularRecursos(dataDetTarifasPrimaria, tecnologia1);
         }
 
-        if (dataDetTarifasSecundaria != null && tecnologia2 != null) {
+        if (dataDetTarifasSecundaria != null && tecnologia2 != null && !tecnologia2.isEmpty()) {
             recursosCalculadosSecundaria = calculoTarifasService.calcularRecursos(dataDetTarifasSecundaria, tecnologia2);
         }
 
@@ -25013,7 +25015,7 @@ public void cargarTarifasGuardadas() throws Exception {
         }
     }
 
-    
+
     private BigDecimal subTotalCostosTasasAmbiental;
     private BigDecimal costoOperacionMantenimientoMedio;
     private BigDecimal costoInversionMedio;
