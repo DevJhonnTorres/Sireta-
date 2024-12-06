@@ -77,6 +77,8 @@ public class AlternativasStaFinalView implements Serializable {
     private String ocultarfacultativabafles;
     private String ocultarFanaerobio;
     private String ocultarHumedal;
+    
+    private Double subTotalCostosAdministrativosGlobal = 0.0;
     // variables humedal
     private InputText txtnitrogenoAmoniacalAfluente;
     private InputText txtHuarticalculosanchoM;
@@ -392,18 +394,117 @@ public class AlternativasStaFinalView implements Serializable {
     private InputText txtUasbdimenTiempoRetencionH;
     private InputText txtUasbdimenVelocidadMh;
     private InputText txtUasbdimenVolumenM3;
-    private double dbo = 0;
-    private double sst = 0; 
-    private double consumo = 0; 
-    private double subTotalCostosTasasAmbiental;
+    private InputText dbo;
+    private InputText sst; 
+    private InputText consumo; 
+    private InputText subTotalCostosTasasAmbiental;
 
-    private double costoInversion = 0; // Valor ingresado
-    private double costoOperacionMantenimiento = 0; // Valor ingresado
-    private double costoInversionMedio;
-    private double costoOperacionMantenimientoMedio;
+    private InputText costoInversion; // Valor ingresado
+    private InputText costoOperacionMantenimiento; // Valor ingresado
+    public void setDbo(InputText dbo) {
+		this.dbo = dbo;
+	}
 
-    private double subTotalCostosAdministrativos = 0; // Nuevo atributo
-    private double totalCostosTarifa; // Atributo para el total
+	public void setConsumo(InputText consumo) {
+		this.consumo = consumo;
+	}
+
+	public void setCostoInversion(InputText costoInversion) {
+		this.costoInversion = costoInversion;
+	}
+
+	public void setCostoOperacionMantenimiento(InputText costoOperacionMantenimiento) {
+		this.costoOperacionMantenimiento = costoOperacionMantenimiento;
+	}
+
+	
+	 
+	public Double getSubTotalCostosAdministrativosGlobal() {
+		return subTotalCostosAdministrativosGlobal;
+	}
+
+	public void setSubTotalCostosAdministrativosGlobal(Double subTotalCostosAdministrativosGlobal) {
+		this.subTotalCostosAdministrativosGlobal = subTotalCostosAdministrativosGlobal;
+	}
+
+	public InputText getCostoInversionMedio() {
+		return costoInversionMedio;
+	}
+
+	public void setCostoInversionMedio(InputText costoInversionMedio) {
+		this.costoInversionMedio = costoInversionMedio;
+	}
+
+	public InputText getSubTotalCostosAdministrativos() {
+		return subTotalCostosAdministrativos;
+	}
+
+	public void setSubTotalCostosAdministrativos(InputText subTotalCostosAdministrativos) {
+		this.subTotalCostosAdministrativos = subTotalCostosAdministrativos;
+	}
+
+	public InputText getSst() {
+		return sst;
+	}
+
+	public void setSst(InputText sst) {
+		this.sst = sst;
+	}
+
+	public InputText getSubTotalCostosTasasAmbiental() {
+		return subTotalCostosTasasAmbiental;
+	}
+
+	public void setSubTotalCostosTasasAmbiental(InputText subTotalCostosTasasAmbiental) {
+		this.subTotalCostosTasasAmbiental = subTotalCostosTasasAmbiental;
+	}
+
+	public InputText getCostoOperacionMantenimientoMedio() {
+		return costoOperacionMantenimientoMedio;
+	}
+
+	public void setCostoOperacionMantenimientoMedio(InputText costoOperacionMantenimientoMedio) {
+		this.costoOperacionMantenimientoMedio = costoOperacionMantenimientoMedio;
+	}
+
+	
+
+	public InputNumber getTotalCostosTarifa() {
+		return totalCostosTarifa;
+	}
+
+	public void setTotalCostosTarifa(InputNumber totalCostosTarifa) {
+		this.totalCostosTarifa = totalCostosTarifa;
+	}
+
+	public InputText getDbo() {
+		return dbo;
+	}
+
+	public InputText getConsumo() {
+		return consumo;
+	}
+
+	public InputText getCostoInversion() {
+		return costoInversion;
+	}
+
+	public InputText getCostoOperacionMantenimiento() {
+		return costoOperacionMantenimiento;
+	}
+
+
+
+	public void setCostos(List<ListaCostos> costos) {
+		this.costos = costos;
+	}
+
+
+	private InputText costoInversionMedio;
+    private InputText costoOperacionMantenimientoMedio;
+
+    private InputText subTotalCostosAdministrativos; // Nuevo atributo
+    private InputNumber totalCostosTarifa; // Atributo para el total
 
 
     // Variables facultiva unificacion
@@ -23610,7 +23711,11 @@ public class AlternativasStaFinalView implements Serializable {
                 ocultarTanqueSeptico = "true";
 
             }
-
+            calcularTasaAmbiental();
+            calcularCostoInversionMedio();
+            calcularCostoOperacionMantenimientoMedio();
+            calcularTotalCostosTarifa();
+            
         } catch (Exception e) {
             // TODO Auto-generated catch block
             e.printStackTrace();
@@ -24265,6 +24370,10 @@ public class AlternativasStaFinalView implements Serializable {
                 ocultarTanqueSeptico = "true";
 
             }
+            calcularTasaAmbiental();
+            calcularCostoInversionMedio();
+            calcularCostoOperacionMantenimientoMedio();
+            calcularTotalCostosTarifa();
 
         } catch (Exception e) {
             // TODO Auto-generated catch block
@@ -24523,6 +24632,9 @@ public class AlternativasStaFinalView implements Serializable {
         Double subTotalCostosInversion = 0.0;
         Double subTotalCostosReposicion = 0.0;
         Double subTotalCostosTasasAmbiental = 0.0;
+     // Declaración global al nivel de la clase
+        
+
         
         for (TecnologiaTratamientoAguaDetalleDTO dataDet : dataDetTarifasPrimaria) {
             switch (dataDet.getTipoRecurso()) {
@@ -24540,19 +24652,24 @@ public class AlternativasStaFinalView implements Serializable {
                     break;
             }
         }
+        
 
         txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
-        txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
-        txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
+        subTotalCostosAdministrativosGlobal=FacesUtils.checkDouble(txtSubTotalCostosAdministrativos);
+        if(subTotalCostosAdministrativosGlobal==null) {
+        	subTotalCostosAdministrativosGlobal =0.0;
+        }
+       // txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
+       // txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
     
-        txtTotalCostosTarifa.setValue(subTotalCostosAdministrativos + subTotalCostosInversion + subTotalCostosReposicion + subTotalCostosTasasAmbiental);
+    //    txtTotalCostosTarifa.setValue(subTotalCostosAdministrativos + subTotalCostosInversion + subTotalCostosReposicion + subTotalCostosTasasAmbiental);
 
         // Hacer los campos readonly para evitar cambios manuales
         txtSubTotalCostosAdministrativos.setReadonly(true);
-        txtSubTotalCostosInversion.setReadonly(true);
-        txtSubTotalCostosReposicion.setReadonly(true);
-        txtSubTotalCostosTasasAmbiental.setReadonly(true);
-        txtTotalCostosTarifa.setReadonly(true);
+      //  txtSubTotalCostosInversion.setReadonly(true);
+     //   txtSubTotalCostosReposicion.setReadonly(true);
+      //  txtSubTotalCostosTasasAmbiental.setReadonly(true);
+    //    txtTotalCostosTarifa.setReadonly(true);
     }
 
     public void calcularTarifas() throws Exception  {
@@ -24705,86 +24822,10 @@ public class AlternativasStaFinalView implements Serializable {
 
 
 
-    txtSubTotalCostosTasasAmbiental.getValue(subTotalCostosTasasAmbiental);
+    
 
    
-    // Getters y Setters
-    public double getDbo() {
-        return dbo;
-    }
-
-    public void setDbo(double dbo) {
-        this.dbo = dbo;
-        calcularTasaAmbiental();
-        calcularTotalCostosTarifa();
-    }
-
-    public double getSst() {
-        return sst;
-    }
-
-    public void setSst(double sst) {
-        this.sst = sst;
-        calcularTasaAmbiental();
-        calcularTotalCostosTarifa();
-    }
-
-    public double getConsumo() {
-        return consumo;
-    }
-
-    public void setConsumo(double consumo) {
-        this.consumo = consumo;
-        calcularTasaAmbiental();
-        calcularCostoInversionMedio();
-        calcularCostoOperacionMantenimientoMedio();
-        calcularTotalCostosTarifa();
-    }
-
-    public double getCostoInversion() {
-        return costoInversion;
-    }
-
-    public void setCostoInversion(double costoInversion) {
-        this.costoInversion = costoInversion;
-        calcularCostoInversionMedio();
-        calcularTotalCostosTarifa();
-    }
-
-    public double getCostoOperacionMantenimiento() {
-        return costoOperacionMantenimiento;
-    }
-
-    public void setCostoOperacionMantenimiento(double costoOperacionMantenimiento) {
-        this.costoOperacionMantenimiento = costoOperacionMantenimiento;
-        calcularCostoOperacionMantenimientoMedio();
-        calcularTotalCostosTarifa();
-    }
-
-    public double getSubTotalCostosTasasAmbiental() {
-        return subTotalCostosTasasAmbiental;
-    }
-
-    public double getCostoInversionMedio() {
-        return costoInversionMedio;
-    }
-
-    public double getCostoOperacionMantenimientoMedio() {
-        return costoOperacionMantenimientoMedio;
-    }
-
-    public double getSubTotalCostosAdministrativos() {
-        return subTotalCostosAdministrativos;
-    }
-
-    public void setSubTotalCostosAdministrativos(double subTotalCostosAdministrativos) {
-        this.subTotalCostosAdministrativos = subTotalCostosAdministrativos;
-        calcularTotalCostosTarifa();
-    }
-
-    public double getTotalCostosTarifa() {
-        return totalCostosTarifa;
-    }
+     
 
     // Métodos de cálculo
 
@@ -24793,43 +24834,52 @@ public class AlternativasStaFinalView implements Serializable {
     
     {
         System.out.println("calculando..."+consumo);
-    	if (consumo > 0) {
-            subTotalCostosTasasAmbiental = ((dbo * 205.17) + (sst * 87.73)) / consumo;
+        Double consu = FacesUtils.checkDouble(consumo);
+        Double dboD = FacesUtils.checkDouble(dbo);
+        Double sstD = FacesUtils.checkDouble(sst);
+        if (consu!=null && consu > 0) {
+            subTotalCostosTasasAmbiental .setValue(((dboD * 205.17) + (sstD * 87.73)) / consu);
             
             System.out.print ("Consumo > 0"+subTotalCostosTasasAmbiental);
             
            
         } else {
-            subTotalCostosTasasAmbiental = 0;
+            subTotalCostosTasasAmbiental .setValue(0);
         }
         
     }
 
     // Cálculo del Costo Medio de Inversión
     public void calcularCostoInversionMedio() {
-        if (consumo > 0) {
-            costoInversionMedio = costoInversion / consumo;
+    	Double consu = FacesUtils.checkDouble(consumo);
+    	Double costoInversionD = FacesUtils.checkDouble(costoInversion);
+        if (consu!=null && consu > 0) {
+            costoInversionMedio .setValue(costoInversionD / consu);
             System.out.print ("Consumo > 0"+costoInversionMedio);
         } else {
-            costoInversionMedio = 0;
+            costoInversionMedio.setValue(0);
         }
     }
 
     // Cálculo del Costo Medio de Operación y Mantenimiento
     public void calcularCostoOperacionMantenimientoMedio() {
-        if (consumo > 0) {
-            costoOperacionMantenimientoMedio = costoOperacionMantenimiento / consumo;
+    	Double consu = FacesUtils.checkDouble(consumo);
+    	Double costoOm = FacesUtils.checkDouble(costoOperacionMantenimiento);
+        if (consu!=null && consu > 0) {
+            costoOperacionMantenimientoMedio.setValue( costoOm/ consu);
         } else {
-            costoOperacionMantenimientoMedio = 0;
+            costoOperacionMantenimientoMedio.setValue(0);
         }
     }
 
     // Cálculo del Total de Tarifas
     public void calcularTotalCostosTarifa() {
-        totalCostosTarifa = subTotalCostosTasasAmbiental 
-                + costoOperacionMantenimientoMedio 
-                + costoInversionMedio 
-                + subTotalCostosAdministrativos;
+    	Double c1 = FacesUtils.checkDouble(subTotalCostosTasasAmbiental);
+        Double c2 = FacesUtils.checkDouble(costoOperacionMantenimientoMedio);
+        Double c3 = FacesUtils.checkDouble(costoInversionMedio);
+        Double c4 = +subTotalCostosAdministrativosGlobal;
+        
+        totalCostosTarifa.setValue(c1+c2+c3+c4);;
         
     }
 

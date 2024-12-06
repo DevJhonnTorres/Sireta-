@@ -90,11 +90,11 @@
 						<div class="card">
 							<h5>BIENVENIDO</h5>
 							<p:accordionPanel multiple="true" widgetVar="multiple"
-								scrollIntoView="center"
+								scrollIntoView="center" id="acordionPanelTarifas"
 								style="max-height: 500px; overflow-y: auto;">
 
 
-								<p:tab title="INGRESA TUS DATOS">
+								<p:tab title="INGRESA TUS DATOS" id="tabDatosTatifas">
 									<p:panel id="panelCostoFinalTarifas"
 										header="Costo Final Tarifas Primaria">
 										<h:panelGrid id="tablaCostoFinalTarifasPrimaria" columns="1"
@@ -103,27 +103,24 @@
 											<!-- Campo para Kg DBO -->
 											<h:outputLabel for="txtDBO" value="Ingresar la cantidad de DBO en Kg:"
 												style="text-align: left;" />
-											<p:inputText id="txtDBO" value="#{alternativasStaFinalView.dbo}">
-												<p:ajax event="blur" process="@this" update="costoFinal"
-													listener="#{alternativasStaFinalView.calcularTasaAmbiental}" />
+											<p:inputText id="txtDBO" binding="#{alternativasStaFinalView.dbo}">
+												
 											</p:inputText>
 
 											<!-- Campo para Kg SST -->
 											<h:outputLabel for="txtSST"
 												value="Ingresar la cantidad de SST en Kg :"
 												style="text-align: left;" />
-											<p:inputText id="txtSST" value="#{alternativasStaFinalView.sst}">
-												<p:ajax event="blur" process="@this" update="costoFinal"
-													listener="#{alternativasStaFinalView.calcularTasaAmbiental}" />
+											<p:inputText id="txtSST" binding="#{alternativasStaFinalView.sst}">
+												
 											</p:inputText>
 
 											<!-- Campo para Consumo M3 -->
 											<h:outputLabel for="txtExtra" value="Ingresar Consumo M3:"
 												style="text-align: left;" />
 											<p:inputText id="txtExtra"
-												value="#{alternativasStaFinalView.consumo}">
-												<p:ajax event="blur" process="@this" update="costoFinal"
-													listener="#{alternativasStaFinalView.calcularTasaAmbiental}" />
+												binding="#{alternativasStaFinalView.consumo}">
+												
 											</p:inputText>
 
 											<!-- Costo Ambiental -->
@@ -133,16 +130,14 @@
 											<h:outputLabel for="txtCostoInversion"
 												value="Costo de Inversión Total:" style="text-align: left;" />
 											<p:inputText id="txtCostoInversion"
-												value="#{alternativasStaFinalView.costoInversion}">
-												<p:ajax event="blur" process="@this"
-													update="costoInversionMedio"
-													listener="#{alternativasStaFinalView.calcularCostoInversionMedio}" />
+												binding="#{alternativasStaFinalView.costoInversion}">
+												
 											</p:inputText>
 
 											<h:outputLabel value="Costo Inversión Medio:"
 												style="display: none;" />
-											<h:outputText id="costoInversionMedio"
-												value="#{alternativasStaFinalView.costoInversionMedio}"
+											<p:inputText id="costoInversionMedio"
+												binding="#{alternativasStaFinalView.costoInversionMedio}"
 												style="display: none;" />
 
 											<p:message for="txtCostoInversion" />
@@ -152,15 +147,13 @@
 												value="Costo de Operación y Mantenimiento Total:"
 												style="text-align: left;" />
 											<p:inputText id="txtCostoOperacion"
-												value="#{alternativasStaFinalView.costoOperacionMantenimiento}">
-												<p:ajax event="blur" process="@this"
-													update="costoOperacionMedio"
-													listener="#{alternativasStaFinalView.calcularCostoOperacionMantenimientoMedio}" />
+												binding="#{alternativasStaFinalView.costoOperacionMantenimiento}">
+												
 											</p:inputText>
 											<h:outputLabel value="Costo Ambiental:"
 												style="display: none;" />
-											<h:outputText id="costoFinal"
-												value="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
+											<p:inputText id="costoFinal"
+												binding="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
 												style="display: none;" />
 
 											<p:message for="txtDBO" />
@@ -169,8 +162,8 @@
 
 											<h:outputLabel value="Costo Operación Medio:"
 												style="display: none;" />
-											<h:outputText id="costoOperacionMedio"
-												value="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
+											<p:inputText id="costoOperacionMedio"
+												binding="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
 												style="display: none;" />
 
 											<p:message for="txtCostoOperacion" />
@@ -223,10 +216,10 @@
                                                   itemValue="tanque_sep"/>
 
                                     <p:ajax
-                                            process="@this,txtTipoTecnologiaTarifas, txtPrimarioOsecunTarifas"
+                                            process="@all"
                                             listener="#{alternativasStaFinalView.ocultarTecnologiasTarifas}"
-                                            update=":formDialogTarifas"
-                                            :update=":formDialogTarifas:tabMapaTarifas:tabViewCostosTarifas:tablaTarifasSecundariaTarifas"
+                                            
+                                            update=":formDialogTarifas:tabMapaTarifas:acordionPanelTarifas:tabCostos"                                         
 
                                     />
 
@@ -277,7 +270,7 @@
                         </p:panel>
                     </p:tab>
 
-								<p:tab title="TABLA DE COSTOS">
+								<p:tab title="TABLA DE COSTOS" id="tabCostos">
 									<p:panel
 										title="COSTOS ADMINISTRATIVOS / INVERSIÓN / REPOSICIÓN /  TASAS AMBIENTALES"
 										id="tabViewCostosTarifas">
@@ -454,13 +447,11 @@
 														<h:panelGrid columns="1">
 															<p:outputLabel
 																value="SubTotal Costos Medios de Inversión"></p:outputLabel>
-															<p:inputNumber id="subTotalCostosInversion"
+															<p:inputText id="subTotalCostosInversion"
 																disabled="false" style="font-size: 0.9em;"
-																value="#{alternativasStaFinalView.costoInversionMedio}" size="14">
-																<p:ajax event="blur"
-																	listener="#{alternativasStaFinalView.calcularTotalCostosTarifa}"
-																	update="totalCostosTarifa" />
-															</p:inputNumber>
+																binding="#{alternativasStaFinalView.costoInversionMedio}" size="14">
+																
+															</p:inputText>
 
 
 
@@ -471,14 +462,12 @@
 														<h:panelGrid columns="1">
 															<p:outputLabel
 																value="SubTotal Costos Medios de Operación y Mantenimiento"></p:outputLabel>
-															<p:inputNumber id="subTotalCostosOperacionMantenimiento"
+															<p:inputText id="subTotalCostosOperacionMantenimiento"
 																disabled="false" style="font-size: 0.9em;"
-																value="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
+																binding="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
 																size="14">
-																<p:ajax event="blur"
-																	listener="#{alternativasStaFinalView.calcularTotalCostosTarifa}"
-																	update="totalCostosTarifa" />
-															</p:inputNumber>
+																
+															</p:inputText>
 														</h:panelGrid>
 													</p:column>
 
@@ -488,11 +477,11 @@
 														<h:panelGrid columns="1">
 															<p:outputLabel
 																value="SubTotal Costos Medios de Tasa Ambiental"></p:outputLabel>
-															<p:inputNumber id="subTotalCostosTasasAmbiental"
+															<p:inputText id="subTotalCostosTasasAmbiental"
 																disabled="false" style="font-size: 0.9em;"
-																value="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
+																binding="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
 																size="14">
-															</p:inputNumber>
+															</p:inputText>
 
 														</h:panelGrid>
 													</p:column>
@@ -502,7 +491,7 @@
 
 															<p:outputLabel value="Total Tarifas"></p:outputLabel>
 															<p:inputNumber id="totalCostosTarifa" disabled="false"
-																value="#{alternativasStaFinalView.totalCostosTarifa}"
+																binding="#{alternativasStaFinalView.totalCostosTarifa}"
 																style="font-size: 0.9em;" size="14">
 															</p:inputNumber>
 														</h:panelGrid>
@@ -644,72 +633,7 @@
 												</p:column>
 
 											</p:dataTable>
-											<p:panelGrid id="panelGridSubTotales2Tarifas">
-												<p:row>
-
-												
-
-													<p:column style="text-align:right">
-														<h:panelGrid columns="1">
-															<p:outputLabel
-																value="SubTotal Costos Medios de Inversión"></p:outputLabel>
-															<p:inputNumber id="subTotalCostosInversion2"
-																disabled="false" style="font-size: 0.9em;"
-																value="#{alternativasStaFinalView.costoInversionMedio}" size="14">
-																<p:ajax event="blur"
-																	listener="#{alternativasStaFinalView.calcularTotalCostosTarifa}"
-																	update="totalCostosTarifa" />
-															</p:inputNumber>
-
-
-
-														</h:panelGrid>
-													</p:column>
-
-													<p:column style="text-align:right">
-														<h:panelGrid columns="1">
-															<p:outputLabel
-																value="SubTotal Costos Medios de Operación y Mantenimiento"></p:outputLabel>
-															<p:inputNumber id="subTotalCostosOperacionMantenimiento2"
-																disabled="false" style="font-size: 0.9em;"
-																value="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
-																size="14">
-																<p:ajax event="blur"
-																	listener="#{alternativasStaFinalView.calcularTotalCostosTarifa}"
-																	update="totalCostosTarifa" />
-															</p:inputNumber>
-														</h:panelGrid>
-													</p:column>
-
-
-
-													<p:column style="text-align:right">
-														<h:panelGrid columns="1">
-															<p:outputLabel
-																value="SubTotal Costos Medios de Tasa Ambiental"></p:outputLabel>
-															<p:inputNumber id="subTotalCostosTasasAmbiental2"
-																disabled="false" style="font-size: 0.9em;"
-																value="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
-																size="14">
-															</p:inputNumber>
-
-														</h:panelGrid>
-													</p:column>
-
-													<p:column style="text-align:right">
-														<h:panelGrid columns="1">
-
-															<p:outputLabel value="Total Tarifas"></p:outputLabel>
-															<p:inputNumber id="totalCostosTarifa2" disabled="false"
-																value="#{alternativasStaFinalView.totalCostosTarifa}"
-																style="font-size: 0.9em;" size="14">
-															</p:inputNumber>
-														</h:panelGrid>
-													</p:column>
-
-
-												</p:row>
-											</p:panelGrid>
+											
 
 
 											<!-- Tabla para mostrar tarifas calculadas para tecnología primaria -->
@@ -789,6 +713,8 @@
 									</p:panel>
 
 								</p:tab>
+							
+							
 							</p:accordionPanel>
 						</div>
 					</p:tab>
