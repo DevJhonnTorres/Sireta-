@@ -69,15 +69,12 @@ public class TarifasLogic implements ITarifasLogic {
 
     @Transactional(propagation = Propagation.REQUIRED, readOnly = false)
     public void deleteTarifas(Tarifas entity) throws Exception {
-        log.debug("Deleting RecursosCalculados instance");
-
         try {
             if (entity == null) {
                 throw new ZMessManager().new NullEntityExcepcion("RecursosCalculados");
             }
 
             tarifasDAO.delete(entity);
-            log.debug("Delete RecursosCalculados successful");
         } catch (Exception e) {
             log.error("Delete RecursosCalculados failed", e);
             throw e;

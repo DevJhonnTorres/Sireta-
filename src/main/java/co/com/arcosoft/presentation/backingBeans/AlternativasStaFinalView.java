@@ -16,6 +16,7 @@ import org.primefaces.component.inputtextarea.InputTextarea;
 import org.primefaces.component.selectonemenu.SelectOneMenu;
 import org.primefaces.component.selectoneradio.SelectOneRadio;
 import org.primefaces.event.CellEditEvent;
+import org.primefaces.event.RowEditEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
@@ -62,6 +63,15 @@ public class AlternativasStaFinalView implements Serializable {
     private List<TarifasProyectosDetDTO> recursosCalculadosSecundaria;
     private List<TarifasProyectosDetDTO> recursosCalculadosPrimaria;
 
+    public TarifasDTO getSelectedTarifa() {
+        return selectedTarifa;
+    }
+
+    public void setSelectedTarifa(TarifasDTO selectedTarifa) {
+        this.selectedTarifa = selectedTarifa;
+    }
+
+    private TarifasDTO selectedTarifa;
     private Tarifas entityTarifa;
     private TarifasProyectosDet entityTarifaDet;
     private List<ListaRecursosTtaguaDTO> listaRecursosTtagua;
@@ -4799,45 +4809,36 @@ public class AlternativasStaFinalView implements Serializable {
 
     }
 
-    public void onCellEditTarifas(CellEditEvent event) throws Exception {
-        Long alternativaStaId = entity.getAlternativaStaId();
-        String columnaCell = event.getColumn().getHeaderText();
+    public void onRowEditTarifas(RowEditEvent event) {
+        Tarifas tarifaEditada = (Tarifas) event.getObject();
 
-        Object oldValue = event.getOldValue();
-        Object newValue = event.getNewValue();
+        try {
+            businessDelegator2View.updateTarifas(tarifaEditada);
 
-        if (alternativaStaId != null) {
-            selectTarifasDTO = (TarifasDTO) (event.getComponent().getAttributes().get("selectTarifasDTO"));
-
-            if (selectTarifasDTO.getIdTarifa() != null){
-                if (newValue != null) {
-                    entityTarifa = null;
-                    Long id = Long.valueOf(selectTarifasDTO.getIdTarifa());
-                    entityTarifa = businessDelegator2View.getTarifasById(id);
-
-                    if (columnaCell.equals("nombre_alternativa"))
-                    {
-                        entityTarifa.setNombreRecurso(newValue.toString());
-                    }
-
-                    if (columnaCell.equals("descripcion"))
-                    {
-                        entityTarifa.setDescripcion(newValue.toString());
-                    }
-
-                    businessDelegator2View.updateTarifas(entityTarifa);
-
-                    entityTarifa = null;
-                    dataDetTarifasGuardadas = null;
-                    cargarTarifasGuardadas();
-
-                }
-
-            }
-            FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Actualizado Correctamente", "Old: " + oldValue + ", New:" + newValue);
+            FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Actualizado Correctamente", "ID: " + tarifaEditada.getIdTarifa());
             FacesContext.getCurrentInstance().addMessage(null, msg);
+
+            cargarTarifasGuardadas();
+        } catch (Exception e) {
+            FacesMessage errorMsg = new FacesMessage(FacesMessage.SEVERITY_ERROR, "Error de Actualización", e.getMessage());
+            FacesContext.getCurrentInstance().addMessage(null, errorMsg);
+            e.printStackTrace();
         }
     }
+
+    public void onRowEditCancelTarifas(RowEditEvent event) {
+        Tarifas tarifaCancelada = (Tarifas) event.getObject();
+        FacesMessage msg = new FacesMessage(FacesMessage.SEVERITY_INFO, "Edición Cancelada", "ID: " + tarifaCancelada.getIdTarifa());
+        FacesContext.getCurrentInstance().addMessage(null, msg);
+    }
+
+    public void deleteTarifa(Tarifas tarifa) throws Exception {
+        dataDetTarifasGuardadas.remove(tarifa);
+        businessDelegator2View.deleteTarifas(tarifa);
+        FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_INFO, "Tarifa eliminada", "La tarifa ha sido eliminada con éxito."));
+    }
+
 
     public List<ListaRecursosTtaguaDTO> getListaRecursosTtagua() {
         return listaRecursosTtagua;

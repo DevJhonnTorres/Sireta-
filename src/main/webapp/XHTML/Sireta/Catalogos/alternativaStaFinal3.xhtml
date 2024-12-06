@@ -73,7 +73,6 @@
 
                 </p:dataTable>
             </p:panel>
-
         </h:form>
 
         <p:dialog id="dialogCalcularTarifas" appendTo="@(body)"
@@ -237,8 +236,7 @@
                                                              update=":formDialogTarifas"
                                                              :update="tabCostosTarifas, panelCostosTarifas, tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria, tabCostosSecundarioTarifas, :formDialogTarifas:tabMapaTarifas:tablaTarifasGuardadas"
                                                              process="@this txtTipoTecnologiaTarifas txtTipoTecnologia2Tarifas"
-                                                             icon="pi pi-check" style="margin-top:10px;"
-                                                             oncomplete="PF('dialogCalcularTarifas').show();" />
+                                                             icon="pi pi-check" style="margin-top:10px;"/>
 
 
                                             <p:inputText style="visibility:hidden"
@@ -790,99 +788,97 @@
                     </p:tab>
 
                     <p:tab title="Tarifas Guardadas" id="tabTarifasSaved">
-                        <p:messages id="msgs" showDetail="true" autoUpdate="true" />
-                            <p:panel header="Tarifas Guardadas" widgetVar="panelTarifasGuardadas" id="panelTarifasGuardadas">
-                                <p:dataTable var="tarifa" value="#{alternativasStaFinalView.dataDetTarifasGuardadas}"
-                                             editable="true"
-                                             editMode="cell"
-                                             id="tablaTarifasGuardadas"
-                                             rowKey="#{tarifa.idTarifa}">
+                        <p:dataTable id="tablaTarifasGuardadas"
+                                     value="#{alternativasStaFinalView.dataDetTarifasGuardadas}"
+                                     var="tarifa"
+                                     editable="true"
+                                     editMode="row"
+                                     rowKey="#{tarifa.idTarifa}"
+                                     paginator="true" rows="10"
+                                     style="margin-top:10px">
 
-                                    <p:ajax event="cellEdit"
-                                            listener="#{alternativasStaFinalView.onCellEditTarifas}"
-                                            update=":formDialogTarifas:tabMapaTarifas:msgs,@this" />
+                            <p:ajax event="rowEdit"
+                                    listener="#{alternativasStaFinalView.onRowEditTarifas}"
+                                    update=":formDialogTarifas:msgTarifas, :formDialogTarifas:tabMapaTarifas:tablaTarifasGuardadas" />
+                            <p:ajax event="rowEditCancel"
+                                    listener="#{alternativasStaFinalView.onRowEditCancelTarifas}"
+                                    update=":formDialogTarifas:msgTarifas, :formDialogTarifas:tabMapaTarifas:tablaTarifasGuardadas" />
 
-                                    <f:attribute name="selectTarifasDTO"
-                                                 value="#{tarifa}" />
+                            <p:column headerText="ID">
+                                <h:outputText value="#{tarifa.idTarifa}" />
+                            </p:column>
 
-                                    <p:column headerText="ID">
-                                        <h:outputText value="#{tarifa.idTarifa}" />
-                                    </p:column>
+                            <p:column headerText="Nombre Recurso">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:outputText value="#{tarifa.nombreRecurso}" />
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <p:inputText value="#{tarifa.nombreRecurso}" />
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
 
-                                    <p:column headerText="Nombre Recurso">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText value="#{tarifa.nombreRecurso}" />
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText value="#{tarifa.nombreRecurso}" />
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
+                            <p:column headerText="Descripción">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:outputText value="#{tarifa.descripcion}" />
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <p:inputTextarea value="#{tarifa.descripcion}" />
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
 
-                                    <p:column headerText="Descripción">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText value="#{tarifa.descripcion}" />
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputTextarea value="#{tarifa.descripcion}" />
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
+                            <p:column headerText="Fecha Ingreso">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:outputText value="#{tarifa.fechaIngreso}">
+                                            <f:convertDateTime pattern="dd/MM/yyyy" />
+                                        </h:outputText>
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <p:calendar value="#{tarifa.fechaIngreso}" pattern="dd/MM/yyyy" />
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
 
-                                    <p:column headerText="Fecha Ingreso">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText value="#{tarifa.fechaIngreso}">
-                                                    <f:convertDateTime pattern="dd/MM/yyyy" />
-                                                </h:outputText>
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:calendar value="#{tarifa.fechaIngreso}" pattern="dd/MM/yyyy" />
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
+                            <p:column headerText="Usuario Ingreso">
+                                <p:cellEditor>
+                                    <f:facet name="output">
+                                        <h:outputText value="#{tarifa.usuarioIngreso}" />
+                                    </f:facet>
+                                    <f:facet name="input">
+                                        <p:inputText value="#{tarifa.usuarioIngreso}" />
+                                    </f:facet>
+                                </p:cellEditor>
+                            </p:column>
 
-                                    <p:column headerText="Usuario Ingreso">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText value="#{tarifa.usuarioIngreso}" />
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputText value="#{tarifa.usuarioIngreso}" />
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
+                            <p:column headerText="Cantidad">
+                                <h:outputText value="#{tarifa.cantidad}" />
+                            </p:column>
 
-                                    <p:column headerText="Cantidad">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText value="#{tarifa.cantidad}" />
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputNumber value="#{tarifa.cantidad}" />
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
+                            <p:column headerText="Valor Unitario">
+                                <h:outputText value="#{tarifa.valorUnitario}" />
+                            </p:column>
 
-                                    <p:column headerText="Valor Unitario">
-                                        <p:cellEditor>
-                                            <f:facet name="output">
-                                                <h:outputText value="#{tarifa.valorUnitario}" />
-                                            </f:facet>
-                                            <f:facet name="input">
-                                                <p:inputNumber value="#{tarifa.valorUnitario}" />
-                                            </f:facet>
-                                        </p:cellEditor>
-                                    </p:column>
+                            <p:column headerText="Tipo Tecnología">
+                                <h:outputText value="#{tarifa.tipoTecnologia}" />
+                            </p:column>
 
-                                    <p:column headerText="Tipo Tecnología">
-                                        <h:outputText value="#{tarifa.tipoTecnologia}" />
-                                    </p:column>
+                            <p:column headerText="Eliminar" style="width:100px; text-align:center;">
+                                <p:commandButton icon="pi pi-trash" styleClass="p-button-danger"
+                                                 action="#{alternativasStaFinalView.deleteTarifa(tarifa)}"
+                                                 update="tablaTarifasGuardadas"
+                                                 title="Eliminar esta tarifa" />
+                            </p:column>
 
-                                </p:dataTable>
-                            </p:panel>
+                            <p:column headerText="Opciones" style="width:100px;">
+                                <p:rowEditor />
+                            </p:column>
+
+                        </p:dataTable>
+
                     </p:tab>
                 </p:tabView>
             </h:form>
