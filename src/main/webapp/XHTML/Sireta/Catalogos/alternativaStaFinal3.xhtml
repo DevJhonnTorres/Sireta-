@@ -734,7 +734,8 @@
                                                      placeholder="Ingrese una descripción" style="width:100%;" />
                                         <p:commandButton value="Guardar"
                                                          action="#{alternativasStaFinalView.guardarTarifas}"
-                                                         update="panelGuardarTarifas tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria"
+                                                         update=":formDialogTarifas:tabMapaTarifas:tablaTarifasGuardadas,panelGuardarTarifas tablaCostoFinalTarifasPrimaria, tablaCostoFinalTarifasSecundaria, :formDialogTarifas:msgTarifas"
+                                                         :update=":formDialogTarifas"
                                                          process="@this descripcion1 descripcion2"
                                                          icon="pi pi-check"
                                                          style="margin-top:10px;" />

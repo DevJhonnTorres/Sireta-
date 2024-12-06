@@ -24792,7 +24792,11 @@ public class AlternativasStaFinalView implements Serializable {
                 guardarTarifa(tecnologia2, "Secundaria", descripcion2);
             }
 
+            FacesMessage msg = new FacesMessage("Guardar Tarifa");
+            msg.setSeverity(FacesMessage.SEVERITY_INFO);
+            FacesContext.getCurrentInstance().addMessage(null, msg);
             FacesUtils.addInfoMessage(ZMessManager.ENTITY_SUCCESFULLYSAVED);
+
         } catch (Exception e) {
             System.err.println("Error al guardar las tarifas: " + e.getMessage());
             FacesUtils.addErrorMessage(e.getMessage());
@@ -24801,90 +24805,6 @@ public class AlternativasStaFinalView implements Serializable {
 
         return "";
     }
-
-
-//
-//    private void editarTarifa(String tecnologia, String tipo, String descripcion, Long idTarifa) throws Exception {
-//        try {
-//            // Buscar la tarifa existente
-//            Tarifas entityTarifa = businessDelegator2View.getTarifas(idTarifa);
-//
-//            if (entityTarifa == null) {
-//                throw new Exception("No se encontró la tarifa con el ID: " + idTarifa);
-//            }
-//
-//            // Actualizar los valores de la tarifa
-//            entityTarifa.setNombreRecurso(entity.getNombre());
-//            entityTarifa.setUsuarioIngreso("Juan"); // Actualizar usuario
-//            entityTarifa.setDescripcion(descripcion);
-//
-//            LocalDateTime now = LocalDateTime.now();
-//            Date date = Date.from(now.atZone(ZoneId.systemDefault()).toInstant());
-//            entityTarifa.setFechaIngreso(date);
-//
-//            entityTarifa.setTipoTecnologia(tecnologia);
-//            entityTarifa.setAlternativaStaId(entity);
-//
-//            businessDelegator2View.updateTarifas(entityTarifa); // Método para actualizar la tarifa
-//
-//            TarifasProyectosDet detallesExistentes = businessDelegator2View.findTarifaProyectoDetById(idTarifa);
-//
-//            if ("Primaria".equals(tipo) && recursosCalculadosPrimaria != null && !recursosCalculadosPrimaria.isEmpty()) {
-//                for (TarifasProyectosDetDTO recurso : recursosCalculadosPrimaria) {
-//                    TarifasProyectosDet detalleExistente = detallesExistentes.stream()
-//                            .filter(det -> det.getNombreRecurso().equals(recurso.getNombreRecurso()))
-//                            .findFirst()
-//                            .orElse(null);
-//
-//                    if (detalleExistente != null) {
-//                        // Actualizar detalle existente
-//                        detalleExistente.setDedicacion(recurso.getDedicacion());
-//                        detalleExistente.setNumeroSuscriptores(recurso.getNumeroSuscriptores());
-//                        detalleExistente.setVrAnio(recurso.getVrAnio());
-//                        detalleExistente.setValorUnitario(recurso.getValorUnitario());
-//                        detalleExistente.setVrMes(recurso.getVrMes());
-//                        detalleExistente.setCantidad(recurso.getCantidad());
-//                        detalleExistente.setCaudalValor(recurso.getCaudalValor());
-//                        detalleExistente.setTipoRecurso(tipo);
-//
-//                        businessDelegator2View.updateTarifasDet(detalleExistente);
-//                    } else {
-//                        // Crear nuevo detalle si no existe
-//                        guardarDetalleTarifa(recurso, entityTarifa, tipo);
-//                    }
-//                }
-//            }
-//
-//            if ("Secundaria".equals(tipo) && recursosCalculadosSecundaria != null && !recursosCalculadosSecundaria.isEmpty()) {
-//                for (TarifasProyectosDetDTO recurso : recursosCalculadosSecundaria) {
-//                    // Similar lógica para "Secundaria"
-//                    TarifasProyectosDet detalleExistente = detallesExistentes.stream()
-//                            .filter(det -> det.getNombreRecurso().equals(recurso.getNombreRecurso()))
-//                            .findFirst()
-//                            .orElse(null);
-//
-//                    if (detalleExistente != null) {
-//                        detalleExistente.setDedicacion(recurso.getDedicacion());
-//                        detalleExistente.setNumeroSuscriptores(recurso.getNumeroSuscriptores());
-//                        detalleExistente.setVrAnio(recurso.getVrAnio());
-//                        detalleExistente.setValorUnitario(recurso.getValorUnitario());
-//                        detalleExistente.setVrMes(recurso.getVrMes());
-//                        detalleExistente.setCantidad(recurso.getCantidad());
-//                        detalleExistente.setCaudalValor(recurso.getCaudalValor());
-//                        detalleExistente.setTipoRecurso(tipo);
-//
-//                        businessDelegator2View.updateTarifasDet(detalleExistente);
-//                    } else {
-//                        guardarDetalleTarifa(recurso, entityTarifa, tipo);
-//                    }
-//                }
-//            }
-//        } catch (Exception e) {
-//            System.err.println("Error al editar tarifa: " + e.getMessage());
-//            throw e;
-//        }
-//    }
-//
 
 public void cargarTarifasGuardadas() throws Exception {
     Long id = entity.getAlternativaStaId();
