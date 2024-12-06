@@ -24727,7 +24727,7 @@ public class AlternativasStaFinalView implements Serializable {
             }
         }
 
-        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos/1500/12);
+        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos / numSubscriptores);
         subTotalCostosAdministrativosGlobal=FacesUtils.checkDouble(txtSubTotalCostosAdministrativos);
         if(subTotalCostosAdministrativosGlobal==null) {
             subTotalCostosAdministrativosGlobal =0.0;
@@ -24973,35 +24973,49 @@ public void cargarTarifasGuardadas() throws Exception {
     // Cálculo de la Tasa Ambiental
     public void calcularTasaAmbiental() {
         System.out.println("Calculando..." + consumo);
+
         Double consu = FacesUtils.checkDouble(consumo);
         Double dboD = FacesUtils.checkDouble(dbo);
         Double sstD = FacesUtils.checkDouble(sst);
+
+        BigDecimal cocienteReduccionBD = BigDecimal.valueOf(cocienteReduccion);
+        BigDecimal numSubscriptoresBD = BigDecimal.valueOf(numSubscriptores);
+        BigDecimal consuBD = consu != null ? BigDecimal.valueOf(consu) : BigDecimal.ZERO;
+
         if (consu != null && consu > 0) {
             BigDecimal dboCalculado = BigDecimal.valueOf(dboD).multiply(BigDecimal.valueOf(205.17));
             BigDecimal sstCalculado = BigDecimal.valueOf(sstD).multiply(BigDecimal.valueOf(87.73));
+
+            BigDecimal resultadop = cocienteReduccionBD.multiply(consuBD).multiply(numSubscriptoresBD);
+
             BigDecimal resultado = dboCalculado.add(sstCalculado)
-                    .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
+                    .divide(resultadop, 2, RoundingMode.HALF_UP);
+
             subTotalCostosTasasAmbiental.setValue(resultado.doubleValue());
-            System.out.print("Consumo > 0: " + subTotalCostosTasasAmbiental);
+            System.out.println("Consumo > 0: " + subTotalCostosTasasAmbiental);
         } else {
             subTotalCostosTasasAmbiental.setValue(0.0);
         }
     }
 
+
     // Cálculo del Costo Medio de Inversión
     public void calcularCostoInversionMedio() {
-        Double consu = FacesUtils.checkDouble(consumo);
-        Double costoInversionD = FacesUtils.checkDouble(costoInversion);
-        if (consu != null && consu > 0) {
-            BigDecimal resultado = BigDecimal.valueOf(costoInversionD)
-                    .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
-            costoInversionMedio.setValue(resultado.doubleValue());
-            System.out.print("Consumo > 0: " + costoInversionMedio);
-        } else {
-            costoInversionMedio.setValue(0);
-        }
+//        Double consu = FacesUtils.checkDouble(consumo);
+//        Double costoInversionD = FacesUtils.checkDouble(costoInversion);
+//        BigDecimal cocienteReduccionBD = BigDecimal.valueOf(cocienteReduccion);
+//        BigDecimal numSubscriptoresBD = BigDecimal.valueOf(numSubscriptores);
+//
+//        if (consu != null && consu > 0) {
+//            BigDecimal resultado = BigDecimal.valueOf(costoInversionD)
+//                    .divide(BigDecimal.valueOf(consu), 2, RoundingMode.HALF_UP);
+//            costoInversionMedio.setValue(resultado.doubleValue());
+//            System.out.print("Consumo > 0: " + costoInversionMedio);
+//        } else {
+//            costoInversionMedio.setValue(0);
+//        }
+        costoInversionMedio.setValue(0);
     }
-
 
     // Cálculo del Costo Medio de Operación y Mantenimiento
     public void calcularCostoOperacionMantenimientoMedio() {
@@ -25014,11 +25028,11 @@ public void cargarTarifasGuardadas() throws Exception {
             BigDecimal consuBD = BigDecimal.valueOf(consu);
             BigDecimal cocienteReduccionBD = BigDecimal.valueOf(cocienteReduccion);
             BigDecimal numSubscriptoresBD = BigDecimal.valueOf(numSubscriptores);
+//            CMO&M= (costo mensual O&M)/(CR * Consumo usuario * número de usuarios)
+            BigDecimal resultadop = cocienteReduccionBD.multiply(consuBD).multiply(numSubscriptoresBD);
 
             resultado = costoOmBD
-                    .divide(cocienteReduccionBD, 5, RoundingMode.HALF_UP)
-                    .multiply(consuBD)
-                    .multiply(numSubscriptoresBD);
+                    .divide(resultadop, 5, RoundingMode.HALF_UP);
         } else {
             resultado = BigDecimal.ZERO;
         }
