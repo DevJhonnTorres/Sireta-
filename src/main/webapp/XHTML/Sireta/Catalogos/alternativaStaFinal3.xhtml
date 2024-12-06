@@ -98,6 +98,17 @@
                                              header="Costo Final Tarifas Primaria">
                                         <h:panelGrid columns="1"
                                                      style="text-align: left; width: 50%;">
+                                            <!--Costos reposición de equipos electromecánicos-->
+<!--                                            <h:outputLabel for="numSubscriptores"-->
+<!--                                                           value="Costos reposición de equipos electromecánicos :"-->
+<!--                                                           style="text-align: left;" />-->
+<!--                                            <p:inputText id="numSubscriptores" value="#{alternativasStaFinalView.numSubscriptores}"/>-->
+
+<!--                                            &lt;!&ndash;Costos reposición de equipos de bombeo&ndash;&gt;-->
+<!--                                            <h:outputLabel for="numSubscriptores"-->
+<!--                                                           value="Costos reposición de equipos de bombeo :"-->
+<!--                                                           style="text-align: left;" />-->
+<!--                                            <p:inputText id="numSubscriptores" value="#{alternativasStaFinalView.numSubscriptores}"/>-->
 
                                             <!--Campo Numero Subscriptores-->
                                             <h:outputLabel for="numSubscriptores"
@@ -106,7 +117,7 @@
                                             <p:inputText id="numSubscriptores" value="#{alternativasStaFinalView.numSubscriptores}"/>
 
                                             <h:outputLabel for="cocienteReduccion"
-                                                           value="Ingresa cociente de reduccion :"
+                                                           value="Ingresa coeficiente de retorno :"
                                                            style="text-align: left;" />
                                             <p:inputText id="cocienteReduccion" value="#{alternativasStaFinalView.cocienteReduccion}"/>
 
@@ -214,6 +225,8 @@
                                                               itemValue="uasb_circular"/>
                                                 <f:selectItem itemLabel="Sedimentador Primario"
                                                               itemValue="sedimentador_pri"/>
+                                                <f:selectItem itemLabel="Biodigestor"
+                                                              itemValue="Biodigestor"/>
                                                 <f:selectItem itemLabel="Laguna Alta Tasa"
                                                               itemValue="laguna_altat"/>
                                                 <f:selectItem itemLabel="Tanque septico"
@@ -244,8 +257,6 @@
                                                 <f:selectItem itemLabel="Humedal" itemValue="humedal"/>
                                                 <f:selectItem itemLabel="Filtro Anaerobio"
                                                               itemValue="filtro_anaero"/>
-                                                <f:selectItem itemLabel="Biodigestor"
-                                                              itemValue="Biodigestor"/>
                                                 <f:selectItem itemLabel="Colectores"
                                                               itemValue="Colectores_Secun"/>
                                                 <f:selectItem itemLabel="Filtro percolador"
@@ -440,6 +451,22 @@
                                             </p:dataTable>
                                             <p:panelGrid id="panelGridSubTotalesTarifas">
                                                 <p:row>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="SubTotal Costos Medios de Administrativos">
+
+                                                            </p:outputLabel>
+                                                            <p:inputNumber id="txtSubTotalCostosAdministrativos"
+                                                                           disabled="false" style="font-size: 0.9em; "
+                                                                           required="false"
+                                                                           binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
+                                                                           size="14">
+
+                                                            </p:inputNumber>
+                                                        </h:panelGrid>
+                                                    </p:column>
 
                                                     <p:column style="text-align:right">
                                                         <h:panelGrid columns="1">

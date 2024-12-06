@@ -25045,16 +25045,38 @@ public void cargarTarifasGuardadas() throws Exception {
         System.out.println("Resultado formateado: " + valorFormateado);
     }
 
-
     // Cálculo del Total de Tarifas
     public void calcularTotalCostosTarifa() {
+        BigDecimal cocienteReduccionBD = BigDecimal.valueOf(cocienteReduccion);
+        BigDecimal numSubscriptoresBD = BigDecimal.valueOf(numSubscriptores);
+
         Double c1 = FacesUtils.checkDouble(subTotalCostosTasasAmbiental);
         Double c2 = FacesUtils.checkDouble(costoOperacionMantenimientoMedio);
         Double c3 = FacesUtils.checkDouble(costoInversionMedio);
         Double c4 = subTotalCostosAdministrativosGlobal;
+        Double consumoSuscriptor = FacesUtils.checkDouble(consumo);
 
-        double total = c1 + c2 + c3 + c4;
-        totalCostosTarifa.setValue(total);
+        if (c1 == null) c1 = 0.0;
+        if (c2 == null) c2 = 0.0;
+        if (c3 == null) c3 = 0.0;
+        if (c4 == null) c4 = 0.0;
+        if (consumoSuscriptor == null) consumoSuscriptor = 0.0;
+
+        BigDecimal tasaAmbientalBD = BigDecimal.valueOf(c1);
+        BigDecimal oymBD = BigDecimal.valueOf(c2);
+        BigDecimal inversionBD = BigDecimal.valueOf(c3);
+        BigDecimal administrativoBD = BigDecimal.valueOf(c4);
+        BigDecimal consumoBD = BigDecimal.valueOf(consumoSuscriptor);
+
+        BigDecimal costosVariables = inversionBD.add(oymBD).add(tasaAmbientalBD)
+                .multiply(consumoBD)
+                .multiply(cocienteReduccionBD);
+
+        BigDecimal total = administrativoBD.add(costosVariables);
+
+        totalCostosTarifa.setValue(total.doubleValue());
+
         System.out.println("Total Costos Tarifa: " + total);
     }
+
 }
