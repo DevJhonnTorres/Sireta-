@@ -450,7 +450,7 @@
 															<p:inputText id="subTotalCostosInversion"
 																disabled="false" style="font-size: 0.9em;"
 																binding="#{alternativasStaFinalView.costoInversionMedio}" size="14">
-																
+									
 															</p:inputText>
 
 
@@ -466,34 +466,40 @@
 																disabled="false" style="font-size: 0.9em;"
 																binding="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
 																size="14">
-																
+								
 															</p:inputText>
 														</h:panelGrid>
 													</p:column>
 
 
 
+												<p:column style="text-align:right">
+ <h:panelGrid columns="1">
+    <p:outputLabel value="SubTotal Costos Medios de Tasa Ambiental"></p:outputLabel>
+    <p:inputText id="subTotalCostosTasasAmbiental"
+        disabled="false"
+        style="font-size: 0.9em;"
+        binding="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
+        size="14"
+        maxlength="5">
+    </p:inputText>
+</h:panelGrid>
+
+</p:column>
+
+
 													<p:column style="text-align:right">
 														<h:panelGrid columns="1">
-															<p:outputLabel
-																value="SubTotal Costos Medios de Tasa Ambiental"></p:outputLabel>
-															<p:inputText id="subTotalCostosTasasAmbiental"
-																disabled="false" style="font-size: 0.9em;"
-																binding="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
-																size="14">
-															</p:inputText>
 
-														</h:panelGrid>
-													</p:column>
+			<p:outputLabel value="Total Tarifas"></p:outputLabel>
+<p:inputNumber id="totalCostosTarifa" disabled="false"
+    binding="#{alternativasStaFinalView.totalCostosTarifa}"
+    style="font-size: 0.9em;" size="14"
+       >
+</p:inputNumber>
 
-													<p:column style="text-align:right">
-														<h:panelGrid columns="1">
 
-															<p:outputLabel value="Total Tarifas"></p:outputLabel>
-															<p:inputNumber id="totalCostosTarifa" disabled="false"
-																binding="#{alternativasStaFinalView.totalCostosTarifa}"
-																style="font-size: 0.9em;" size="14">
-															</p:inputNumber>
+
 														</h:panelGrid>
 													</p:column>
 

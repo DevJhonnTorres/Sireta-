@@ -34,6 +34,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -24654,7 +24655,7 @@ public class AlternativasStaFinalView implements Serializable {
         }
         
 
-        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
+        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos/1500/12);
         subTotalCostosAdministrativosGlobal=FacesUtils.checkDouble(txtSubTotalCostosAdministrativos);
         if(subTotalCostosAdministrativosGlobal==null) {
         	subTotalCostosAdministrativosGlobal =0.0;
@@ -24830,47 +24831,52 @@ public class AlternativasStaFinalView implements Serializable {
     // Métodos de cálculo
 
     // Cálculo de la Tasa Ambiental
-    public void calcularTasaAmbiental() 
-    
-    {
-        System.out.println("calculando..."+consumo);
+    public void calcularTasaAmbiental() {
+        System.out.println("Calculando..." + consumo);
         Double consu = FacesUtils.checkDouble(consumo);
         Double dboD = FacesUtils.checkDouble(dbo);
         Double sstD = FacesUtils.checkDouble(sst);
-        if (consu!=null && consu > 0) {
-            subTotalCostosTasasAmbiental .setValue(((dboD * 205.17) + (sstD * 87.73)) / consu);
-            
-            System.out.print ("Consumo > 0"+subTotalCostosTasasAmbiental);
-            
-           
+        if (consu != null && consu > 0) {
+            BigDecimal dboCalculado = BigDecimal.valueOf(dboD).multiply(BigDecimal.valueOf(205.17));
+            BigDecimal sstCalculado = BigDecimal.valueOf(sstD).multiply(BigDecimal.valueOf(87.73));
+            BigDecimal resultado = dboCalculado.add(sstCalculado)
+                                               .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
+            subTotalCostosTasasAmbiental.setValue(resultado.doubleValue());
+            System.out.print("Consumo > 0: " + subTotalCostosTasasAmbiental);
         } else {
-            subTotalCostosTasasAmbiental .setValue(0);
+            subTotalCostosTasasAmbiental.setValue(0.0);
         }
-        
     }
 
     // Cálculo del Costo Medio de Inversión
+  
     public void calcularCostoInversionMedio() {
-    	Double consu = FacesUtils.checkDouble(consumo);
-    	Double costoInversionD = FacesUtils.checkDouble(costoInversion);
-        if (consu!=null && consu > 0) {
-            costoInversionMedio .setValue(costoInversionD / consu);
-            System.out.print ("Consumo > 0"+costoInversionMedio);
+        Double consu = FacesUtils.checkDouble(consumo);
+        Double costoInversionD = FacesUtils.checkDouble(costoInversion);
+        if (consu != null && consu > 0) {
+            BigDecimal resultado = BigDecimal.valueOf(costoInversionD)
+                                              .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
+            costoInversionMedio.setValue(resultado.doubleValue());
+            System.out.print("Consumo > 0: " + costoInversionMedio);
         } else {
             costoInversionMedio.setValue(0);
         }
     }
 
+
     // Cálculo del Costo Medio de Operación y Mantenimiento
     public void calcularCostoOperacionMantenimientoMedio() {
-    	Double consu = FacesUtils.checkDouble(consumo);
-    	Double costoOm = FacesUtils.checkDouble(costoOperacionMantenimiento);
-        if (consu!=null && consu > 0) {
-            costoOperacionMantenimientoMedio.setValue( costoOm/ consu);
+        Double consu = FacesUtils.checkDouble(consumo);
+        Double costoOm = FacesUtils.checkDouble(costoOperacionMantenimiento);
+        if (consu != null && consu > 0) {
+            BigDecimal resultado = BigDecimal.valueOf(costoOm)
+                                              .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
+            costoOperacionMantenimientoMedio.setValue(resultado.doubleValue());
         } else {
             costoOperacionMantenimientoMedio.setValue(0);
         }
     }
+
 
     // Cálculo del Total de Tarifas
     public void calcularTotalCostosTarifa() {
