@@ -22,7 +22,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import co.com.arcosoft.utilities.CalculoRecursosService;
-import javax.inject.Named;
 
 import javax.faces.application.FacesMessage;
 import javax.faces.bean.ManagedBean;
@@ -35,6 +34,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -56,6 +56,25 @@ public class AlternativasStaFinalView implements Serializable {
     private List<RecursosTtaguaDTO> recursosTtagua;
     private double totalAdministracion;
     private Double subTotalCostosAdministrativosGlobal = 0.0;
+    private double cocienteReduccion;
+
+    public double getCocienteReduccion() {
+        return cocienteReduccion;
+    }
+
+    public void setCocienteReduccion(double cocienteReduccion) {
+        this.cocienteReduccion = cocienteReduccion;
+    }
+
+    private Integer numSubscriptores;
+
+    public Integer getNumSubscriptores() {
+        return numSubscriptores;
+    }
+
+    public void setNumSubscriptores(Integer numSubscriptores) {
+        this.numSubscriptores = numSubscriptores;
+    }
 
     private String descripcion1;
     private String descripcion2;
@@ -24709,23 +24728,12 @@ public class AlternativasStaFinalView implements Serializable {
         }
 
         txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos/1500/12);
-//        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos);
-//        txtSubTotalCostosAdministrativos.setValue(subTotalCostosAdministrativos/12/1500);
         subTotalCostosAdministrativosGlobal=FacesUtils.checkDouble(txtSubTotalCostosAdministrativos);
         if(subTotalCostosAdministrativosGlobal==null) {
             subTotalCostosAdministrativosGlobal =0.0;
         }
-        // txtSubTotalCostosInversion.setValue(subTotalCostosInversion);
-        // txtSubTotalCostosReposicion.setValue(subTotalCostosReposicion);
-
-        //    txtTotalCostosTarifa.setValue(subTotalCostosAdministrativos + subTotalCostosInversion + subTotalCostosReposicion + subTotalCostosTasasAmbiental);
-
-        // Hacer los campos readonly para evitar cambios manuales
         txtSubTotalCostosAdministrativos.setReadonly(true);
-        //  txtSubTotalCostosInversion.setReadonly(true);
-        //   txtSubTotalCostosReposicion.setReadonly(true);
-        //  txtSubTotalCostosTasasAmbiental.setReadonly(true);
-        //    txtTotalCostosTarifa.setReadonly(true);
+
     }
 
     private void guardarDetalleTarifa(TarifasProyectosDetDTO recurso, Tarifas tarifa, String tipo) throws Exception {
@@ -24754,7 +24762,7 @@ public class AlternativasStaFinalView implements Serializable {
         Tarifas entityTarifa = new Tarifas();
         entityTarifa.setIdTarifa(null);
         entityTarifa.setNombreRecurso(entity.getNombre());
-        entityTarifa.setUsuarioIngreso("Juan");
+        entityTarifa.setUsuarioIngreso("");
         entityTarifa.setDescripcion(descripcion);
 
         LocalDateTime now = LocalDateTime.now();
@@ -24839,11 +24847,11 @@ public void cargarTarifasGuardadas() throws Exception {
         CalculoRecursosService calculoTarifasService = new CalculoRecursosService();
 
         if (dataDetTarifasPrimaria != null && tecnologia1 != null && !tecnologia1.isEmpty()) {
-            recursosCalculadosPrimaria = calculoTarifasService.calcularRecursos(dataDetTarifasPrimaria, tecnologia1);
+            recursosCalculadosPrimaria = calculoTarifasService.calcularRecursos(dataDetTarifasPrimaria, tecnologia1, numSubscriptores);
         }
 
         if (dataDetTarifasSecundaria != null && tecnologia2 != null && !tecnologia2.isEmpty()) {
-            recursosCalculadosSecundaria = calculoTarifasService.calcularRecursos(dataDetTarifasSecundaria, tecnologia2);
+            recursosCalculadosSecundaria = calculoTarifasService.calcularRecursos(dataDetTarifasSecundaria, tecnologia2, numSubscriptores);
         }
 
         cargarTarifasGuardadas();
@@ -24963,54 +24971,76 @@ public void cargarTarifasGuardadas() throws Exception {
     // Métodos de cálculo
 
     // Cálculo de la Tasa Ambiental
-    public void calcularTasaAmbiental()
-
-    {
-        System.out.println("calculando..."+consumo);
+    public void calcularTasaAmbiental() {
+        System.out.println("Calculando..." + consumo);
         Double consu = FacesUtils.checkDouble(consumo);
         Double dboD = FacesUtils.checkDouble(dbo);
         Double sstD = FacesUtils.checkDouble(sst);
-        if (consu!=null && consu > 0) {
-            subTotalCostosTasasAmbiental .setValue(((dboD * 205.17) + (sstD * 87.73)) / consu);
-
-            System.out.print ("Consumo > 0"+subTotalCostosTasasAmbiental);
-
-
+        if (consu != null && consu > 0) {
+            BigDecimal dboCalculado = BigDecimal.valueOf(dboD).multiply(BigDecimal.valueOf(205.17));
+            BigDecimal sstCalculado = BigDecimal.valueOf(sstD).multiply(BigDecimal.valueOf(87.73));
+            BigDecimal resultado = dboCalculado.add(sstCalculado)
+                    .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
+            subTotalCostosTasasAmbiental.setValue(resultado.doubleValue());
+            System.out.print("Consumo > 0: " + subTotalCostosTasasAmbiental);
         } else {
-            subTotalCostosTasasAmbiental .setValue(0);
+            subTotalCostosTasasAmbiental.setValue(0.0);
         }
-
     }
 
     // Cálculo del Costo Medio de Inversión
     public void calcularCostoInversionMedio() {
         Double consu = FacesUtils.checkDouble(consumo);
         Double costoInversionD = FacesUtils.checkDouble(costoInversion);
-        if (consu!=null && consu > 0) {
-            costoInversionMedio .setValue(costoInversionD / consu);
-            System.out.print ("Consumo > 0"+costoInversionMedio);
+        if (consu != null && consu > 0) {
+            BigDecimal resultado = BigDecimal.valueOf(costoInversionD)
+                    .divide(BigDecimal.valueOf(consu), 5, RoundingMode.HALF_UP);
+            costoInversionMedio.setValue(resultado.doubleValue());
+            System.out.print("Consumo > 0: " + costoInversionMedio);
         } else {
             costoInversionMedio.setValue(0);
         }
     }
 
+
     // Cálculo del Costo Medio de Operación y Mantenimiento
     public void calcularCostoOperacionMantenimientoMedio() {
         Double consu = FacesUtils.checkDouble(consumo);
         Double costoOm = FacesUtils.checkDouble(costoOperacionMantenimiento);
-        if (consu!=null && consu > 0) {
-            costoOperacionMantenimientoMedio.setValue( costoOm/ consu);
+        BigDecimal resultado;
+
+        if (consu != null && consu > 0) {
+            BigDecimal costoOmBD = BigDecimal.valueOf(costoOm);
+            BigDecimal consuBD = BigDecimal.valueOf(consu);
+            BigDecimal cocienteReduccionBD = BigDecimal.valueOf(cocienteReduccion);
+            BigDecimal numSubscriptoresBD = BigDecimal.valueOf(numSubscriptores);
+
+            resultado = costoOmBD
+                    .divide(cocienteReduccionBD, 5, RoundingMode.HALF_UP)
+                    .multiply(consuBD)
+                    .multiply(numSubscriptoresBD);
         } else {
-            costoOperacionMantenimientoMedio.setValue(0);
+            resultado = BigDecimal.ZERO;
         }
+
+        double valorFinal = resultado.setScale(2, RoundingMode.HALF_UP).doubleValue();
+        costoOperacionMantenimientoMedio.setValue(valorFinal);
+
+        DecimalFormat df = new DecimalFormat("#,###.##");
+        String valorFormateado = df.format(resultado.doubleValue());
+        System.out.println("Resultado formateado: " + valorFormateado);
     }
+
 
     // Cálculo del Total de Tarifas
     public void calcularTotalCostosTarifa() {
         Double c1 = FacesUtils.checkDouble(subTotalCostosTasasAmbiental);
         Double c2 = FacesUtils.checkDouble(costoOperacionMantenimientoMedio);
         Double c3 = FacesUtils.checkDouble(costoInversionMedio);
-        Double c4 = +subTotalCostosAdministrativosGlobal;
-        totalCostosTarifa.setValue(c1+c2+c3+c4);;
+        Double c4 = subTotalCostosAdministrativosGlobal;
+
+        double total = c1 + c2 + c3 + c4;
+        totalCostosTarifa.setValue(total);
+        System.out.println("Total Costos Tarifa: " + total);
     }
 }

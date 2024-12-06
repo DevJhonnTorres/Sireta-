@@ -99,6 +99,17 @@
                                         <h:panelGrid columns="1"
                                                      style="text-align: left; width: 50%;">
 
+                                            <!--Campo Numero Subscriptores-->
+                                            <h:outputLabel for="numSubscriptores"
+                                                           value="Ingresar cantidad usuarios :"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="numSubscriptores" value="#{alternativasStaFinalView.numSubscriptores}"/>
+
+                                            <h:outputLabel for="cocienteReduccion"
+                                                           value="Ingresa cociente de reduccion :"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="cocienteReduccion" value="#{alternativasStaFinalView.cocienteReduccion}"/>
+
                                             <!-- Campo para Kg DBO -->
                                             <h:outputLabel for="txtDBO" value="Ingresar la cantidad de DBO en Kg:"
                                                            style="text-align: left;" />
@@ -139,8 +150,6 @@
                                                          binding="#{alternativasStaFinalView.costoInversionMedio}"
                                                          style="display: none;" />
 
-                                            <p:message for="txtCostoInversion" />
-
                                             <!-- Campo para Costo de Operación y Mantenimiento -->
                                             <h:outputLabel for="txtCostoOperacion"
                                                            value="Costo de Operación y Mantenimiento Total:"
@@ -151,13 +160,12 @@
                                             </p:inputText>
                                             <h:outputLabel value="Costo Ambiental:"
                                                            style="display: none;" />
+
+
                                             <p:inputText id="costoFinal"
                                                          binding="#{alternativasStaFinalView.subTotalCostosTasasAmbiental}"
                                                          style="display: none;" />
 
-                                            <p:message for="txtDBO" />
-                                            <p:message for="txtSST" />
-                                            <p:message for="txtExtra" />
 
                                             <h:outputLabel value="Costo Operación Medio:"
                                                            style="display: none;" />
@@ -165,7 +173,6 @@
                                                          binding="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
                                                          style="display: none;" />
 
-                                            <p:message for="txtCostoOperacion" />
                                         </h:panelGrid>
                                     </p:panel>
                                 </p:tab>
@@ -178,8 +185,6 @@
                                              header="Calculo de tarifas por tecnología de tratamiento de agua">
 
                                         <h:panelGrid columns="2">
-
-
                                             <h:outputText for="txtPrimarioOsecunTarifas"
                                                           value=" Tipo de solución:"/>
                                             <p:selectOneMenu id="txtPrimarioOsecunTarifas" filter="true"
@@ -472,7 +477,6 @@
                                                                          disabled="false" style="font-size: 0.9em;"
                                                                          binding="#{alternativasStaFinalView.costoOperacionMantenimientoMedio}"
                                                                          size="14">
-
                                                             </p:inputText>
                                                         </h:panelGrid>
                                                     </p:column>

@@ -21,7 +21,7 @@ public class CalculoRecursosService {
         calcularVrMesVrAnio(dto);
     }
 
-    public List<TarifasProyectosDetDTO> calcularRecursos(List<TecnologiaTratamientoAguaDetalleDTO> recursos, String tecnologia) {
+    public List<TarifasProyectosDetDTO> calcularRecursos(List<TecnologiaTratamientoAguaDetalleDTO> recursos, String tecnologia, Integer numeroSuscriptores) {
         List<TarifasProyectosDetDTO> recursosCalculados = new ArrayList<>();
 
         if (recursos != null && !recursos.isEmpty() && tecnologia != null) {
@@ -31,7 +31,8 @@ public class CalculoRecursosService {
                         recurso.getValorUnitario(),
                         tecnologia,
                         1,
-                        1.00
+                        1.00,
+                        numeroSuscriptores
                 );
                 calcularValores(recursoCalculado);
 
