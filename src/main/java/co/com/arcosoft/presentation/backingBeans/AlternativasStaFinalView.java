@@ -57,7 +57,27 @@ public class AlternativasStaFinalView implements Serializable {
     private double totalAdministracion;
     private Double subTotalCostosAdministrativosGlobal = 0.0;
     private double cocienteReduccion;
+    private double reposicionElectromecanicos;
 
+    private double reposionBombeos;
+
+    public double getReposionBombeos() {
+        return reposionBombeos;
+    }
+
+    public void setReposionBombeos(double reposionBombeos) {
+        this.reposionBombeos = reposionBombeos;
+    }
+
+    public double getReposicionElectromecanicos() {
+        return reposicionElectromecanicos;
+    }
+
+    public void setReposicionElectromecanicos(double reposicionElectromecanicos) {
+        this.reposicionElectromecanicos = reposicionElectromecanicos;
+    }
+
+    
     public double getCocienteReduccion() {
         return cocienteReduccion;
     }
@@ -66,7 +86,19 @@ public class AlternativasStaFinalView implements Serializable {
         this.cocienteReduccion = cocienteReduccion;
     }
 
+    private Integer poblacion;
+
     private Integer numSubscriptores;
+
+    // Getter
+    public Integer getPoblacion() {
+        return poblacion;
+    }
+
+    // Setter
+    public void setPoblacion(Integer poblacion) {
+        this.poblacion = poblacion;
+    }
 
     public Integer getNumSubscriptores() {
         return numSubscriptores;
@@ -536,6 +568,23 @@ public class AlternativasStaFinalView implements Serializable {
 
 
     private InputText costoInversionMedio;
+    private InputText vpAguaResidualInput;
+    private InputText vpInversionTotalInput;
+    public InputText getVpInversionTotalInput() {
+        return vpInversionTotalInput;
+    }
+
+    public void setVpInversionTotalInput(InputText vpInversionTotalInput) {
+        this.vpInversionTotalInput = vpInversionTotalInput;
+    }
+
+    public InputText getVpAguaResidualInput() {
+        return vpAguaResidualInput;
+    }
+
+    public void setVpAguaResidualInput(InputText vpAguaResidualInput) {
+        this.vpAguaResidualInput = vpAguaResidualInput;
+    }
     private InputText costoOperacionMantenimientoMedio;
 
     private InputText subTotalCostosAdministrativos; // Nuevo atributo
@@ -25001,21 +25050,63 @@ public void cargarTarifasGuardadas() throws Exception {
 
     // Cálculo del Costo Medio de Inversión
     public void calcularCostoInversionMedio() {
-//        Double consu = FacesUtils.checkDouble(consumo);
-//        Double costoInversionD = FacesUtils.checkDouble(costoInversion);
-//        BigDecimal cocienteReduccionBD = BigDecimal.valueOf(cocienteReduccion);
-//        BigDecimal numSubscriptoresBD = BigDecimal.valueOf(numSubscriptores);
-//
-//        if (consu != null && consu > 0) {
-//            BigDecimal resultado = BigDecimal.valueOf(costoInversionD)
-//                    .divide(BigDecimal.valueOf(consu), 2, RoundingMode.HALF_UP);
-//            costoInversionMedio.setValue(resultado.doubleValue());
-//            System.out.print("Consumo > 0: " + costoInversionMedio);
-//        } else {
-//            costoInversionMedio.setValue(0);
-//        }
-        costoInversionMedio.setValue(0);
+        String tecnologia1 = FacesUtils.checkString(txtTipoTecnologiaTarifas);
+        int[] poblacionTecnologia1 = new int[26];
+        double[] numSubscriptores = new double[26];
+        double[] demandaAgua = new double[26];
+        double[] prodAgua = new double[26];
+
+        Double consu = FacesUtils.checkDouble(consumo);
+        Double inversionTotal = FacesUtils.checkDouble(costoInversion);
+        BigDecimal inversionTotalBD = BigDecimal.valueOf(inversionTotal).multiply(BigDecimal.valueOf(-1));
+
+        if (consu > 0) {
+            if (tecnologia1 != null) {
+                CalculoRecursosService calculoService = new CalculoRecursosService(); // Instancia única
+                boolean costosMedioTecnologia1 = calculoService.calcularCostoInversion(tecnologia1);
+
+                    for (int i = 0; i < 26; i++) {
+                        int poblacionProyectada = calculoService.calcularPoblacion(poblacion, i, 0.0075);
+
+                        double numeroSubscriptoresProyectada = calculoService.calcularNumeroSuscriptoresPoblacion(poblacionProyectada, 3.5);
+                        double demandaAguaActual =  calculoService.calcularDemandaAgua(numeroSubscriptoresProyectada, consu);
+                        poblacionTecnologia1[i] = poblacionProyectada;
+                        numSubscriptores[i] = numeroSubscriptoresProyectada;
+                        demandaAgua[i] = demandaAguaActual;
+                        prodAgua[i] = calculoService.calcularProduccionAguaResidualAnio(demandaAguaActual, cocienteReduccion);
+                    }
+
+                BigDecimal vpAguaResidualBD = BigDecimal.valueOf(calculoService.calcularVNA(0.1276, prodAgua));
+
+                if (costosMedioTecnologia1) {
+//                    Calculo Inversion Total
+                }
+                else {
+//                    Coger Inversion Total
+                    BigDecimal recaudoBD = inversionTotalBD.multiply(BigDecimal.valueOf(0.2)).multiply(BigDecimal.valueOf(-1));
+                    BigDecimal[] flujos = {recaudoBD};
+
+                    BigDecimal inversionTotalFinalBD = calculoService.calcularVNABigDecimal(BigDecimal.valueOf(0.1276), flujos, inversionTotalBD);
+                    System.out.println(inversionTotalFinalBD + " Final");
+
+                    BigDecimal totalCmiBD = inversionTotalFinalBD
+                            .divide(vpAguaResidualBD, 2, RoundingMode.HALF_UP)
+                            .multiply(BigDecimal.valueOf(-1));
+
+                    System.out.println("Total CMI: " + totalCmiBD);
+                    vpInversionTotalInput.setValue(inversionTotalFinalBD);
+                    vpAguaResidualInput.setValue(vpAguaResidualBD);
+                    costoInversionMedio.setValue(totalCmiBD);
+
+                }
+//                costoInversionMedio.setValue(0);
+
+            }
+        } else {
+            costoInversionMedio.setValue(0);
+        }
     }
+
 
     // Cálculo del Costo Medio de Operación y Mantenimiento
     public void calcularCostoOperacionMantenimientoMedio() {

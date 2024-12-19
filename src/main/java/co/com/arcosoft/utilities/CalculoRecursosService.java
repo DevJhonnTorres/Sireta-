@@ -4,6 +4,8 @@ import co.com.arcosoft.modelo.dto.TarifasProyectosDetDTO;
 import co.com.arcosoft.modelo.dto.TecnologiaTratamientoAguaDetalleDTO;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.text.DecimalFormat;
 import java.util.Arrays;
 import java.util.List;
 import java.util.ArrayList;
@@ -197,7 +199,6 @@ public class CalculoRecursosService {
 
         return 0.0;
     }
-
 
     // =SI(caudalValor <0,01;0,125;SI(caudalValor <0,09;0,25;SI(caudalValor <0,7;0,5;SI(caudalValor >0,7;0,5))))
     private void calcularDedicacion(TarifasProyectosDetDTO dto) {
@@ -412,5 +413,82 @@ public class CalculoRecursosService {
         }
         BigDecimal valorAnual = BigDecimal.valueOf(dto.getVrMes()).multiply(BigDecimal.valueOf(12));
         dto.setVrAnio(valorAnual.doubleValue());
+    }
+
+    // =Poblacion*(1+tasaGeometrica)^anio
+    public Integer calcularPoblacion(Integer poblacion, Integer anioBase, Double tasaGeometrica) {
+        if (anioBase == 0)
+        {
+            return poblacion;
+        }
+
+        Double result = poblacion * Math.pow(1 + tasaGeometrica, anioBase);
+        return result.intValue();
+    }
+
+    public Double calcularNumeroSuscriptoresPoblacion(Integer poblacion, Double porcentajeSuscriptores) {
+        return (double) Math.round(poblacion / porcentajeSuscriptores);
+    }
+
+    public Double calcularDemandaAgua(Double poblacion, Double consumoPerCapita) {
+        return Math.ceil(consumoPerCapita * poblacion);
+    }
+
+//    public Double calcularProduccionAguaResidualAnio(Double demandaAgua, Double coeficienteRetorno) {
+//        return (demandaAgua * coeficienteRetorno) * 12; // 12 meses en un año
+//    }
+
+    public Double calcularProduccionAguaResidualAnio(Double demandaAgua, Double coeficienteRetorno) {
+        double resultado = (demandaAgua * coeficienteRetorno) * 12; // 12 meses en un año
+        BigDecimal resultadoRedondeado = BigDecimal.valueOf(resultado).setScale(1, RoundingMode.HALF_UP);
+        return resultadoRedondeado.doubleValue();
+    }
+    /**
+     * Calcula el Valor Neto Actual (VNA) dado una tasa de descuento y flujos de efectivo.
+     *
+     * @param tasaDescuento Tasa de descuento (en porcentaje, ej. 12.76 se pasa como 0.1276)
+     * @param flujos Flujo de efectivo por periodo (arreglo de doubles)
+     * @return El Valor Neto Actual
+     */
+    public double calcularVNA(double tasaDescuento, double[] flujos) {
+        double vna = 0.0;
+
+        for (int t = 0; t < flujos.length; t++) {
+            // Sumatoria de C_t / (1 + r)^t
+            vna += flujos[t] / Math.pow(1 + tasaDescuento, t + 1);
+        }
+        BigDecimal vnaRedondeado = new BigDecimal(vna).setScale(2, RoundingMode.HALF_UP);
+        return vnaRedondeado.doubleValue();
+    }
+
+    public BigDecimal calcularVNABigDecimal(BigDecimal tasaDescuento, BigDecimal[] flujos, BigDecimal inversionTotalBD) {
+        BigDecimal vna = BigDecimal.ZERO;
+
+        for (int t = 0; t < flujos.length; t++) {
+            // (1 + tasaDescuento) elevado a t+1
+            BigDecimal divisor = tasaDescuento.add(BigDecimal.ONE).pow(t + 1);
+            // Flujo / divisor
+            vna = vna.add(flujos[t].divide(divisor, 10, RoundingMode.HALF_UP));
+        }
+
+        // Sumar inversionTotalBD al VNA calculado
+        vna = vna.add(inversionTotalBD);
+
+        // Redondear a 2 decimales
+        return vna.setScale(2, RoundingMode.HALF_UP);
+    }
+
+
+    public boolean calcularCostoInversion(String tecnologia) {
+        switch (tecnologia) {
+            case "sedimentador_pri":
+            case "sedi_secundario":
+            case "Fpercolador":
+            case "Biodigestor":
+            case "lodos_lactivados":
+                return true;
+            default:
+                return false;
+        }
     }
 }

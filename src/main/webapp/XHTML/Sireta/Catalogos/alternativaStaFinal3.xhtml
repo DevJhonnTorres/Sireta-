@@ -99,16 +99,22 @@
                                         <h:panelGrid columns="1"
                                                      style="text-align: left; width: 50%;">
                                             <!--Costos reposición de equipos electromecánicos-->
-<!--                                            <h:outputLabel for="numSubscriptores"-->
-<!--                                                           value="Costos reposición de equipos electromecánicos :"-->
-<!--                                                           style="text-align: left;" />-->
-<!--                                            <p:inputText id="numSubscriptores" value="#{alternativasStaFinalView.numSubscriptores}"/>-->
+                                            <h:outputLabel for="reposicionElectromecanicos"
+                                                           value="Costos reposición de equipos electromecánicos :"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="reposicionElectromecanicos" value="#{alternativasStaFinalView.reposicionElectromecanicos}"/>
 
-<!--                                            &lt;!&ndash;Costos reposición de equipos de bombeo&ndash;&gt;-->
-<!--                                            <h:outputLabel for="numSubscriptores"-->
-<!--                                                           value="Costos reposición de equipos de bombeo :"-->
-<!--                                                           style="text-align: left;" />-->
-<!--                                            <p:inputText id="numSubscriptores" value="#{alternativasStaFinalView.numSubscriptores}"/>-->
+                                            <!--Costos reposición de equipos de bombeo-->
+                                            <h:outputLabel for="reposionBombeos"
+                                                           value="Costos reposición de equipos de bombeo :"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="reposionBombeos" value="#{alternativasStaFinalView.reposionBombeos}"/>
+
+                                            <!--Campo Numero Poblacion-->
+                                            <h:outputLabel for="poblacion"
+                                                           value="Ingresar poblacion :"
+                                                           style="text-align: left;" />
+                                            <p:inputText id="poblacion" value="#{alternativasStaFinalView.poblacion}"/>
 
                                             <!--Campo Numero Subscriptores-->
                                             <h:outputLabel for="numSubscriptores"
@@ -451,23 +457,6 @@
                                             </p:dataTable>
                                             <p:panelGrid id="panelGridSubTotalesTarifas">
                                                 <p:row>
-
-                                                    <p:column style="text-align:right">
-                                                        <h:panelGrid columns="1">
-                                                            <p:outputLabel
-                                                                    value="SubTotal Costos Medios de Administrativos">
-
-                                                            </p:outputLabel>
-                                                            <p:inputNumber id="txtSubTotalCostosAdministrativos"
-                                                                           disabled="false" style="font-size: 0.9em; "
-                                                                           required="false"
-                                                                           binding="#{alternativasStaFinalView.txtSubTotalCostosAdministrativos}"
-                                                                           size="14">
-
-                                                            </p:inputNumber>
-                                                        </h:panelGrid>
-                                                    </p:column>
-
                                                     <p:column style="text-align:right">
                                                         <h:panelGrid columns="1">
                                                             <p:outputLabel
@@ -491,6 +480,29 @@
                                                             <p:inputText id="subTotalCostosInversion"
                                                                          disabled="false" style="font-size: 0.9em;"
                                                                          binding="#{alternativasStaFinalView.costoInversionMedio}" size="14">
+
+                                                            </p:inputText>
+                                                        </h:panelGrid>
+                                                    </p:column>
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="VP PN AGUA RESIDUAL"></p:outputLabel>
+                                                            <p:inputText id="VpAguaResidualInput"
+                                                                         disabled="false" style="font-size: 0.9em;"
+                                                                         binding="#{alternativasStaFinalView.vpAguaResidualInput}" size="14">
+
+                                                            </p:inputText>
+                                                        </h:panelGrid>
+                                                    </p:column>
+
+                                                    <p:column style="text-align:right">
+                                                        <h:panelGrid columns="1">
+                                                            <p:outputLabel
+                                                                    value="VP INVERSIÓN TOTAL"></p:outputLabel>
+                                                            <p:inputText id="VpInversionTotalInput"
+                                                                         disabled="false" style="font-size: 0.9em;"
+                                                                         binding="#{alternativasStaFinalView.vpInversionTotalInput}" size="14">
 
                                                             </p:inputText>
                                                         </h:panelGrid>
