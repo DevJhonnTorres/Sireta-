@@ -25079,7 +25079,19 @@ public void cargarTarifasGuardadas() throws Exception {
                 BigDecimal vpAguaResidualBD = BigDecimal.valueOf(calculoService.calcularVNA(0.1276, prodAgua));
 
                 if (costosMedioTecnologia1) {
-//                    Calculo Inversion Total
+//                    Calculo Inversion TotAL
+                    BigDecimal reposicionElectromecanicosBD = BigDecimal.valueOf(85000000);
+                    BigDecimal reposionBombeosBD = BigDecimal.valueOf(10000000);
+                    BigDecimal[] flujos = {reposicionElectromecanicosBD, reposionBombeosBD};
+                    BigDecimal inversionTotalFinalBD = calculoService.calcularVNABigDecimal(BigDecimal.valueOf(0.1276), flujos, inversionTotalBD);
+                    BigDecimal totalCmiBD = inversionTotalFinalBD
+                            .divide(vpAguaResidualBD, 2, RoundingMode.HALF_UP)
+                            .multiply(BigDecimal.valueOf(-1));
+
+                    System.out.println("Total CMI: " + totalCmiBD);
+                    vpInversionTotalInput.setValue(inversionTotalFinalBD);
+                    vpAguaResidualInput.setValue(vpAguaResidualBD);
+                    costoInversionMedio.setValue(totalCmiBD);
                 }
                 else {
 //                    Coger Inversion Total
